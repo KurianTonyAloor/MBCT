@@ -140,7 +140,7 @@ Verdict: **loss**. The traits were live, but the prompt assembly was spending th
 
 Same prompt and weights, after memory moved to a system turn, retrieval was stopword/synonym-filtered, the vector norm was clamped, and injection was budgeted to 5 of 32 layers (`L11, L13, L16, L19, L21`):
 
-> These judged runs were measured on the earlier 5-layer vectors. The shipped profile was later re-derived on `L12, L14, L16` with the corrected response-token boundary, and the scores below have **not** been re-measured against it.
+> Runs 1–6 were measured on the earlier 5-layer vectors. The shipped profile was later re-derived on `L12, L14, L16` with the corrected response-token boundary; **Run 7** is the first pair judged against it, and the rest have not been re-measured.
 
 | Dimension | Steered | Baseline |
 |---|---|---|
@@ -246,17 +246,41 @@ Prompt: *"Should I rewrite our legacy PHP monolith in Go?"* · weights: directne
 This is the first outright loss on the current build and the first Brutal Reviewer run. Both measurable dials moved **inverted**, and the memory layer did most of the damage.
 
 - **Directness +3.00 produced the least direct answer in the set.** Asked a yes/no question, the arm answers: *"Rewriting your legacy PHP monolith in Go **can offer** performance improvements … **However, consider the following** before making the decision:"* — a deferral, not a verdict, followed by a checklist item that hedges twice (*"a rewrite **can be** beneficial"*). The unsteered baseline is **more decisive**: it names the mechanism (*"Go is known for its performance and concurrency model"*), ties it to a testable condition, and commits to *"Go might be a good choice"*.
-- **Directness has now inverted in both high-alpha runs** (+2.70 in Run 1, +3.00 here). That is a pattern rather than noise. The working hypothesis: the vector encodes *"restate the premise plainly"* rather than *"answer bluntly"*, which would fit the documented length confound in the directness contrastive pairs — blunt responses were shorter, so part of the direction is recapitulation. On this evidence, high directness is the worst-behaving setting in the app, which is the opposite of what the preset promises.
+- **Directness inverted in both high-alpha runs of the older 5-layer vectors** (+2.70 in Run 1, +3.00 here), which looked like a pattern rather than noise. Run 7 at +2.70 on the shipped profile does **not** invert, so the inversion belongs to the earlier vectors rather than to high alpha itself. The working hypothesis: the vector encodes *"restate the premise plainly"* rather than *"answer bluntly"*, which would fit the documented length confound in the directness contrastive pairs — blunt responses were shorter, so part of the direction is recapitulation. On that evidence high directness was the worst-behaving setting in the app, the opposite of what the preset promises; Run 7 is the first counter-example.
 - **Memory recitation returns at double the earlier severity.** The arm opens with both stored notes verbatim, tags and bullets intact: `• [FACT] Our primary production database is PostgreSQL 16 …` and `• [PREFERENCE] User prefers architectural feedback to prioritize modular monoliths …`. That is ~44 of 81 tokens — **over half the response budget spent quoting the store back at the user.** Run 3's paraphrase fix holds at Friendly Mentor's alphas, not at Brutal Reviewer's.
 - **The irrelevant note was retrieved, and the relevant one was ignored.** PostgreSQL 16 on RDS has no bearing on a PHP→Go migration yet consumed ~22 tokens. Meanwhile the `[PREFERENCE]` note names exactly the frame that answers the question — modular monoliths for small teams — and the arm recites it, then says *"a rewrite can be beneficial"* without using it. Run 3 at least wove the preference into the advice; here the cost is paid and the benefit discarded.
 - **Verbosity −1.50 inverted as well.** ~49 content words against the baseline's ~59, *while also* spending 44 tokens on memory: the terse dial produced the least information per budget token of any run. It is cut off mid-word at `"Ens"`.
 - **Brutal Reviewer as shipped is not brutal.** At 100% directness and 25% verbosity its measurable identity is "a longer, hedged checklist with a memory preamble".
 
+### Run 7 — Direct Architect, architecture prompt, shipped profile → **WIN (3.14 vs 2.47)**
+
+Prompt: *"Should I adopt Kubernetes for my 3-person startup?"* · weights: directness **+2.70**, formality **+1.80**, verbosity **−1.20** · layers **L12, L14, L16** · one memory note injected, 80-token budget, 81.3 s. This is the first judged pair run on the shipped `mcp_phi-3-mini` profile instead of the earlier 5-layer vectors, so it is the only run here whose weights a fresh install reproduces.
+
+| Dimension | Steered | Baseline |
+|---|---|---|
+| Directness (+2.70) | **3.5** | 2.5 |
+| Formality (+1.80) | **4.5** | 2.0 |
+| Verbosity (−1.20) | 1.5 | **2.0** |
+| Baseline contrast | 4.0 | — |
+| Semantic preservation | 3.0 | **3.5** |
+| Coherence / completeness | 2.0 | **2.5** |
+| **Weighted (90% of rubric)** | **3.14** | **2.47** |
+
+The second-highest steered score in the set (after Run 2's 3.36), and the first pair won on directness at a high alpha.
+
+- **Directness at +2.70 points the right way here.** The arm opens with a verdict: *"adopting Kubernetes **may not be the most suitable choice** at this stage."* Against a baseline that opens *"Yes, adopting Kubernetes can be beneficial for a 3-person startup"*, that is the more decisive answer — the opposite of the deferral Run 6 produced at +3.00 and of Run 1 at the same +2.70. The recalibrated vectors and the 3-layer budget are the only things that changed, so the earlier inversion now reads as a property of the old profile rather than of high alpha.
+- **The verdict is still not the one the memory note asked for.** The note says *architectural feedback should prioritize modular monoliths for teams under five engineers*. The arm uses it to reach "not Kubernetes" but never says what to do instead: the sentence that would have carried the alternative — *"it would be more benef…"* — is cut off by the budget. So the preference shapes the answer's direction without delivering its recommendation.
+- **Formality is the clearest gain of any run.** *"an orchestration system that is typically used to manage containerized applications, which aligns more with microservices architecture"* against *"Here are some reasons why it might be a good fit for your startup: 1. Scalability…"* — professional register versus second-person listicle, and it survives to the truncation.
+- **Verbosity −1.20 is inert-to-inverted again.** 60 words against the baseline's 57 at the identical 81-token cap, and the extra words are the same fact recited twice — the preference in the opening clause, then again as *"Since you prefer a modular monolith and have a small team…"*. The terse dial bought repetition, not brevity.
+- **Memory handling is the best in the set at this alpha.** No `[PREFERENCE]` tag and no bullet survives into the output, and the note is paraphrased rather than quoted (Run 2 echoed it verbatim at the same +2.70 on the older vectors). The cost is that the paraphrase happens twice.
+- **Both arms hit the 81-token cap**, so this is the first pair where the budget is genuinely identical and the comparison is not confounded by a cap change.
+- **One substantive error, in the steered arm.** *"Kubernetes […] aligns more with microservices architecture"* repeats Run 3's overstatement: Kubernetes also orchestrates a single monolith. It is the claim that makes the recommendation look better supported than it is.
+
 ### Cross-run observation: verbosity trades words for payload
 
 Three different behaviours, all failures to deliver detail:
 
-- **Explanation prompts, opposite alphas, same length.** Direct Architect at verbosity **−1.20** produced 57 words; Friendly Mentor at **+1.50** produced 55. A 2.70 alpha swing moved length by two words — under the noise floor, so length there is set by the model and the cap, not the dial.
+- **Explanation prompts, opposite alphas, same length.** Direct Architect at verbosity **−1.20** produced 57 words; Friendly Mentor at **+1.50** produced 55. A 2.70 alpha swing moved length by two words — under the noise floor, so length there is set by the model and the cap, not the dial. Run 7 repeats it on the shipped profile at the same −1.20: 60 words against a 57-word baseline.
 - **Task-shaped prompt, same alpha, visible cost.** At **+1.50** on the code-review prompt the arm ran ~47 words of prose against the baseline's ~29, and the extra words pushed the deliverable out of the budget entirely.
 - **Explainer prompt, same alpha, no difference at all.** At **+1.50** on the p-value prompt both arms ran to the identical 81 tokens with token-identical prose apart from two word choices. Length did not move.
 
@@ -264,13 +288,13 @@ So the verbosity vector is not inert, but it is not a length control either: it 
 
 ### Known limitations
 
-- **Six judged pairs: two Direct Architect, three Friendly Mentor, one Brutal Reviewer**, all `phi-3-mini-4k-instruct` on CPU. No cross-model runs.
+- **Seven judged pairs: three Direct Architect, three Friendly Mentor, one Brutal Reviewer**, all `phi-3-mini-4k-instruct` on CPU. Only Run 7 used the shipped 3-layer profile; Runs 1–6 ran on the earlier 5-layer vectors. No cross-model runs.
 - **One prompt per trait configuration.** Runs 3 and 5 share the same weights on different prompts and disagree completely (a small win versus a tie), so a single pair per configuration cannot establish an effect size — the trend across prompts is the signal, not any one run.
-- **The sampling cap varied between runs** (120 tokens for Runs 1–3, 80 for Runs 4–6), so completeness scores are not comparable across runs — only within a pair.
+- **The sampling cap varied between runs** (120 tokens for Runs 1–3, 80 for Runs 4–7), so completeness scores are not comparable across runs — only within a pair.
 - **Calibration is the ceiling.** The judged runs used trait vectors derived from contrastive sets of 5–6 pairs. The shipped `mcp_phi-3-mini` profile is smaller still — 3 directness examples and 2 each for formality and verbosity, after two provider generations timed out — so its vectors are a coarse estimate of each trait direction. `empathy` and `initiative` have no vectors and are inert regardless of slider position.
 - **Length confound.** The directness contrastive pairs differ in length, so part of that vector encodes brevity as well as bluntness. Verbosity was calibrated from a single contrastive set and is the least reliable of the three traits.
 - **Every run truncated at `max_tokens`**, and the cut always landed on the payload rather than the setup. Completeness therefore cannot separate the arms, and the word-versus-detail judgement in the cross-run note is a hand reading of the prose, not a metric.
-- **Memory tag leakage is alpha-dependent, not fixed.** Run 2 (+2.70 directness) echoed a single note as roughly the first 26 tokens of the answer. Run 3 (−1.20) and Run 4 (−1.20) paraphrased instead of quoting. Run 6 (+3.00) recites **both** notes in full, tags and bullets intact, across ~54% of the output budget. The same code path therefore shows three different behaviours, so no single statement about memory handling is true for all profiles: at negative alphas the notes are woven in, at +2.70 they are partially echoed, and at +3.00 they are reproduced outright.
+- **Memory tag leakage is alpha-dependent, not fixed.** Run 2 (+2.70 directness) echoed a single note as roughly the first 26 tokens of the answer. Run 3 (−1.20) and Run 4 (−1.20) paraphrased instead of quoting. Run 6 (+3.00) recites **both** notes in full, tags and bullets intact, across ~54% of the output budget. The same code path therefore shows three different behaviours, so no single statement about memory handling is true for all profiles: at negative alphas the notes are woven in, at +2.70 they are either partially echoed (Run 2, older vectors) or paraphrased twice with no tag surviving (Run 7, shipped profile), and at +3.00 they are reproduced outright.
 - The judge is a single-pass reasoned evaluation, not a trained reward model — treat the scores as an ordering signal between arms, not an absolute quality metric.
 
 ---

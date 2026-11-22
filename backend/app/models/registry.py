@@ -4,7 +4,6 @@ import os
 import gc
 import re
 import glob
-import platform
 import torch
 import urllib.request
 import json
@@ -136,47 +135,63 @@ class ModelLoader:
 
     @classmethod
     def get_hf_hub_cache_dir(cls) -> str:
-        """Get the HuggingFace cache directory for models.
+        """Get the HuggingFace hub cache directory used by from_pretrained.
 
-        Resolution order (first match wins):
+        Resolution order (first existing directory wins):
             1. HF_MODEL_LOCAL_PATH  – explicit path to a folder with model files
             2. HF_HUB_CACHE / HUGGINGFACE_HUB_CACHE – standard HF env-vars
-            3. OLLAMA_MODELS        – Ollama's own model store
-                * Linux   default: ~/.ollama/models
-                * macOS   default: ~/.ollama/models
-                * Windows default: %USERPROFILE%\\.ollama\\models
-            4. Platform-default HF cache:
-                * Linux / macOS: ~/.cache/huggingface/hub
-                * Windows:       %USERPROFILE%\\.cache\\huggingface\\hub
+            3. huggingface_hub's own resolved cache (honours HF_HOME / XDG_CACHE_HOME)
+            4. $HF_HOME/hub
+            5. Platform default: ~/.cache/huggingface/hub on Linux, macOS and Windows
+
+        Ollama's model store is used only as a last resort, when no HF cache
+        exists at all. It is deliberately checked *after* the HF candidates:
+        Ollama keeps GGUF blobs there, which from_pretrained cannot load, so
+        preferring it would hide an available HF checkpoint. Installed Ollama
+        models are listed by scan_ollama_models() instead.
         """
         # 1. Explicit model-directory override
         explicit = os.environ.get("HF_MODEL_LOCAL_PATH")
         if explicit:
-            p = str(Path(explicit).expanduser().resolve())
-            if os.path.isdir(p):
-                return p
+            p = Path(explicit).expanduser()
+            if p.is_dir():
+                return str(p.resolve())
+
+        home = Path.home()
+        candidates = []
 
         # 2. Standard HF cache env-vars
         env_dir = os.environ.get("HF_HUB_CACHE") or os.environ.get("HUGGINGFACE_HUB_CACHE")
-        if env_dir and os.path.isdir(env_dir):
-            return env_dir
+        if env_dir:
+            candidates.append(Path(env_dir).expanduser())
 
-        # 3. Ollama model directory (cross-platform)
+        # 3. Whatever huggingface_hub itself resolves (HF_HOME / XDG aware)
+        try:
+            from huggingface_hub import constants as hf_constants
+            candidates.append(Path(hf_constants.HF_HUB_CACHE).expanduser())
+        except Exception:
+            pass
+
+        # 4. $HF_HOME/hub
+        hf_home = os.environ.get("HF_HOME")
+        if hf_home:
+            candidates.append(Path(hf_home).expanduser() / "hub")
+
+        # 5. Platform default
+        candidates.append(home / ".cache" / "huggingface" / "hub")
+
+        for candidate in candidates:
+            if candidate.is_dir():
+                return str(candidate)
+
+        # Last resort: Ollama model store
         ollama_env = os.environ.get("OLLAMA_MODELS")
         if ollama_env and os.path.isdir(ollama_env):
             return ollama_env
-
-        system = platform.system()  # "Linux", "Darwin", "Windows"
-        home = Path.home()
-
-        if system in ("Linux", "Darwin"):
-            ollama_default = home / ".ollama" / "models"
-        else:
-            ollama_default = home / ".ollama" / "models"
+        ollama_default = home / ".ollama" / "models"
         if ollama_default.is_dir():
             return str(ollama_default)
 
-        # 4. Platform-default HF cache
         return str(home / ".cache" / "huggingface" / "hub")
 
     @classmethod
