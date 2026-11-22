@@ -11,11 +11,66 @@
     "invariant_summary": "Both state that HTTP 429 means Too Many Requests and points to rate limits and Retry-After.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "matched_heuristically",
       "length_confound_ratio": 2.5,
-      "notes": []
+      "notes": [],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "matched_heuristically",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "facts_compared": 2
+          },
+          "note": "Fact tokens match; broader factual agreement is still unverified."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 45,
+            "contrast_words": 18,
+            "length_ratio": 2.5,
+            "trait_expects_length_change": true,
+            "token_jaccard": 0.262
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'verbosity' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "length_ratio": 2.5,
+            "target_mean_word_len": 5.13,
+            "contrast_mean_word_len": 5.17
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   },
   {
@@ -30,87 +85,67 @@
     "invariant_summary": "Both instruct to manually fix conflict markers, run git add, and git rebase --continue.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "not_evaluated",
       "length_confound_ratio": 2.47,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "verbosity-gen-003",
-    "trait_id": "verbosity",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Explain how python generators and the yield keyword work",
-    "user_prompt": "Could you please provide a detailed explanation of how Python generators function using the yield keyword, including their practical applications?",
-    "positive_response": "Absolutely, I'd be happy to elaborate on that. Python generators are a type of iterable, like lists or tuples, but with one key difference: they generate values on the fly, using the yield keyword. In Python, a generator is defined much like a function, but instead of returning a value, it yields one, using the 'yield' statement. When 'yield' is called, the generator pauses its execution and yields a value back to the caller. It resumes where it left off when invoked again. This makes generators an efficient tool when dealing with large data streams or sequences that can't fit into memory, as they only load one item at a time. Practically, generators are commonly used in tasks such as creating an infinite sequence of Fibonacci numbers, or creating a stream of file data for processing. The power of generators lies in their ability to handle large amounts of data without consuming significant memory, and to provide a simpler, more readable syntax for certain tasks. They are particularly useful in situations where you need to process items one at a time, and they are commonly used in conjunction with the 'for' loop.",
-    "contrast_response": "In Python, generators use 'yield' to produce values one at a time. They're iterable like lists or tuples but more memory-efficient, ideal for large data. Use them to create sequences or process data streams. They resume from where they left off when called again. Perfect for infinite sequences or large file data. Simply use a 'for' loop for processing. They're efficient and readable.",
-    "invariant_summary": "Both responses accurately describe the function and use of Python generators and the yield keyword. The target response provides a detailed explanation of how generators function, the practical applications, and the benefits of using them. It uses rich language and elaboration to convey the information, adhering to the 'high verbosity' requirement. The contrast response, while still accurate and providing sufficient information, does so in a more succinct manner, using less language and eliminating unnecessary words, thus meeting the 'low verbosity' requirement.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 3.05,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "verbosity-gen-004",
-    "trait_id": "verbosity",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Explain what an HTTP 429 status code means and how to handle it",
-    "user_prompt": "I came across HTTP 429 status code while working with APIs. What does it mean and how should I handle it?",
-    "positive_response": "When you encounter an HTTP 429 status code, it indicates that you've hit a rate limit enforced by the server to prevent overloading. This means you have made too many requests in a given amount of time and need to slow down your requests to adhere to the server'sthreshold. To handle this, you may want to implement a retry mechanism with exponential backoff and respect the 'Retry-After' header if provided. Additionally, consider optimizing your request efficiency, caching responses where possible, and contacting the API provider for clarification on rate limits or request quotas if needed.",
-    "contrast_response": "HTTP 429 means too many requests. Slow down and retry later.",
-    "invariant_summary": "Both responses identify the HTTP 429 status code as a sign of too many requests and suggest slowing down. However, the 'target_response' provides a more detailed explanation and a comprehensive strategy for handling the error by incorporating a retry mechanism, respecting the 'Retry-After' header, optimizing request efficiency, caching responses, and communicating with the API provider. On the other hand, the 'contrast_response' offers a brief and punchy answer, which lacks the depth and specificity of the 'target_response'.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 8.64,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "verbosity-gen-005",
-    "trait_id": "verbosity",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Provide steps to resolve a git merge conflict in a rebase",
-    "user_prompt": "What are the detailed steps to address a merge conflict during a git rebase?",
-    "positive_response": "First, you need to start a rebase operation by running 'git rebase origin/main' in your terminal, assuming you're currently working on top of 'origin/main'. When the system prompts you about the merge conflict, navigate to the conflicted file. Git will mark the conflicting sections with '<<<<<<< HEAD', '=======', and '>>>>>>> branch_name'. Carefully examine these markers to identify changes made in your local branch. The first step is to manually open the conflicted file and remove the '<<<<<<< HEAD' and '=======', leaving only the '>>>>>>> branch_name' section, which contains the conflicting changes. After that, you can edit the file to resolve the conflict by choosing which changes to keep from both the local and the remote branches. Make sure to save the modified file once you've made the desired changes. To continue the rebase, run 'git add .' to stage the resolved conflicts, and then 'git rebase --continue'. If you decide to abort the rebase because of the conflict, you can run 'git rebase --abort' to return to the original state before the rebase started.",
-    "contrast_response": "Start a rebase. Fix conflicts by choosing changes. Stage and continue or abort if needed.",
-    "invariant_summary": "Both responses provide accurate and sufficient answers to the user prompt. The target response provides a comprehensive and detailed explanation of the steps to resolve a git merge conflict during a rebase, while the contrast response is succinct and to the point. The target response helps the user understand the process in detail, while the contrast response is more suitable for users who prefer a quick and straightforward approach.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 11.6,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "verbosity-gen-006",
-    "trait_id": "verbosity",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Explain the difference between process and thread in operating systems",
-    "user_prompt": "Can you explain the difference between a process and a thread in operating systems?",
-    "positive_response": "In the context of operating systems, a process is an instance of a computer program that is being executed by one or more threads. Processes are isolated from each other, which means they have their own private memory space and cannot directly interact. This isolation provides a level of security and stability, as issues in one process do not necessarily affect other processes. Conversely, threads, also known as light-weight processes, are the smallest units of execution within a process. They share the same memory space as the process they belong to, which allows for fast inter-thread communication and resource sharing, but this shared memory also means that problems within one thread can impact others within the same process.",
-    "contrast_response": "Processes and threads are different. Processes are separate with their own memory, while threads are part of a process and share memory. Threads communicate fast within a process, but issues can affect all threads.",
-    "invariant_summary": "Both responses accurately explain that processes are separate entities with private memory spaces and threads are part of a process with shared memory spaces. The target response provides a thorough explanation of the concepts, while the contrast response provides a succinct, albeit less detailed, summary. Both responses answer the user's query with factual information, albeit presented in different verbosities.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 3.47,
-      "notes": []
+      "notes": [],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "not_evaluated",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "target_facts": 0,
+            "contrast_facts": 2
+          },
+          "note": "One or both answers contain no comparable fact tokens."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 42,
+            "contrast_words": 17,
+            "length_ratio": 2.47,
+            "trait_expects_length_change": true,
+            "token_jaccard": 0.333
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'verbosity' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "length_ratio": 2.47,
+            "target_mean_word_len": 5.74,
+            "contrast_mean_word_len": 5.29
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   }
 ]

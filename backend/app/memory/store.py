@@ -53,7 +53,10 @@ def _canonicalize(words: set) -> set:
     return out
 
 
-INITIAL_SEED_MEMORIES = [
+# Demo facts kept for tests only. NEVER loaded into a live store: a memory system
+# whose value is "reliable memory" must not present fabricated facts with
+# provenance="user" as things the user previously told it.
+DEMO_MEMORIES_NEVER_LOADED = [
     {
         "content": "Our primary production database is PostgreSQL 16 on AWS RDS with strict junction tables for many-to-many relationships.",
         "type": MemoryType.FACT,
@@ -101,18 +104,9 @@ class ExternalMemoryStore:
             except Exception as e:
                 print(f"[ExternalMemoryStore] Error loading memory store: {e}")
 
-        # Seed initial memories
-        for seed in INITIAL_SEED_MEMORIES:
-            mem_id = f"mem-{int(time.time())}-{len(self.memories)+1}"
-            item = MemoryItem(
-                memory_id=mem_id,
-                content=seed["content"],
-                type=seed["type"],
-                provenance=seed["provenance"],
-                tags=seed["tags"],
-                enabled=True
-            )
-            self.memories[mem_id] = item
+        # No seeding. A new install starts with an empty store so that every
+        # memory the model can retrieve was actually supplied by the user.
+        self.memories = {}
         self._save_store()
 
     def _save_store(self):
@@ -158,10 +152,11 @@ class ExternalMemoryStore:
         memory_id: str,
         content: Optional[str] = None,
         enabled: Optional[bool] = None,
-        tags: Optional[List[str]] = None
+        tags: Optional[List[str]] = None,
+        owner_id: str = "default-user"
     ) -> Optional[MemoryItem]:
         item = self.memories.get(memory_id)
-        if not item:
+        if not item or item.owner_id != owner_id:
             return None
         if content is not None:
             item.content = content.strip()
@@ -173,23 +168,35 @@ class ExternalMemoryStore:
         self._save_store()
         return item
 
-    def delete_memory(self, memory_id: str) -> bool:
-        if memory_id in self.memories:
+    def delete_memory(self, memory_id: str, owner_id: str = "default-user") -> bool:
+        item = self.memories.get(memory_id)
+        if item is not None and item.owner_id == owner_id:
             del self.memories[memory_id]
             self._save_store()
             return True
         return False
 
-    def list_memories(self, type_filter: Optional[str] = None) -> List[MemoryItem]:
-        items = list(self.memories.values())
+    def list_memories(
+        self, type_filter: Optional[str] = None, owner_id: str = "default-user"
+    ) -> List[MemoryItem]:
+        items = [m for m in self.memories.values() if m.owner_id == owner_id]
         if type_filter:
             items = [m for m in items if m.type.value == type_filter]
         return sorted(items, key=lambda m: m.updated_at, reverse=True)
 
-    def retrieve_relevant(self, query: str, limit: int = 3, threshold: float = 0.08) -> List[MemoryItem]:
+    def retrieve_relevant(
+        self,
+        query: str,
+        limit: int = 3,
+        threshold: float = 0.08,
+        owner_id: str = "default-user",
+    ) -> List[MemoryItem]:
         """
         Token-overlap & keyword relevance retrieval.
         Finds only contextually relevant memories for the incoming user query.
+
+        Retrieval is scoped to `owner_id`: a memory that belongs to another
+        owner must never reach this prompt, however well it scores.
         """
         if not self.master_enabled:
             return []
@@ -201,7 +208,7 @@ class ExternalMemoryStore:
 
         scored_items = []
         for item in self.memories.values():
-            if not item.enabled:
+            if not item.enabled or item.owner_id != owner_id:
                 continue
 
             content_words = _canonicalize(

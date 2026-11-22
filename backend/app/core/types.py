@@ -2,7 +2,7 @@
 
 from enum import Enum
 from typing import Dict, List, Optional, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 import time
 
 
@@ -63,6 +63,12 @@ class ModelFingerprint(BaseModel):
     precision: str = "bfloat16"
     device: str = "cpu"
     revision_hash: Optional[str] = None
+    # Identity of everything that can change the meaning of a steering vector.
+    # A matching hidden size is not proof of matching activation semantics.
+    tokenizer_id: str = ""
+    vocab_hash: str = ""
+    layer_module_path: str = ""
+    extraction_point: str = "decoder_layer_output_residual_stream"
     created_at: float = Field(default_factory=time.time)
 
 
@@ -116,11 +122,16 @@ class ModelDefinition(BaseModel):
 
 class ValidationResult(BaseModel):
     schema_valid: bool = True
-    semantic_equivalence: str = "pending"  # "passed", "flagged", "failed", "pending"
+    # Statuses are honest by default: nothing is "passed" until a stage that can
+    # actually check it has run. "not_evaluated" means unverified, not fine.
+    semantic_equivalence: str = "not_evaluated"
     trait_isolation: str = "pending"
-    factual_consistency: str = "passed"
+    factual_consistency: str = "not_evaluated"
     length_confound_ratio: float = 1.0
     notes: List[str] = []
+    # Per-stage status, criterion and evidence (schema, semantic, factual,
+    # confounds, trait_isolation, human_review).
+    stages: Dict[str, Any] = Field(default_factory=dict)
 
 
 class CalibrationExample(BaseModel):
@@ -166,11 +177,29 @@ class UniversalBehaviourProfile(BaseModel):
     )
     updated_at: float = Field(default_factory=time.time)
 
+    @field_validator("traits")
+    @classmethod
+    def _slider_bounds(cls, value: Dict[str, float]) -> Dict[str, float]:
+        """Slider values are 0.0-1.0; anything outside is rejected at the boundary."""
+        for trait_id, slider in value.items():
+            try:
+                numeric = float(slider)
+            except (TypeError, ValueError):
+                raise ValueError(f"Trait '{trait_id}' must be numeric.")
+            if not 0.0 <= numeric <= 1.0:
+                raise ValueError(
+                    f"Trait '{trait_id}' must be between 0.0 and 1.0 (got {numeric})."
+                )
+        return value
+
 
 class ModelCalibrationProfile(BaseModel):
     mcp_id: str
     model_id: str
     model_fingerprint: str
+    # Full computed fingerprint the MCP was calibrated against. Optional so
+    # profiles written before fingerprint binding still load (they are flagged).
+    fingerprint: Optional[ModelFingerprint] = None
     traits: List[str]
     chosen_layers: Dict[str, List[int]]  # trait_id -> list of layer indices
     vectors: Dict[str, Dict[int, List[float]]]  # trait_id -> layer_id -> vector

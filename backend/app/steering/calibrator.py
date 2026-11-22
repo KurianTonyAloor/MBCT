@@ -16,6 +16,7 @@ from app.providers.manager import ProviderManager
 from app.dataset.generator import DatasetGenerator
 from app.models.registry import ModelLoader
 from app.steering.deriver import VectorDeriver
+from app.steering.compatibility import CompatibilityValidator
 from app.steering.layer_budget import select_injection_layers
 
 
@@ -140,10 +141,17 @@ class CalibrationService:
             print(f"[CalibrationService] Trait '{trait_id}' calibrated across layers {list(artifacts.keys())}.", flush=True)
 
         clean = self.clean_model_key(model_key)
+        # Bind the vectors to the exact runtime they came from: architecture,
+        # vocabulary, layer path and extraction point. A recalibrated profile on
+        # a different tokenizer must not silently reuse these vectors.
+        fingerprint = CompatibilityValidator.compute_fingerprint(
+            model, tokenizer, model_key, hook_manager
+        )
         mcp = ModelCalibrationProfile(
             mcp_id=f"mcp-{clean}-{int(time.time())}",
             model_id=ModelLoader._active_metadata.get("target_path", model_key),
             model_fingerprint=f"{clean}-{model.__class__.__name__}",
+            fingerprint=fingerprint,
             traits=traits,
             chosen_layers=chosen_layers,
             vectors=all_vectors,

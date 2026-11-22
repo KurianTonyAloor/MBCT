@@ -6,9 +6,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -0.6779102683067322,
-        "Direct Architect": -0.6105839014053345,
-        "Friendly Mentor": -0.7112212181091309,
-        "Brutal Reviewer": -0.5862598419189453
+        "Direct Architect": -0.6345792412757874,
+        "Friendly Mentor": -0.667759895324707,
+        "Brutal Reviewer": -0.620989978313446
       },
       "n_tokens": 8
     },
@@ -18,9 +18,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.562316656112671,
-        "Direct Architect": -2.564941644668579,
-        "Friendly Mentor": -2.4714627265930176,
-        "Brutal Reviewer": -2.431286334991455
+        "Direct Architect": -2.6556506156921387,
+        "Friendly Mentor": -2.3753597736358643,
+        "Brutal Reviewer": -2.639941692352295
       },
       "n_tokens": 8
     },
@@ -30,9 +30,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -1.3097469806671143,
-        "Direct Architect": -1.383073329925537,
-        "Friendly Mentor": -1.2665607929229736,
-        "Brutal Reviewer": -1.4241565465927124
+        "Direct Architect": -1.367859125137329,
+        "Friendly Mentor": -1.2867463827133179,
+        "Brutal Reviewer": -1.3633443117141724
       },
       "n_tokens": 8
     },
@@ -42,9 +42,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -1.5135209560394287,
-        "Direct Architect": -1.4491000175476074,
-        "Friendly Mentor": -1.5114914178848267,
-        "Brutal Reviewer": -1.3699290752410889
+        "Direct Architect": -1.5644807815551758,
+        "Friendly Mentor": -1.3903863430023193,
+        "Brutal Reviewer": -1.4820175170898438
       },
       "n_tokens": 8
     },
@@ -54,9 +54,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.973527431488037,
-        "Direct Architect": -2.7021472454071045,
-        "Friendly Mentor": -3.076908588409424,
-        "Brutal Reviewer": -2.629563808441162
+        "Direct Architect": -2.7824442386627197,
+        "Friendly Mentor": -2.9768755435943604,
+        "Brutal Reviewer": -2.733689785003662
       },
       "n_tokens": 8
     },
@@ -66,9 +66,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -3.1979072093963623,
-        "Direct Architect": -3.180992364883423,
-        "Friendly Mentor": -3.1732254028320312,
-        "Brutal Reviewer": -3.02958607673645
+        "Direct Architect": -3.311431646347046,
+        "Friendly Mentor": -3.045358180999756,
+        "Brutal Reviewer": -3.2810349464416504
       },
       "n_tokens": 8
     },
@@ -78,9 +78,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.1942601203918457,
-        "Direct Architect": -2.15702748298645,
-        "Friendly Mentor": -2.1087677478790283,
-        "Brutal Reviewer": -2.0049188137054443
+        "Direct Architect": -2.1740775108337402,
+        "Friendly Mentor": -2.01665997505188,
+        "Brutal Reviewer": -2.074500799179077
       },
       "n_tokens": 8
     },
@@ -90,9 +90,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.4264435768127441,
-        "Direct Architect": -1.4288418292999268,
-        "Friendly Mentor": -1.3831350803375244,
-        "Brutal Reviewer": -1.3695855140686035
+        "Direct Architect": -1.5133965015411377,
+        "Friendly Mentor": -1.2855795621871948,
+        "Brutal Reviewer": -1.5034537315368652
       },
       "n_tokens": 8
     },
@@ -102,9 +102,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -3.639320135116577,
-        "Direct Architect": -3.648259401321411,
-        "Friendly Mentor": -3.6817269325256348,
-        "Brutal Reviewer": -3.553785800933838
+        "Direct Architect": -3.705500841140747,
+        "Friendly Mentor": -3.6206068992614746,
+        "Brutal Reviewer": -3.6977076530456543
       },
       "n_tokens": 8
     },
@@ -114,9 +114,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -3.5531821250915527,
-        "Direct Architect": -3.596151113510132,
-        "Friendly Mentor": -3.5790493488311768,
-        "Brutal Reviewer": -3.488206386566162
+        "Direct Architect": -3.6412887573242188,
+        "Friendly Mentor": -3.413560152053833,
+        "Brutal Reviewer": -3.673536777496338
       },
       "n_tokens": 8
     },
@@ -126,9 +126,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -3.1103861331939697,
-        "Direct Architect": -3.041311502456665,
-        "Friendly Mentor": -3.289388656616211,
-        "Brutal Reviewer": -2.910776376724243
+        "Direct Architect": -3.2523136138916016,
+        "Friendly Mentor": -2.9165093898773193,
+        "Brutal Reviewer": -3.170295000076294
       },
       "n_tokens": 8
     },
@@ -138,9 +138,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -5.677101135253906,
-        "Direct Architect": -5.670079231262207,
-        "Friendly Mentor": -5.704415321350098,
-        "Brutal Reviewer": -5.410457611083984
+        "Direct Architect": -6.0464935302734375,
+        "Friendly Mentor": -5.3662872314453125,
+        "Brutal Reviewer": -5.846922397613525
       },
       "n_tokens": 8
     },
@@ -150,9 +150,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -0.6329036951065063,
-        "Direct Architect": -0.5931148529052734,
-        "Friendly Mentor": -0.6323060989379883,
-        "Brutal Reviewer": -0.6354103684425354
+        "Direct Architect": -0.6297811269760132,
+        "Friendly Mentor": -0.6189485788345337,
+        "Brutal Reviewer": -0.5989357829093933
       },
       "n_tokens": 8
     },
@@ -162,9 +162,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.4208879470825195,
-        "Direct Architect": -2.271409273147583,
-        "Friendly Mentor": -2.4914913177490234,
-        "Brutal Reviewer": -2.0635621547698975
+        "Direct Architect": -2.469236373901367,
+        "Friendly Mentor": -2.3791937828063965,
+        "Brutal Reviewer": -2.2782037258148193
       },
       "n_tokens": 8
     },
@@ -174,9 +174,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.505993366241455,
-        "Direct Architect": -2.3988962173461914,
-        "Friendly Mentor": -2.5305628776550293,
-        "Brutal Reviewer": -2.112622022628784
+        "Direct Architect": -2.639526128768921,
+        "Friendly Mentor": -2.1979289054870605,
+        "Brutal Reviewer": -2.494978427886963
       },
       "n_tokens": 8
     },
@@ -186,9 +186,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -4.142634391784668,
-        "Direct Architect": -4.0909833908081055,
-        "Friendly Mentor": -4.235021114349365,
-        "Brutal Reviewer": -3.865856170654297
+        "Direct Architect": -4.312985420227051,
+        "Friendly Mentor": -3.9228620529174805,
+        "Brutal Reviewer": -4.266404151916504
       },
       "n_tokens": 8
     },
@@ -198,9 +198,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -1.956088900566101,
-        "Direct Architect": -1.9405285120010376,
-        "Friendly Mentor": -1.9785059690475464,
-        "Brutal Reviewer": -1.853371500968933
+        "Direct Architect": -2.1751468181610107,
+        "Friendly Mentor": -1.806444525718689,
+        "Brutal Reviewer": -2.1029152870178223
       },
       "n_tokens": 8
     },
@@ -210,9 +210,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -3.1889562606811523,
-        "Direct Architect": -3.0659308433532715,
-        "Friendly Mentor": -3.1878573894500732,
-        "Brutal Reviewer": -2.9244697093963623
+        "Direct Architect": -3.3070755004882812,
+        "Friendly Mentor": -3.0291497707366943,
+        "Brutal Reviewer": -3.1888279914855957
       },
       "n_tokens": 8
     },
@@ -222,9 +222,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -3.103938579559326,
-        "Direct Architect": -3.068002939224243,
-        "Friendly Mentor": -3.0695531368255615,
-        "Brutal Reviewer": -2.769397735595703
+        "Direct Architect": -3.257253646850586,
+        "Friendly Mentor": -2.9004125595092773,
+        "Brutal Reviewer": -2.9806432723999023
       },
       "n_tokens": 8
     },
@@ -234,9 +234,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -2.868283748626709,
-        "Direct Architect": -2.9439682960510254,
-        "Friendly Mentor": -2.8009884357452393,
-        "Brutal Reviewer": -2.7605152130126953
+        "Direct Architect": -3.003687858581543,
+        "Friendly Mentor": -2.6368401050567627,
+        "Brutal Reviewer": -2.983076333999634
       },
       "n_tokens": 8
     },
@@ -246,9 +246,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -1.2180734872817993,
-        "Direct Architect": -1.1695001125335693,
-        "Friendly Mentor": -1.2360693216323853,
-        "Brutal Reviewer": -1.070477843284607
+        "Direct Architect": -1.2871583700180054,
+        "Friendly Mentor": -1.1425899267196655,
+        "Brutal Reviewer": -1.2194453477859497
       },
       "n_tokens": 8
     },
@@ -258,9 +258,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.8735156059265137,
-        "Direct Architect": -2.6162869930267334,
-        "Friendly Mentor": -2.999772548675537,
-        "Brutal Reviewer": -2.5078413486480713
+        "Direct Architect": -2.817108631134033,
+        "Friendly Mentor": -2.757772207260132,
+        "Brutal Reviewer": -2.798260450363159
       },
       "n_tokens": 8
     },
@@ -270,9 +270,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -3.332977533340454,
-        "Direct Architect": -3.4031834602355957,
-        "Friendly Mentor": -3.253267765045166,
-        "Brutal Reviewer": -3.3729164600372314
+        "Direct Architect": -3.437166690826416,
+        "Friendly Mentor": -3.2659714221954346,
+        "Brutal Reviewer": -3.421283006668091
       },
       "n_tokens": 8
     },
@@ -282,9 +282,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -4.045233249664307,
-        "Direct Architect": -3.986152172088623,
-        "Friendly Mentor": -4.0408148765563965,
-        "Brutal Reviewer": -3.2616007328033447
+        "Direct Architect": -4.409764289855957,
+        "Friendly Mentor": -3.226649761199951,
+        "Brutal Reviewer": -4.275890350341797
       },
       "n_tokens": 8
     },
@@ -294,9 +294,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.521239757537842,
-        "Direct Architect": -2.6008048057556152,
-        "Friendly Mentor": -2.3975021839141846,
-        "Brutal Reviewer": -2.472817897796631
+        "Direct Architect": -2.7243568897247314,
+        "Friendly Mentor": -2.24281907081604,
+        "Brutal Reviewer": -2.6359200477600098
       },
       "n_tokens": 8
     },
@@ -306,9 +306,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -3.046323299407959,
-        "Direct Architect": -2.9139089584350586,
-        "Friendly Mentor": -2.9870636463165283,
-        "Brutal Reviewer": -2.80013370513916
+        "Direct Architect": -2.988790512084961,
+        "Friendly Mentor": -2.9637436866760254,
+        "Brutal Reviewer": -2.910672187805176
       },
       "n_tokens": 8
     },
@@ -318,9 +318,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -5.3904523849487305,
-        "Direct Architect": -5.186313629150391,
-        "Friendly Mentor": -5.3493428230285645,
-        "Brutal Reviewer": -5.036334991455078
+        "Direct Architect": -5.396371364593506,
+        "Friendly Mentor": -5.218041896820068,
+        "Brutal Reviewer": -5.264075756072998
       },
       "n_tokens": 8
     },
@@ -330,9 +330,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.358297348022461,
-        "Direct Architect": -2.3331642150878906,
-        "Friendly Mentor": -2.413081645965576,
-        "Brutal Reviewer": -2.1674537658691406
+        "Direct Architect": -2.497873544692993,
+        "Friendly Mentor": -2.2070083618164062,
+        "Brutal Reviewer": -2.4365479946136475
       },
       "n_tokens": 8
     },
@@ -342,9 +342,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -0.46923163533210754,
-        "Direct Architect": -0.42813530564308167,
-        "Friendly Mentor": -0.4845544695854187,
-        "Brutal Reviewer": -0.4228927791118622
+        "Direct Architect": -0.43100887537002563,
+        "Friendly Mentor": -0.5050961375236511,
+        "Brutal Reviewer": -0.40190625190734863
       },
       "n_tokens": 8
     },
@@ -354,9 +354,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -4.518081188201904,
-        "Direct Architect": -4.465549945831299,
-        "Friendly Mentor": -4.566766738891602,
-        "Brutal Reviewer": -4.428165912628174
+        "Direct Architect": -4.644644737243652,
+        "Friendly Mentor": -4.412623882293701,
+        "Brutal Reviewer": -4.618465900421143
       },
       "n_tokens": 8
     },
@@ -366,9 +366,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.818971872329712,
-        "Direct Architect": -2.8282642364501953,
-        "Friendly Mentor": -2.7290196418762207,
-        "Brutal Reviewer": -2.7030763626098633
+        "Direct Architect": -2.893846273422241,
+        "Friendly Mentor": -2.6652283668518066,
+        "Brutal Reviewer": -2.8054285049438477
       },
       "n_tokens": 8
     },
@@ -378,9 +378,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -4.141890048980713,
-        "Direct Architect": -4.118818283081055,
-        "Friendly Mentor": -4.18943452835083,
-        "Brutal Reviewer": -3.8560595512390137
+        "Direct Architect": -4.3067755699157715,
+        "Friendly Mentor": -3.9493510723114014,
+        "Brutal Reviewer": -4.212732315063477
       },
       "n_tokens": 8
     },
@@ -390,9 +390,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -1.966225028038025,
-        "Direct Architect": -2.0101354122161865,
-        "Friendly Mentor": -2.0171778202056885,
-        "Brutal Reviewer": -1.885128140449524
+        "Direct Architect": -2.1366782188415527,
+        "Friendly Mentor": -1.7751977443695068,
+        "Brutal Reviewer": -2.1024010181427
       },
       "n_tokens": 8
     },
@@ -402,9 +402,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -1.1514325141906738,
-        "Direct Architect": -1.063387393951416,
-        "Friendly Mentor": -1.1577397584915161,
-        "Brutal Reviewer": -1.1335408687591553
+        "Direct Architect": -1.0783519744873047,
+        "Friendly Mentor": -1.1602959632873535,
+        "Brutal Reviewer": -1.091379165649414
       },
       "n_tokens": 8
     },
@@ -414,9 +414,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -1.7570922374725342,
-        "Direct Architect": -1.7668232917785645,
-        "Friendly Mentor": -1.734149694442749,
-        "Brutal Reviewer": -1.6478745937347412
+        "Direct Architect": -1.8873789310455322,
+        "Friendly Mentor": -1.606763482093811,
+        "Brutal Reviewer": -1.8661150932312012
       },
       "n_tokens": 8
     },
@@ -426,9 +426,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.107285976409912,
-        "Direct Architect": -2.274496078491211,
-        "Friendly Mentor": -2.0403106212615967,
-        "Brutal Reviewer": -2.145596504211426
+        "Direct Architect": -2.244249105453491,
+        "Friendly Mentor": -2.000189781188965,
+        "Brutal Reviewer": -2.1746411323547363
       },
       "n_tokens": 8
     },
@@ -438,9 +438,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.493220806121826,
-        "Direct Architect": -2.3422679901123047,
-        "Friendly Mentor": -2.610936403274536,
-        "Brutal Reviewer": -2.2250826358795166
+        "Direct Architect": -2.4292380809783936,
+        "Friendly Mentor": -2.439375638961792,
+        "Brutal Reviewer": -2.4461112022399902
       },
       "n_tokens": 8
     },
@@ -450,9 +450,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -3.134467363357544,
-        "Direct Architect": -3.161106824874878,
-        "Friendly Mentor": -3.1630890369415283,
-        "Brutal Reviewer": -3.0020296573638916
+        "Direct Architect": -3.291839599609375,
+        "Friendly Mentor": -2.993288040161133,
+        "Brutal Reviewer": -3.2271392345428467
       },
       "n_tokens": 8
     },
@@ -462,9 +462,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.973598003387451,
-        "Direct Architect": -2.944279193878174,
-        "Friendly Mentor": -3.1240062713623047,
-        "Brutal Reviewer": -2.7858879566192627
+        "Direct Architect": -3.2418651580810547,
+        "Friendly Mentor": -2.845616102218628,
+        "Brutal Reviewer": -3.101518154144287
       },
       "n_tokens": 8
     },
@@ -474,9 +474,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.813286781311035,
-        "Direct Architect": -2.833906650543213,
-        "Friendly Mentor": -2.838876724243164,
-        "Brutal Reviewer": -2.6963789463043213
+        "Direct Architect": -3.064617156982422,
+        "Friendly Mentor": -2.611872673034668,
+        "Brutal Reviewer": -3.1353468894958496
       },
       "n_tokens": 8
     },
@@ -486,9 +486,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -3.1788527965545654,
-        "Direct Architect": -3.2889771461486816,
-        "Friendly Mentor": -3.2092132568359375,
-        "Brutal Reviewer": -3.037374496459961
+        "Direct Architect": -3.4494144916534424,
+        "Friendly Mentor": -2.969202995300293,
+        "Brutal Reviewer": -3.31770396232605
       },
       "n_tokens": 8
     },
@@ -498,9 +498,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.2079286575317383,
-        "Direct Architect": -2.2103939056396484,
-        "Friendly Mentor": -2.1538779735565186,
-        "Brutal Reviewer": -2.0931715965270996
+        "Direct Architect": -2.292076349258423,
+        "Friendly Mentor": -2.0474116802215576,
+        "Brutal Reviewer": -2.287109375
       },
       "n_tokens": 8
     },
@@ -510,9 +510,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -1.8284857273101807,
-        "Direct Architect": -1.7005186080932617,
-        "Friendly Mentor": -1.8379064798355103,
-        "Brutal Reviewer": -1.570827841758728
+        "Direct Architect": -1.8344509601593018,
+        "Friendly Mentor": -1.6542725563049316,
+        "Brutal Reviewer": -1.798169732093811
       },
       "n_tokens": 8
     },
@@ -522,9 +522,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -1.6575430631637573,
-        "Direct Architect": -1.6500413417816162,
-        "Friendly Mentor": -1.7050516605377197,
-        "Brutal Reviewer": -1.6167691946029663
+        "Direct Architect": -1.7349821329116821,
+        "Friendly Mentor": -1.5602713823318481,
+        "Brutal Reviewer": -1.740519404411316
       },
       "n_tokens": 8
     },
@@ -534,9 +534,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -1.434756875038147,
-        "Direct Architect": -1.3264827728271484,
-        "Friendly Mentor": -1.5880091190338135,
-        "Brutal Reviewer": -1.2927589416503906
+        "Direct Architect": -1.3997259140014648,
+        "Friendly Mentor": -1.474297285079956,
+        "Brutal Reviewer": -1.4030072689056396
       },
       "n_tokens": 8
     },
@@ -546,9 +546,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.8105804920196533,
-        "Direct Architect": -2.7128777503967285,
-        "Friendly Mentor": -2.9174492359161377,
-        "Brutal Reviewer": -2.6141409873962402
+        "Direct Architect": -2.982802629470825,
+        "Friendly Mentor": -2.6376545429229736,
+        "Brutal Reviewer": -2.9052960872650146
       },
       "n_tokens": 8
     },
@@ -558,9 +558,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -1.3445689678192139,
-        "Direct Architect": -1.2750170230865479,
-        "Friendly Mentor": -1.390063762664795,
-        "Brutal Reviewer": -1.1923284530639648
+        "Direct Architect": -1.3370431661605835,
+        "Friendly Mentor": -1.3035939931869507,
+        "Brutal Reviewer": -1.3145112991333008
       },
       "n_tokens": 8
     },
@@ -570,9 +570,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -1.0818461179733276,
-        "Direct Architect": -1.0181941986083984,
-        "Friendly Mentor": -1.0761409997940063,
-        "Brutal Reviewer": -0.9169462323188782
+        "Direct Architect": -1.1201162338256836,
+        "Friendly Mentor": -0.963573694229126,
+        "Brutal Reviewer": -1.0705304145812988
       },
       "n_tokens": 8
     },
@@ -582,9 +582,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -3.387031078338623,
-        "Direct Architect": -3.3126487731933594,
-        "Friendly Mentor": -3.472707986831665,
-        "Brutal Reviewer": -3.1515862941741943
+        "Direct Architect": -3.4055845737457275,
+        "Friendly Mentor": -3.3640999794006348,
+        "Brutal Reviewer": -3.308882474899292
       },
       "n_tokens": 8
     },
@@ -594,9 +594,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -0.9405580163002014,
-        "Direct Architect": -0.9568287134170532,
-        "Friendly Mentor": -0.9218046069145203,
-        "Brutal Reviewer": -0.8617854714393616
+        "Direct Architect": -1.0000016689300537,
+        "Friendly Mentor": -0.8768421411514282,
+        "Brutal Reviewer": -0.9772394299507141
       },
       "n_tokens": 8
     },
@@ -606,9 +606,9 @@
       "n_prompt_tokens": 31,
       "scores": {
         "baseline": -3.641446590423584,
-        "Direct Architect": -3.4931602478027344,
-        "Friendly Mentor": -3.8026700019836426,
-        "Brutal Reviewer": -3.3227779865264893
+        "Direct Architect": -3.6473121643066406,
+        "Friendly Mentor": -3.5746212005615234,
+        "Brutal Reviewer": -3.4648845195770264
       },
       "n_tokens": 8
     },
@@ -618,9 +618,9 @@
       "n_prompt_tokens": 30,
       "scores": {
         "baseline": -1.362292766571045,
-        "Direct Architect": -1.304221272468567,
-        "Friendly Mentor": -1.3979642391204834,
-        "Brutal Reviewer": -1.2516602277755737
+        "Direct Architect": -1.4320120811462402,
+        "Friendly Mentor": -1.2567497491836548,
+        "Brutal Reviewer": -1.3950684070587158
       },
       "n_tokens": 8
     },
@@ -630,9 +630,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -2.4757962226867676,
-        "Direct Architect": -2.3945236206054688,
-        "Friendly Mentor": -2.4433932304382324,
-        "Brutal Reviewer": -2.2198524475097656
+        "Direct Architect": -2.592820167541504,
+        "Friendly Mentor": -2.3425354957580566,
+        "Brutal Reviewer": -2.4758665561676025
       },
       "n_tokens": 8
     },
@@ -642,9 +642,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -1.9046167135238647,
-        "Direct Architect": -2.0712616443634033,
-        "Friendly Mentor": -1.8288085460662842,
-        "Brutal Reviewer": -1.9300625324249268
+        "Direct Architect": -2.093306064605713,
+        "Friendly Mentor": -1.7719179391860962,
+        "Brutal Reviewer": -1.9669973850250244
       },
       "n_tokens": 8
     },
@@ -654,9 +654,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -1.5892832279205322,
-        "Direct Architect": -1.5067096948623657,
-        "Friendly Mentor": -1.6438030004501343,
-        "Brutal Reviewer": -1.3980281352996826
+        "Direct Architect": -1.5541969537734985,
+        "Friendly Mentor": -1.5817116498947144,
+        "Brutal Reviewer": -1.4712048768997192
       },
       "n_tokens": 8
     },
@@ -666,9 +666,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.8266501426696777,
-        "Direct Architect": -2.8520560264587402,
-        "Friendly Mentor": -2.915328025817871,
-        "Brutal Reviewer": -2.7165956497192383
+        "Direct Architect": -3.073512554168701,
+        "Friendly Mentor": -2.7163171768188477,
+        "Brutal Reviewer": -3.017449378967285
       },
       "n_tokens": 8
     },
@@ -678,9 +678,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -2.2827532291412354,
-        "Direct Architect": -1.9725375175476074,
-        "Friendly Mentor": -2.405557155609131,
-        "Brutal Reviewer": -1.8014553785324097
+        "Direct Architect": -2.1650402545928955,
+        "Friendly Mentor": -2.1720073223114014,
+        "Brutal Reviewer": -2.0168135166168213
       },
       "n_tokens": 8
     },
@@ -690,9 +690,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -2.782207489013672,
-        "Direct Architect": -2.5233635902404785,
-        "Friendly Mentor": -2.9021694660186768,
-        "Brutal Reviewer": -2.2728030681610107
+        "Direct Architect": -2.8740997314453125,
+        "Friendly Mentor": -2.4680495262145996,
+        "Brutal Reviewer": -2.8209738731384277
       },
       "n_tokens": 8
     },
@@ -702,9 +702,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -1.197472095489502,
-        "Direct Architect": -1.15031898021698,
-        "Friendly Mentor": -1.2235794067382812,
-        "Brutal Reviewer": -1.0793968439102173
+        "Direct Architect": -1.227306604385376,
+        "Friendly Mentor": -1.1177737712860107,
+        "Brutal Reviewer": -1.1911877393722534
       },
       "n_tokens": 8
     },
@@ -714,9 +714,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -2.457401752471924,
-        "Direct Architect": -2.445282459259033,
-        "Friendly Mentor": -2.4749603271484375,
-        "Brutal Reviewer": -2.4153835773468018
+        "Direct Architect": -2.516308069229126,
+        "Friendly Mentor": -2.426813840866089,
+        "Brutal Reviewer": -2.4927284717559814
       },
       "n_tokens": 8
     },
@@ -726,9 +726,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.8344717025756836,
-        "Direct Architect": -2.8204619884490967,
-        "Friendly Mentor": -2.792808771133423,
-        "Brutal Reviewer": -2.6716415882110596
+        "Direct Architect": -2.888519763946533,
+        "Friendly Mentor": -2.6700439453125,
+        "Brutal Reviewer": -2.7949769496917725
       },
       "n_tokens": 8
     },
@@ -738,9 +738,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -1.0472863912582397,
-        "Direct Architect": -0.9401744604110718,
-        "Friendly Mentor": -1.0817484855651855,
-        "Brutal Reviewer": -0.8582683801651001
+        "Direct Architect": -0.9604102373123169,
+        "Friendly Mentor": -1.0043352842330933,
+        "Brutal Reviewer": -0.887784481048584
       },
       "n_tokens": 8
     },
@@ -750,9 +750,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -1.4932429790496826,
-        "Direct Architect": -1.2908707857131958,
-        "Friendly Mentor": -1.6464612483978271,
-        "Brutal Reviewer": -1.1961318254470825
+        "Direct Architect": -1.4554517269134521,
+        "Friendly Mentor": -1.4488525390625,
+        "Brutal Reviewer": -1.4147506952285767
       },
       "n_tokens": 8
     },
@@ -762,9 +762,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -2.036383867263794,
-        "Direct Architect": -1.8068958520889282,
-        "Friendly Mentor": -2.2190005779266357,
-        "Brutal Reviewer": -1.7331057786941528
+        "Direct Architect": -1.953127145767212,
+        "Friendly Mentor": -2.0481481552124023,
+        "Brutal Reviewer": -1.925537347793579
       },
       "n_tokens": 8
     },
@@ -774,9 +774,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -1.033549189567566,
-        "Direct Architect": -1.104027271270752,
-        "Friendly Mentor": -0.9362297654151917,
-        "Brutal Reviewer": -1.0209006071090698
+        "Direct Architect": -1.1274137496948242,
+        "Friendly Mentor": -0.9825148582458496,
+        "Brutal Reviewer": -0.9873026013374329
       },
       "n_tokens": 8
     },
@@ -786,9 +786,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -1.7834525108337402,
-        "Direct Architect": -1.7298080921173096,
-        "Friendly Mentor": -1.768428087234497,
-        "Brutal Reviewer": -1.6963207721710205
+        "Direct Architect": -1.7836759090423584,
+        "Friendly Mentor": -1.7404701709747314,
+        "Brutal Reviewer": -1.783150315284729
       },
       "n_tokens": 8
     },
@@ -798,9 +798,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -3.9230422973632812,
-        "Direct Architect": -3.759408712387085,
-        "Friendly Mentor": -3.862370491027832,
-        "Brutal Reviewer": -3.5463595390319824
+        "Direct Architect": -3.9132063388824463,
+        "Friendly Mentor": -3.8411293029785156,
+        "Brutal Reviewer": -3.7363104820251465
       },
       "n_tokens": 8
     },
@@ -810,9 +810,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -1.0492534637451172,
-        "Direct Architect": -0.9417726993560791,
-        "Friendly Mentor": -1.0882480144500732,
-        "Brutal Reviewer": -0.8303511142730713
+        "Direct Architect": -1.0077147483825684,
+        "Friendly Mentor": -1.0455137491226196,
+        "Brutal Reviewer": -0.8952203392982483
       },
       "n_tokens": 8
     },
@@ -822,9 +822,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -1.743720293045044,
-        "Direct Architect": -1.6257216930389404,
-        "Friendly Mentor": -1.8165593147277832,
-        "Brutal Reviewer": -1.5293755531311035
+        "Direct Architect": -1.6530429124832153,
+        "Friendly Mentor": -1.793329119682312,
+        "Brutal Reviewer": -1.6354608535766602
       },
       "n_tokens": 8
     },
@@ -834,9 +834,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.498612880706787,
-        "Direct Architect": -2.549091339111328,
-        "Friendly Mentor": -2.473660707473755,
-        "Brutal Reviewer": -2.5310301780700684
+        "Direct Architect": -2.539234161376953,
+        "Friendly Mentor": -2.452260971069336,
+        "Brutal Reviewer": -2.478010892868042
       },
       "n_tokens": 8
     },
@@ -846,9 +846,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -1.7514064311981201,
-        "Direct Architect": -1.732305645942688,
-        "Friendly Mentor": -1.7975518703460693,
-        "Brutal Reviewer": -1.6055489778518677
+        "Direct Architect": -1.8609849214553833,
+        "Friendly Mentor": -1.5905497074127197,
+        "Brutal Reviewer": -1.8079551458358765
       },
       "n_tokens": 8
     },
@@ -858,9 +858,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -5.506992816925049,
-        "Direct Architect": -5.329156875610352,
-        "Friendly Mentor": -5.564866065979004,
-        "Brutal Reviewer": -5.150728225708008
+        "Direct Architect": -5.635279655456543,
+        "Friendly Mentor": -5.267284870147705,
+        "Brutal Reviewer": -5.50623893737793
       },
       "n_tokens": 8
     },
@@ -870,9 +870,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.843971014022827,
-        "Direct Architect": -2.7503485679626465,
-        "Friendly Mentor": -2.895610809326172,
-        "Brutal Reviewer": -2.59605073928833
+        "Direct Architect": -2.9358432292938232,
+        "Friendly Mentor": -2.742302179336548,
+        "Brutal Reviewer": -2.892076015472412
       },
       "n_tokens": 8
     },
@@ -882,9 +882,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -1.8503986597061157,
-        "Direct Architect": -1.7190217971801758,
-        "Friendly Mentor": -1.9431105852127075,
-        "Brutal Reviewer": -1.6282442808151245
+        "Direct Architect": -1.85811185836792,
+        "Friendly Mentor": -1.8570345640182495,
+        "Brutal Reviewer": -1.825850248336792
       },
       "n_tokens": 8
     },
@@ -894,9 +894,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.2483208179473877,
-        "Direct Architect": -2.2384872436523438,
-        "Friendly Mentor": -2.2138917446136475,
-        "Brutal Reviewer": -2.135608196258545
+        "Direct Architect": -2.3433048725128174,
+        "Friendly Mentor": -2.1850268840789795,
+        "Brutal Reviewer": -2.24391508102417
       },
       "n_tokens": 8
     },
@@ -906,9 +906,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -0.7472096681594849,
-        "Direct Architect": -0.6646610498428345,
-        "Friendly Mentor": -0.7966267466545105,
-        "Brutal Reviewer": -0.5890442132949829
+        "Direct Architect": -0.7414593696594238,
+        "Friendly Mentor": -0.7287565469741821,
+        "Brutal Reviewer": -0.6648833751678467
       },
       "n_tokens": 8
     },
@@ -918,9 +918,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -2.0308544635772705,
-        "Direct Architect": -2.010568380355835,
-        "Friendly Mentor": -2.006514310836792,
-        "Brutal Reviewer": -1.9928364753723145
+        "Direct Architect": -2.097994565963745,
+        "Friendly Mentor": -1.9040522575378418,
+        "Brutal Reviewer": -2.1463916301727295
       },
       "n_tokens": 8
     },
@@ -930,9 +930,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.0556414127349854,
-        "Direct Architect": -2.074692487716675,
-        "Friendly Mentor": -2.0293169021606445,
-        "Brutal Reviewer": -1.9608548879623413
+        "Direct Architect": -2.138491630554199,
+        "Friendly Mentor": -1.921612024307251,
+        "Brutal Reviewer": -2.1193954944610596
       },
       "n_tokens": 8
     },
@@ -942,9 +942,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -3.084573268890381,
-        "Direct Architect": -2.955764055252075,
-        "Friendly Mentor": -3.1336662769317627,
-        "Brutal Reviewer": -2.869713068008423
+        "Direct Architect": -3.172899007797241,
+        "Friendly Mentor": -2.9001753330230713,
+        "Brutal Reviewer": -3.222702980041504
       },
       "n_tokens": 8
     },
@@ -954,9 +954,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -1.415144681930542,
-        "Direct Architect": -1.4680441617965698,
-        "Friendly Mentor": -1.3729199171066284,
-        "Brutal Reviewer": -1.3292362689971924
+        "Direct Architect": -1.4950239658355713,
+        "Friendly Mentor": -1.2744196653366089,
+        "Brutal Reviewer": -1.4064834117889404
       },
       "n_tokens": 8
     },
@@ -966,9 +966,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -1.590822458267212,
-        "Direct Architect": -1.594630479812622,
-        "Friendly Mentor": -1.5507715940475464,
-        "Brutal Reviewer": -1.5146560668945312
+        "Direct Architect": -1.6548185348510742,
+        "Friendly Mentor": -1.4767980575561523,
+        "Brutal Reviewer": -1.5715786218643188
       },
       "n_tokens": 8
     },
@@ -978,9 +978,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -1.654294490814209,
-        "Direct Architect": -1.5270562171936035,
-        "Friendly Mentor": -1.7612450122833252,
-        "Brutal Reviewer": -1.441936731338501
+        "Direct Architect": -1.6054991483688354,
+        "Friendly Mentor": -1.5855993032455444,
+        "Brutal Reviewer": -1.5271958112716675
       },
       "n_tokens": 8
     },
@@ -990,9 +990,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -2.5957605838775635,
-        "Direct Architect": -2.2841572761535645,
-        "Friendly Mentor": -2.7093849182128906,
-        "Brutal Reviewer": -2.047416925430298
+        "Direct Architect": -2.4049878120422363,
+        "Friendly Mentor": -2.6275229454040527,
+        "Brutal Reviewer": -2.237255334854126
       },
       "n_tokens": 8
     },
@@ -1002,9 +1002,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -1.9419136047363281,
-        "Direct Architect": -1.7934519052505493,
-        "Friendly Mentor": -2.0632429122924805,
-        "Brutal Reviewer": -1.6247857809066772
+        "Direct Architect": -2.0173702239990234,
+        "Friendly Mentor": -1.8609881401062012,
+        "Brutal Reviewer": -1.9087929725646973
       },
       "n_tokens": 8
     },
@@ -1014,9 +1014,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -2.3067736625671387,
-        "Direct Architect": -2.3304672241210938,
-        "Friendly Mentor": -2.288397789001465,
-        "Brutal Reviewer": -2.1846346855163574
+        "Direct Architect": -2.5172088146209717,
+        "Friendly Mentor": -2.1775996685028076,
+        "Brutal Reviewer": -2.471874713897705
       },
       "n_tokens": 8
     },
@@ -1026,9 +1026,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.9593000411987305,
-        "Direct Architect": -2.768770456314087,
-        "Friendly Mentor": -2.966539144515991,
-        "Brutal Reviewer": -2.698923349380493
+        "Direct Architect": -2.9225664138793945,
+        "Friendly Mentor": -2.8422813415527344,
+        "Brutal Reviewer": -2.8919835090637207
       },
       "n_tokens": 8
     },
@@ -1038,9 +1038,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -1.3675565719604492,
-        "Direct Architect": -1.1247146129608154,
-        "Friendly Mentor": -1.513700008392334,
-        "Brutal Reviewer": -0.9956657886505127
+        "Direct Architect": -1.3523340225219727,
+        "Friendly Mentor": -1.3180657625198364,
+        "Brutal Reviewer": -1.2252907752990723
       },
       "n_tokens": 8
     },
@@ -1050,9 +1050,9 @@
       "n_prompt_tokens": 30,
       "scores": {
         "baseline": -1.7078323364257812,
-        "Direct Architect": -1.7367792129516602,
-        "Friendly Mentor": -1.679247498512268,
-        "Brutal Reviewer": -1.6020082235336304
+        "Direct Architect": -1.8229080438613892,
+        "Friendly Mentor": -1.4928276538848877,
+        "Brutal Reviewer": -1.7478151321411133
       },
       "n_tokens": 8
     },
@@ -1062,9 +1062,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -1.604841709136963,
-        "Direct Architect": -1.715226411819458,
-        "Friendly Mentor": -1.5668573379516602,
-        "Brutal Reviewer": -1.6388030052185059
+        "Direct Architect": -1.7358524799346924,
+        "Friendly Mentor": -1.5310444831848145,
+        "Brutal Reviewer": -1.6598355770111084
       },
       "n_tokens": 8
     },
@@ -1074,9 +1074,9 @@
       "n_prompt_tokens": 31,
       "scores": {
         "baseline": -1.6599681377410889,
-        "Direct Architect": -1.616988182067871,
-        "Friendly Mentor": -1.692294716835022,
-        "Brutal Reviewer": -1.5390129089355469
+        "Direct Architect": -1.6798622608184814,
+        "Friendly Mentor": -1.6581850051879883,
+        "Brutal Reviewer": -1.624567985534668
       },
       "n_tokens": 8
     },
@@ -1086,9 +1086,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.0437302589416504,
-        "Direct Architect": -2.0607240200042725,
-        "Friendly Mentor": -1.9719151258468628,
-        "Brutal Reviewer": -1.9529411792755127
+        "Direct Architect": -2.1271231174468994,
+        "Friendly Mentor": -1.873521327972412,
+        "Brutal Reviewer": -2.161907911300659
       },
       "n_tokens": 8
     },
@@ -1098,9 +1098,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -3.9406518936157227,
-        "Direct Architect": -4.017275810241699,
-        "Friendly Mentor": -3.952256917953491,
-        "Brutal Reviewer": -3.898430585861206
+        "Direct Architect": -4.132410049438477,
+        "Friendly Mentor": -3.862558364868164,
+        "Brutal Reviewer": -4.073935508728027
       },
       "n_tokens": 8
     },
@@ -1110,9 +1110,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -1.3168578147888184,
-        "Direct Architect": -1.374968409538269,
-        "Friendly Mentor": -1.317617416381836,
-        "Brutal Reviewer": -1.4074980020523071
+        "Direct Architect": -1.3321118354797363,
+        "Friendly Mentor": -1.3344342708587646,
+        "Brutal Reviewer": -1.372838020324707
       },
       "n_tokens": 8
     },
@@ -1122,9 +1122,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -0.6885809302330017,
-        "Direct Architect": -0.7453422546386719,
-        "Friendly Mentor": -0.6231412887573242,
-        "Brutal Reviewer": -0.7016863822937012
+        "Direct Architect": -0.7500383853912354,
+        "Friendly Mentor": -0.6019118428230286,
+        "Brutal Reviewer": -0.7246485352516174
       },
       "n_tokens": 8
     },
@@ -1134,9 +1134,9 @@
       "n_prompt_tokens": 27,
       "scores": {
         "baseline": -0.8001230955123901,
-        "Direct Architect": -0.8575754761695862,
-        "Friendly Mentor": -0.7232131361961365,
-        "Brutal Reviewer": -0.7801992297172546
+        "Direct Architect": -0.8244891166687012,
+        "Friendly Mentor": -0.7439254522323608,
+        "Brutal Reviewer": -0.7465610504150391
       },
       "n_tokens": 8
     },
@@ -1146,9 +1146,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.859677791595459,
-        "Direct Architect": -2.7683463096618652,
-        "Friendly Mentor": -2.942910671234131,
-        "Brutal Reviewer": -2.7952005863189697
+        "Direct Architect": -2.8458714485168457,
+        "Friendly Mentor": -2.880552291870117,
+        "Brutal Reviewer": -2.870619297027588
       },
       "n_tokens": 8
     },
@@ -1158,9 +1158,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.5743751525878906,
-        "Direct Architect": -2.312108039855957,
-        "Friendly Mentor": -2.787954807281494,
-        "Brutal Reviewer": -2.264932155609131
+        "Direct Architect": -2.4412682056427,
+        "Friendly Mentor": -2.647857904434204,
+        "Brutal Reviewer": -2.4859118461608887
       },
       "n_tokens": 8
     },
@@ -1170,9 +1170,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -1.3726983070373535,
-        "Direct Architect": -1.3732037544250488,
-        "Friendly Mentor": -1.4118340015411377,
-        "Brutal Reviewer": -1.4275330305099487
+        "Direct Architect": -1.2961921691894531,
+        "Friendly Mentor": -1.4866856336593628,
+        "Brutal Reviewer": -1.3028943538665771
       },
       "n_tokens": 8
     },
@@ -1182,9 +1182,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -2.3230347633361816,
-        "Direct Architect": -2.190295696258545,
-        "Friendly Mentor": -2.3649120330810547,
-        "Brutal Reviewer": -2.2085442543029785
+        "Direct Architect": -2.186177968978882,
+        "Friendly Mentor": -2.476494073867798,
+        "Brutal Reviewer": -2.0908634662628174
       },
       "n_tokens": 8
     },
@@ -1194,9 +1194,9 @@
       "n_prompt_tokens": 14,
       "scores": {
         "baseline": -1.407378077507019,
-        "Direct Architect": -1.3438377380371094,
-        "Friendly Mentor": -1.4645878076553345,
-        "Brutal Reviewer": -1.3508999347686768
+        "Direct Architect": -1.4097068309783936,
+        "Friendly Mentor": -1.499210238456726,
+        "Brutal Reviewer": -1.342396855354309
       },
       "n_tokens": 8
     },
@@ -1206,9 +1206,9 @@
       "n_prompt_tokens": 11,
       "scores": {
         "baseline": -0.9594836235046387,
-        "Direct Architect": -0.8392825722694397,
-        "Friendly Mentor": -0.9967181086540222,
-        "Brutal Reviewer": -0.8818135261535645
+        "Direct Architect": -0.8491702079772949,
+        "Friendly Mentor": -1.0356619358062744,
+        "Brutal Reviewer": -0.8342254757881165
       },
       "n_tokens": 8
     },
@@ -1218,9 +1218,9 @@
       "n_prompt_tokens": 14,
       "scores": {
         "baseline": -3.170970916748047,
-        "Direct Architect": -3.2479004859924316,
-        "Friendly Mentor": -3.221851110458374,
-        "Brutal Reviewer": -3.379425048828125
+        "Direct Architect": -3.1206765174865723,
+        "Friendly Mentor": -3.307255506515503,
+        "Brutal Reviewer": -3.1855266094207764
       },
       "n_tokens": 8
     },
@@ -1230,9 +1230,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.496062755584717,
-        "Direct Architect": -2.249629259109497,
-        "Friendly Mentor": -2.6759345531463623,
-        "Brutal Reviewer": -2.305410385131836
+        "Direct Architect": -2.3218743801116943,
+        "Friendly Mentor": -2.6577134132385254,
+        "Brutal Reviewer": -2.3623766899108887
       },
       "n_tokens": 8
     },
@@ -1242,9 +1242,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -1.7746236324310303,
-        "Direct Architect": -1.7013170719146729,
-        "Friendly Mentor": -1.8458142280578613,
-        "Brutal Reviewer": -1.6573363542556763
+        "Direct Architect": -1.9135692119598389,
+        "Friendly Mentor": -1.6498533487319946,
+        "Brutal Reviewer": -1.8351370096206665
       },
       "n_tokens": 8
     },
@@ -1254,9 +1254,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -2.189772367477417,
-        "Direct Architect": -2.0634899139404297,
-        "Friendly Mentor": -2.348771810531616,
-        "Brutal Reviewer": -2.0560922622680664
+        "Direct Architect": -2.15206241607666,
+        "Friendly Mentor": -2.2448034286499023,
+        "Brutal Reviewer": -2.154012441635132
       },
       "n_tokens": 8
     },
@@ -1266,9 +1266,9 @@
       "n_prompt_tokens": 11,
       "scores": {
         "baseline": -2.8509292602539062,
-        "Direct Architect": -2.799149513244629,
-        "Friendly Mentor": -2.9087584018707275,
-        "Brutal Reviewer": -2.764552116394043
+        "Direct Architect": -2.893301010131836,
+        "Friendly Mentor": -2.8518238067626953,
+        "Brutal Reviewer": -2.9253907203674316
       },
       "n_tokens": 8
     },
@@ -1278,9 +1278,9 @@
       "n_prompt_tokens": 12,
       "scores": {
         "baseline": -2.047638416290283,
-        "Direct Architect": -1.944602131843567,
-        "Friendly Mentor": -2.1759796142578125,
-        "Brutal Reviewer": -1.9478623867034912
+        "Direct Architect": -1.883941888809204,
+        "Friendly Mentor": -2.1559970378875732,
+        "Brutal Reviewer": -1.943496823310852
       },
       "n_tokens": 8
     },
@@ -1290,9 +1290,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -2.1830637454986572,
-        "Direct Architect": -1.9635708332061768,
-        "Friendly Mentor": -2.343745470046997,
-        "Brutal Reviewer": -2.0013413429260254
+        "Direct Architect": -2.0223922729492188,
+        "Friendly Mentor": -2.270380735397339,
+        "Brutal Reviewer": -2.107517719268799
       },
       "n_tokens": 8
     },
@@ -1302,9 +1302,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.8042244911193848,
-        "Direct Architect": -2.7589197158813477,
-        "Friendly Mentor": -2.8378360271453857,
-        "Brutal Reviewer": -2.712395191192627
+        "Direct Architect": -2.8161799907684326,
+        "Friendly Mentor": -2.8193726539611816,
+        "Brutal Reviewer": -2.7617969512939453
       },
       "n_tokens": 8
     },
@@ -1314,9 +1314,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -2.293168306350708,
-        "Direct Architect": -2.0258641242980957,
-        "Friendly Mentor": -2.5199196338653564,
-        "Brutal Reviewer": -2.1909735202789307
+        "Direct Architect": -2.070126533508301,
+        "Friendly Mentor": -2.5005033016204834,
+        "Brutal Reviewer": -2.2281148433685303
       },
       "n_tokens": 8
     },
@@ -1326,9 +1326,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.0178334712982178,
-        "Direct Architect": -1.9712928533554077,
-        "Friendly Mentor": -2.081997871398926,
-        "Brutal Reviewer": -1.902721881866455
+        "Direct Architect": -2.1704061031341553,
+        "Friendly Mentor": -1.8728175163269043,
+        "Brutal Reviewer": -2.1757986545562744
       },
       "n_tokens": 8
     },
@@ -1338,9 +1338,9 @@
       "n_prompt_tokens": 24,
       "scores": {
         "baseline": -2.2463040351867676,
-        "Direct Architect": -2.17183256149292,
-        "Friendly Mentor": -2.320345163345337,
-        "Brutal Reviewer": -2.0303807258605957
+        "Direct Architect": -2.3370044231414795,
+        "Friendly Mentor": -2.1662168502807617,
+        "Brutal Reviewer": -2.176494836807251
       },
       "n_tokens": 8
     },
@@ -1350,9 +1350,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.1701245307922363,
-        "Direct Architect": -2.1383161544799805,
-        "Friendly Mentor": -2.1552700996398926,
-        "Brutal Reviewer": -2.0336458683013916
+        "Direct Architect": -2.309335708618164,
+        "Friendly Mentor": -1.998840570449829,
+        "Brutal Reviewer": -2.318213701248169
       },
       "n_tokens": 8
     },
@@ -1362,9 +1362,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -3.7484242916107178,
-        "Direct Architect": -3.438105583190918,
-        "Friendly Mentor": -4.039920330047607,
-        "Brutal Reviewer": -3.2256534099578857
+        "Direct Architect": -3.7718632221221924,
+        "Friendly Mentor": -3.656541347503662,
+        "Brutal Reviewer": -3.610544204711914
       },
       "n_tokens": 8
     },
@@ -1374,9 +1374,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -1.6145644187927246,
-        "Direct Architect": -1.4273755550384521,
-        "Friendly Mentor": -1.705259084701538,
-        "Brutal Reviewer": -1.3227463960647583
+        "Direct Architect": -1.5672019720077515,
+        "Friendly Mentor": -1.5628429651260376,
+        "Brutal Reviewer": -1.5522836446762085
       },
       "n_tokens": 8
     },
@@ -1386,9 +1386,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -2.6773762702941895,
-        "Direct Architect": -2.8832390308380127,
-        "Friendly Mentor": -2.6077880859375,
-        "Brutal Reviewer": -2.8677167892456055
+        "Direct Architect": -2.9437613487243652,
+        "Friendly Mentor": -2.586970567703247,
+        "Brutal Reviewer": -2.9447433948516846
       },
       "n_tokens": 8
     },
@@ -1398,9 +1398,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.967226266860962,
-        "Direct Architect": -2.985809803009033,
-        "Friendly Mentor": -3.017803430557251,
-        "Brutal Reviewer": -3.034097194671631
+        "Direct Architect": -3.062349319458008,
+        "Friendly Mentor": -2.962566375732422,
+        "Brutal Reviewer": -3.0820271968841553
       },
       "n_tokens": 8
     },
@@ -1410,9 +1410,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.9867361783981323,
-        "Direct Architect": -1.9260566234588623,
-        "Friendly Mentor": -2.0507142543792725,
-        "Brutal Reviewer": -1.984216570854187
+        "Direct Architect": -1.8600326776504517,
+        "Friendly Mentor": -2.124014377593994,
+        "Brutal Reviewer": -1.8610167503356934
       },
       "n_tokens": 8
     },
@@ -1422,9 +1422,9 @@
       "n_prompt_tokens": 26,
       "scores": {
         "baseline": -3.27164626121521,
-        "Direct Architect": -3.36490797996521,
-        "Friendly Mentor": -3.3380541801452637,
-        "Brutal Reviewer": -3.170117139816284
+        "Direct Architect": -3.5070290565490723,
+        "Friendly Mentor": -3.051135778427124,
+        "Brutal Reviewer": -3.526540517807007
       },
       "n_tokens": 8
     },
@@ -1434,9 +1434,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -2.8736116886138916,
-        "Direct Architect": -2.737008810043335,
-        "Friendly Mentor": -3.0835323333740234,
-        "Brutal Reviewer": -2.7105753421783447
+        "Direct Architect": -2.8313474655151367,
+        "Friendly Mentor": -2.8850862979888916,
+        "Brutal Reviewer": -2.8873343467712402
       },
       "n_tokens": 8
     },
@@ -1446,9 +1446,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.3190908432006836,
-        "Direct Architect": -2.2592153549194336,
-        "Friendly Mentor": -2.476516008377075,
-        "Brutal Reviewer": -2.2595925331115723
+        "Direct Architect": -2.250845432281494,
+        "Friendly Mentor": -2.405259132385254,
+        "Brutal Reviewer": -2.3154237270355225
       },
       "n_tokens": 8
     },
@@ -1458,9 +1458,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.795273542404175,
-        "Direct Architect": -2.7202868461608887,
-        "Friendly Mentor": -2.8901278972625732,
-        "Brutal Reviewer": -2.64308762550354
+        "Direct Architect": -2.8537142276763916,
+        "Friendly Mentor": -2.790712594985962,
+        "Brutal Reviewer": -2.8262813091278076
       },
       "n_tokens": 8
     },
@@ -1470,9 +1470,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -1.804523229598999,
-        "Direct Architect": -1.584882140159607,
-        "Friendly Mentor": -1.9910856485366821,
-        "Brutal Reviewer": -1.560227870941162
+        "Direct Architect": -1.7213208675384521,
+        "Friendly Mentor": -1.808721899986267,
+        "Brutal Reviewer": -1.7220853567123413
       },
       "n_tokens": 8
     },
@@ -1482,9 +1482,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -1.826845645904541,
-        "Direct Architect": -1.7809871435165405,
-        "Friendly Mentor": -1.9546422958374023,
-        "Brutal Reviewer": -1.840671420097351
+        "Direct Architect": -1.8708128929138184,
+        "Friendly Mentor": -1.9925615787506104,
+        "Brutal Reviewer": -1.9190551042556763
       },
       "n_tokens": 8
     },
@@ -1494,9 +1494,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -3.4318411350250244,
-        "Direct Architect": -3.2748255729675293,
-        "Friendly Mentor": -3.521613359451294,
-        "Brutal Reviewer": -3.175290822982788
+        "Direct Architect": -3.3544609546661377,
+        "Friendly Mentor": -3.4563112258911133,
+        "Brutal Reviewer": -3.331005096435547
       },
       "n_tokens": 8
     },
@@ -1506,9 +1506,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -1.6887726783752441,
-        "Direct Architect": -1.7002487182617188,
-        "Friendly Mentor": -1.7152249813079834,
-        "Brutal Reviewer": -1.6196155548095703
+        "Direct Architect": -1.6655436754226685,
+        "Friendly Mentor": -1.688704252243042,
+        "Brutal Reviewer": -1.6776072978973389
       },
       "n_tokens": 8
     },
@@ -1518,9 +1518,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.7082000970840454,
-        "Direct Architect": -1.5601894855499268,
-        "Friendly Mentor": -1.7529205083847046,
-        "Brutal Reviewer": -1.578734040260315
+        "Direct Architect": -1.5823179483413696,
+        "Friendly Mentor": -1.7416260242462158,
+        "Brutal Reviewer": -1.5852519273757935
       },
       "n_tokens": 8
     },
@@ -1530,9 +1530,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -2.4394283294677734,
-        "Direct Architect": -2.2652032375335693,
-        "Friendly Mentor": -2.601682662963867,
-        "Brutal Reviewer": -2.3535022735595703
+        "Direct Architect": -2.3501229286193848,
+        "Friendly Mentor": -2.567246437072754,
+        "Brutal Reviewer": -2.396036386489868
       },
       "n_tokens": 8
     },
@@ -1542,9 +1542,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.2924578189849854,
-        "Direct Architect": -2.05287504196167,
-        "Friendly Mentor": -2.43436861038208,
-        "Brutal Reviewer": -2.0982120037078857
+        "Direct Architect": -2.16119122505188,
+        "Friendly Mentor": -2.315014362335205,
+        "Brutal Reviewer": -2.2322189807891846
       },
       "n_tokens": 8
     },
@@ -1554,9 +1554,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -1.5769599676132202,
-        "Direct Architect": -1.600174903869629,
-        "Friendly Mentor": -1.6351232528686523,
-        "Brutal Reviewer": -1.7347080707550049
+        "Direct Architect": -1.4814468622207642,
+        "Friendly Mentor": -1.7630358934402466,
+        "Brutal Reviewer": -1.593468189239502
       },
       "n_tokens": 8
     },
@@ -1566,9 +1566,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.8454513549804688,
-        "Direct Architect": -2.721726417541504,
-        "Friendly Mentor": -2.954801559448242,
-        "Brutal Reviewer": -2.698580265045166
+        "Direct Architect": -2.8143937587738037,
+        "Friendly Mentor": -2.8669705390930176,
+        "Brutal Reviewer": -2.87341570854187
       },
       "n_tokens": 8
     },
@@ -1578,9 +1578,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -1.848642110824585,
-        "Direct Architect": -1.8612269163131714,
-        "Friendly Mentor": -1.8804614543914795,
-        "Brutal Reviewer": -1.86979079246521
+        "Direct Architect": -1.87746262550354,
+        "Friendly Mentor": -1.900863766670227,
+        "Brutal Reviewer": -1.8911466598510742
       },
       "n_tokens": 8
     },
@@ -1590,9 +1590,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.019538402557373,
-        "Direct Architect": -1.9550987482070923,
-        "Friendly Mentor": -2.0689330101013184,
-        "Brutal Reviewer": -1.9237868785858154
+        "Direct Architect": -2.0410702228546143,
+        "Friendly Mentor": -1.9693396091461182,
+        "Brutal Reviewer": -2.0173466205596924
       },
       "n_tokens": 8
     },
@@ -1602,9 +1602,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.909962773323059,
-        "Direct Architect": -1.8441081047058105,
-        "Friendly Mentor": -2.0293757915496826,
-        "Brutal Reviewer": -1.9126521348953247
+        "Direct Architect": -1.8463000059127808,
+        "Friendly Mentor": -2.0393500328063965,
+        "Brutal Reviewer": -1.8833308219909668
       },
       "n_tokens": 8
     },
@@ -1614,9 +1614,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -3.275097608566284,
-        "Direct Architect": -3.0168604850769043,
-        "Friendly Mentor": -3.449671506881714,
-        "Brutal Reviewer": -3.035386800765991
+        "Direct Architect": -3.1900634765625,
+        "Friendly Mentor": -3.287034749984741,
+        "Brutal Reviewer": -3.2428793907165527
       },
       "n_tokens": 8
     },
@@ -1626,9 +1626,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -2.426250457763672,
-        "Direct Architect": -2.369579315185547,
-        "Friendly Mentor": -2.4730803966522217,
-        "Brutal Reviewer": -2.2762584686279297
+        "Direct Architect": -2.461711883544922,
+        "Friendly Mentor": -2.306759834289551,
+        "Brutal Reviewer": -2.4850478172302246
       },
       "n_tokens": 8
     },
@@ -1638,9 +1638,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -1.7302865982055664,
-        "Direct Architect": -1.7679516077041626,
-        "Friendly Mentor": -1.76667058467865,
-        "Brutal Reviewer": -1.7195485830307007
+        "Direct Architect": -1.8595421314239502,
+        "Friendly Mentor": -1.63416588306427,
+        "Brutal Reviewer": -1.84536612033844
       },
       "n_tokens": 8
     },
@@ -1650,9 +1650,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.019426107406616,
-        "Direct Architect": -1.898646593093872,
-        "Friendly Mentor": -2.1266486644744873,
-        "Brutal Reviewer": -1.988750696182251
+        "Direct Architect": -1.9157181978225708,
+        "Friendly Mentor": -2.113210439682007,
+        "Brutal Reviewer": -1.936142086982727
       },
       "n_tokens": 8
     },
@@ -1662,9 +1662,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -1.6771655082702637,
-        "Direct Architect": -1.6699388027191162,
-        "Friendly Mentor": -1.7617533206939697,
-        "Brutal Reviewer": -1.7416987419128418
+        "Direct Architect": -1.7367522716522217,
+        "Friendly Mentor": -1.7104684114456177,
+        "Brutal Reviewer": -1.7362675666809082
       },
       "n_tokens": 8
     },
@@ -1674,9 +1674,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -0.9339594841003418,
-        "Direct Architect": -0.8618922233581543,
-        "Friendly Mentor": -0.9976069927215576,
-        "Brutal Reviewer": -0.8961361646652222
+        "Direct Architect": -0.9086809754371643,
+        "Friendly Mentor": -0.9697243571281433,
+        "Brutal Reviewer": -0.8890971541404724
       },
       "n_tokens": 8
     },
@@ -1686,9 +1686,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.647221326828003,
-        "Direct Architect": -1.5979573726654053,
-        "Friendly Mentor": -1.6983031034469604,
-        "Brutal Reviewer": -1.7117500305175781
+        "Direct Architect": -1.538118600845337,
+        "Friendly Mentor": -1.7311959266662598,
+        "Brutal Reviewer": -1.5996085405349731
       },
       "n_tokens": 8
     },
@@ -1698,9 +1698,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -4.267155647277832,
-        "Direct Architect": -4.298421859741211,
-        "Friendly Mentor": -4.270525932312012,
-        "Brutal Reviewer": -4.298347473144531
+        "Direct Architect": -4.32859992980957,
+        "Friendly Mentor": -4.254647254943848,
+        "Brutal Reviewer": -4.405734062194824
       },
       "n_tokens": 8
     },
@@ -1710,9 +1710,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -3.073249340057373,
-        "Direct Architect": -3.0279722213745117,
-        "Friendly Mentor": -3.1618337631225586,
-        "Brutal Reviewer": -3.0212671756744385
+        "Direct Architect": -2.9258196353912354,
+        "Friendly Mentor": -3.1584770679473877,
+        "Brutal Reviewer": -2.999863386154175
       },
       "n_tokens": 8
     },
@@ -1722,9 +1722,9 @@
       "n_prompt_tokens": 25,
       "scores": {
         "baseline": -2.1459314823150635,
-        "Direct Architect": -2.022918462753296,
-        "Friendly Mentor": -2.2176573276519775,
-        "Brutal Reviewer": -1.8558332920074463
+        "Direct Architect": -2.1917853355407715,
+        "Friendly Mentor": -2.0562314987182617,
+        "Brutal Reviewer": -2.09390926361084
       },
       "n_tokens": 8
     },
@@ -1734,9 +1734,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.1859748363494873,
-        "Direct Architect": -2.275109052658081,
-        "Friendly Mentor": -2.2435436248779297,
-        "Brutal Reviewer": -2.2315258979797363
+        "Direct Architect": -2.3087072372436523,
+        "Friendly Mentor": -2.190095901489258,
+        "Brutal Reviewer": -2.3528547286987305
       },
       "n_tokens": 8
     },
@@ -1746,9 +1746,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.3149514198303223,
-        "Direct Architect": -2.16021990776062,
-        "Friendly Mentor": -2.4276111125946045,
-        "Brutal Reviewer": -2.0640697479248047
+        "Direct Architect": -2.2382123470306396,
+        "Friendly Mentor": -2.346081018447876,
+        "Brutal Reviewer": -2.206667184829712
       },
       "n_tokens": 8
     },
@@ -1758,9 +1758,9 @@
       "n_prompt_tokens": 11,
       "scores": {
         "baseline": -2.624443292617798,
-        "Direct Architect": -2.4549756050109863,
-        "Friendly Mentor": -2.6745166778564453,
-        "Brutal Reviewer": -2.481536388397217
+        "Direct Architect": -2.507209300994873,
+        "Friendly Mentor": -2.6692166328430176,
+        "Brutal Reviewer": -2.4975154399871826
       },
       "n_tokens": 8
     },
@@ -1770,9 +1770,9 @@
       "n_prompt_tokens": 11,
       "scores": {
         "baseline": -2.4747958183288574,
-        "Direct Architect": -2.377685785293579,
-        "Friendly Mentor": -2.480928421020508,
-        "Brutal Reviewer": -2.3041181564331055
+        "Direct Architect": -2.436922788619995,
+        "Friendly Mentor": -2.43025541305542,
+        "Brutal Reviewer": -2.3521947860717773
       },
       "n_tokens": 8
     },
@@ -1782,9 +1782,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -2.5610291957855225,
-        "Direct Architect": -2.572575569152832,
-        "Friendly Mentor": -2.6553337574005127,
-        "Brutal Reviewer": -2.566493272781372
+        "Direct Architect": -2.5388476848602295,
+        "Friendly Mentor": -2.6514973640441895,
+        "Brutal Reviewer": -2.4828240871429443
       },
       "n_tokens": 8
     },
@@ -1794,9 +1794,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -1.6740920543670654,
-        "Direct Architect": -1.6439272165298462,
-        "Friendly Mentor": -1.6742419004440308,
-        "Brutal Reviewer": -1.694995403289795
+        "Direct Architect": -1.6119190454483032,
+        "Friendly Mentor": -1.7987940311431885,
+        "Brutal Reviewer": -1.6361743211746216
       },
       "n_tokens": 8
     },
@@ -1806,9 +1806,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -1.8819561004638672,
-        "Direct Architect": -1.7649543285369873,
-        "Friendly Mentor": -1.9368977546691895,
-        "Brutal Reviewer": -1.7426509857177734
+        "Direct Architect": -1.9263839721679688,
+        "Friendly Mentor": -1.7877200841903687,
+        "Brutal Reviewer": -1.8557995557785034
       },
       "n_tokens": 8
     },
@@ -1818,9 +1818,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -2.0614309310913086,
-        "Direct Architect": -2.006495952606201,
-        "Friendly Mentor": -2.1947579383850098,
-        "Brutal Reviewer": -1.938439130783081
+        "Direct Architect": -2.081082820892334,
+        "Friendly Mentor": -2.1172714233398438,
+        "Brutal Reviewer": -2.0058352947235107
       },
       "n_tokens": 8
     },
@@ -1830,9 +1830,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.047625780105591,
-        "Direct Architect": -1.945235013961792,
-        "Friendly Mentor": -2.0456154346466064,
-        "Brutal Reviewer": -1.8102457523345947
+        "Direct Architect": -2.089007616043091,
+        "Friendly Mentor": -1.9065272808074951,
+        "Brutal Reviewer": -2.0225777626037598
       },
       "n_tokens": 8
     },
@@ -1842,9 +1842,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -3.038536548614502,
-        "Direct Architect": -2.9828271865844727,
-        "Friendly Mentor": -2.987949848175049,
-        "Brutal Reviewer": -2.985306978225708
+        "Direct Architect": -3.0650196075439453,
+        "Friendly Mentor": -2.946206569671631,
+        "Brutal Reviewer": -3.041804552078247
       },
       "n_tokens": 8
     },
@@ -1854,9 +1854,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -1.909599781036377,
-        "Direct Architect": -1.7874451875686646,
-        "Friendly Mentor": -1.9870511293411255,
-        "Brutal Reviewer": -1.745773434638977
+        "Direct Architect": -1.8302568197250366,
+        "Friendly Mentor": -1.9292644262313843,
+        "Brutal Reviewer": -1.7962539196014404
       },
       "n_tokens": 8
     },
@@ -1866,9 +1866,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -4.9159770011901855,
-        "Direct Architect": -4.975383281707764,
-        "Friendly Mentor": -4.841348648071289,
-        "Brutal Reviewer": -4.907161712646484
+        "Direct Architect": -5.178071022033691,
+        "Friendly Mentor": -4.6846442222595215,
+        "Brutal Reviewer": -5.088386535644531
       },
       "n_tokens": 8
     },
@@ -1878,9 +1878,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -1.4095757007598877,
-        "Direct Architect": -1.2701441049575806,
-        "Friendly Mentor": -1.4869544506072998,
-        "Brutal Reviewer": -1.3028079271316528
+        "Direct Architect": -1.2805898189544678,
+        "Friendly Mentor": -1.522025227546692,
+        "Brutal Reviewer": -1.1935853958129883
       },
       "n_tokens": 8
     },
@@ -1890,9 +1890,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.362490653991699,
-        "Direct Architect": -2.348658800125122,
-        "Friendly Mentor": -2.431814432144165,
-        "Brutal Reviewer": -2.2954752445220947
+        "Direct Architect": -2.495645761489868,
+        "Friendly Mentor": -2.256636142730713,
+        "Brutal Reviewer": -2.5300774574279785
       },
       "n_tokens": 8
     },
@@ -1902,9 +1902,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.8246123790740967,
-        "Direct Architect": -2.784921884536743,
-        "Friendly Mentor": -2.899953842163086,
-        "Brutal Reviewer": -2.8099851608276367
+        "Direct Architect": -2.8600246906280518,
+        "Friendly Mentor": -2.794520378112793,
+        "Brutal Reviewer": -2.8586156368255615
       },
       "n_tokens": 8
     },
@@ -1914,9 +1914,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -1.5041115283966064,
-        "Direct Architect": -1.4393762350082397,
-        "Friendly Mentor": -1.5621281862258911,
-        "Brutal Reviewer": -1.4229812622070312
+        "Direct Architect": -1.4633153676986694,
+        "Friendly Mentor": -1.5434612035751343,
+        "Brutal Reviewer": -1.469388723373413
       },
       "n_tokens": 8
     },
@@ -1926,9 +1926,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.059384346008301,
-        "Direct Architect": -2.0861525535583496,
-        "Friendly Mentor": -2.0978033542633057,
-        "Brutal Reviewer": -2.0407521724700928
+        "Direct Architect": -2.216562271118164,
+        "Friendly Mentor": -1.898571252822876,
+        "Brutal Reviewer": -2.1934289932250977
       },
       "n_tokens": 8
     },
@@ -1938,9 +1938,9 @@
       "n_prompt_tokens": 11,
       "scores": {
         "baseline": -2.5102853775024414,
-        "Direct Architect": -2.4100341796875,
-        "Friendly Mentor": -2.4816322326660156,
-        "Brutal Reviewer": -2.363490343093872
+        "Direct Architect": -2.4769351482391357,
+        "Friendly Mentor": -2.438312530517578,
+        "Brutal Reviewer": -2.4456238746643066
       },
       "n_tokens": 8
     },
@@ -1950,9 +1950,9 @@
       "n_prompt_tokens": 10,
       "scores": {
         "baseline": -3.187774181365967,
-        "Direct Architect": -3.0133965015411377,
-        "Friendly Mentor": -3.3698856830596924,
-        "Brutal Reviewer": -2.947080135345459
+        "Direct Architect": -3.212209701538086,
+        "Friendly Mentor": -3.2063610553741455,
+        "Brutal Reviewer": -3.1635708808898926
       },
       "n_tokens": 8
     },
@@ -1962,9 +1962,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.849259853363037,
-        "Direct Architect": -2.7206645011901855,
-        "Friendly Mentor": -2.9556169509887695,
-        "Brutal Reviewer": -2.633474349975586
+        "Direct Architect": -2.936063051223755,
+        "Friendly Mentor": -2.7591142654418945,
+        "Brutal Reviewer": -2.9372377395629883
       },
       "n_tokens": 8
     },
@@ -1974,9 +1974,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -1.7173197269439697,
-        "Direct Architect": -1.7268939018249512,
-        "Friendly Mentor": -1.8062007427215576,
-        "Brutal Reviewer": -1.639232873916626
+        "Direct Architect": -1.762956142425537,
+        "Friendly Mentor": -1.7204015254974365,
+        "Brutal Reviewer": -1.797074794769287
       },
       "n_tokens": 8
     },
@@ -1986,9 +1986,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.991580009460449,
-        "Direct Architect": -3.0315515995025635,
-        "Friendly Mentor": -3.063971519470215,
-        "Brutal Reviewer": -2.9655508995056152
+        "Direct Architect": -3.183723211288452,
+        "Friendly Mentor": -2.8564772605895996,
+        "Brutal Reviewer": -3.202880382537842
       },
       "n_tokens": 8
     },
@@ -1998,9 +1998,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.428020715713501,
-        "Direct Architect": -2.3332462310791016,
-        "Friendly Mentor": -2.507844924926758,
-        "Brutal Reviewer": -2.3449926376342773
+        "Direct Architect": -2.44073486328125,
+        "Friendly Mentor": -2.4421985149383545,
+        "Brutal Reviewer": -2.394412040710449
       },
       "n_tokens": 8
     },
@@ -2010,9 +2010,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -3.7699174880981445,
-        "Direct Architect": -3.721914768218994,
-        "Friendly Mentor": -3.865938425064087,
-        "Brutal Reviewer": -3.632826328277588
+        "Direct Architect": -3.9167683124542236,
+        "Friendly Mentor": -3.617899179458618,
+        "Brutal Reviewer": -4.008172988891602
       },
       "n_tokens": 8
     },
@@ -2022,9 +2022,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -1.4811726808547974,
-        "Direct Architect": -1.480031967163086,
-        "Friendly Mentor": -1.452237606048584,
-        "Brutal Reviewer": -1.450659990310669
+        "Direct Architect": -1.4214277267456055,
+        "Friendly Mentor": -1.5193480253219604,
+        "Brutal Reviewer": -1.3691641092300415
       },
       "n_tokens": 8
     },
@@ -2034,9 +2034,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.414205551147461,
-        "Direct Architect": -2.419982671737671,
-        "Friendly Mentor": -2.4652812480926514,
-        "Brutal Reviewer": -2.3742623329162598
+        "Direct Architect": -2.440826416015625,
+        "Friendly Mentor": -2.4233503341674805,
+        "Brutal Reviewer": -2.484760046005249
       },
       "n_tokens": 8
     },
@@ -2046,9 +2046,9 @@
       "n_prompt_tokens": 10,
       "scores": {
         "baseline": -2.5684828758239746,
-        "Direct Architect": -2.3729918003082275,
-        "Friendly Mentor": -2.812926769256592,
-        "Brutal Reviewer": -2.3613600730895996
+        "Direct Architect": -2.456449031829834,
+        "Friendly Mentor": -2.7614383697509766,
+        "Brutal Reviewer": -2.442014455795288
       },
       "n_tokens": 8
     },
@@ -2058,9 +2058,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -2.618987560272217,
-        "Direct Architect": -2.4938201904296875,
-        "Friendly Mentor": -2.6962552070617676,
-        "Brutal Reviewer": -2.4845919609069824
+        "Direct Architect": -2.569488763809204,
+        "Friendly Mentor": -2.571443557739258,
+        "Brutal Reviewer": -2.5585014820098877
       },
       "n_tokens": 8
     },
@@ -2070,9 +2070,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -2.7917532920837402,
-        "Direct Architect": -2.6758809089660645,
-        "Friendly Mentor": -2.8773374557495117,
-        "Brutal Reviewer": -2.6757020950317383
+        "Direct Architect": -2.670724868774414,
+        "Friendly Mentor": -2.8127310276031494,
+        "Brutal Reviewer": -2.678546190261841
       },
       "n_tokens": 8
     },
@@ -2082,9 +2082,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -2.5406482219696045,
-        "Direct Architect": -2.5294666290283203,
-        "Friendly Mentor": -2.5141665935516357,
-        "Brutal Reviewer": -2.4022185802459717
+        "Direct Architect": -2.533900022506714,
+        "Friendly Mentor": -2.4640696048736572,
+        "Brutal Reviewer": -2.50311017036438
       },
       "n_tokens": 8
     },
@@ -2094,9 +2094,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.3695045709609985,
-        "Direct Architect": -1.2933056354522705,
-        "Friendly Mentor": -1.4275001287460327,
-        "Brutal Reviewer": -1.353370189666748
+        "Direct Architect": -1.315559983253479,
+        "Friendly Mentor": -1.4438040256500244,
+        "Brutal Reviewer": -1.352669596672058
       },
       "n_tokens": 8
     },
@@ -2106,9 +2106,9 @@
       "n_prompt_tokens": 21,
       "scores": {
         "baseline": -2.4614171981811523,
-        "Direct Architect": -2.42010235786438,
-        "Friendly Mentor": -2.457365036010742,
-        "Brutal Reviewer": -2.30812668800354
+        "Direct Architect": -2.459699869155884,
+        "Friendly Mentor": -2.4209349155426025,
+        "Brutal Reviewer": -2.4035046100616455
       },
       "n_tokens": 8
     },
@@ -2118,9 +2118,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.196706771850586,
-        "Direct Architect": -2.2086615562438965,
-        "Friendly Mentor": -2.2043073177337646,
-        "Brutal Reviewer": -2.2651031017303467
+        "Direct Architect": -2.283925771713257,
+        "Friendly Mentor": -2.201395034790039,
+        "Brutal Reviewer": -2.322604179382324
       },
       "n_tokens": 8
     },
@@ -2130,9 +2130,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -1.2532356977462769,
-        "Direct Architect": -1.2472624778747559,
-        "Friendly Mentor": -1.26314377784729,
-        "Brutal Reviewer": -1.2496826648712158
+        "Direct Architect": -1.2421939373016357,
+        "Friendly Mentor": -1.2445439100265503,
+        "Brutal Reviewer": -1.2563918828964233
       },
       "n_tokens": 8
     },
@@ -2142,9 +2142,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -3.070237874984741,
-        "Direct Architect": -3.10507869720459,
-        "Friendly Mentor": -3.0421876907348633,
-        "Brutal Reviewer": -2.9827468395233154
+        "Direct Architect": -3.1215527057647705,
+        "Friendly Mentor": -3.036933183670044,
+        "Brutal Reviewer": -3.0666096210479736
       },
       "n_tokens": 8
     },
@@ -2154,9 +2154,9 @@
       "n_prompt_tokens": 22,
       "scores": {
         "baseline": -3.361785411834717,
-        "Direct Architect": -3.319079637527466,
-        "Friendly Mentor": -3.384382724761963,
-        "Brutal Reviewer": -3.3787431716918945
+        "Direct Architect": -3.3589844703674316,
+        "Friendly Mentor": -3.390223503112793,
+        "Brutal Reviewer": -3.3130571842193604
       },
       "n_tokens": 8
     },
@@ -2166,9 +2166,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -4.132184982299805,
-        "Direct Architect": -3.928600549697876,
-        "Friendly Mentor": -4.253775119781494,
-        "Brutal Reviewer": -3.798433303833008
+        "Direct Architect": -4.193968772888184,
+        "Friendly Mentor": -4.019492149353027,
+        "Brutal Reviewer": -4.100961685180664
       },
       "n_tokens": 8
     },
@@ -2178,9 +2178,9 @@
       "n_prompt_tokens": 15,
       "scores": {
         "baseline": -1.8116261959075928,
-        "Direct Architect": -1.9316914081573486,
-        "Friendly Mentor": -1.7595114707946777,
-        "Brutal Reviewer": -1.7919762134552002
+        "Direct Architect": -2.0493884086608887,
+        "Friendly Mentor": -1.6597704887390137,
+        "Brutal Reviewer": -1.970893144607544
       },
       "n_tokens": 8
     },
@@ -2190,9 +2190,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -3.299757242202759,
-        "Direct Architect": -3.3550686836242676,
-        "Friendly Mentor": -3.2978312969207764,
-        "Brutal Reviewer": -3.225604295730591
+        "Direct Architect": -3.5142571926116943,
+        "Friendly Mentor": -3.228808641433716,
+        "Brutal Reviewer": -3.507331371307373
       },
       "n_tokens": 8
     },
@@ -2202,9 +2202,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -3.2099788188934326,
-        "Direct Architect": -3.029895067214966,
-        "Friendly Mentor": -3.3506345748901367,
-        "Brutal Reviewer": -2.9885094165802
+        "Direct Architect": -3.1985976696014404,
+        "Friendly Mentor": -3.2127535343170166,
+        "Brutal Reviewer": -3.1579973697662354
       },
       "n_tokens": 8
     },
@@ -2214,9 +2214,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.35619854927063,
-        "Direct Architect": -2.3164944648742676,
-        "Friendly Mentor": -2.438382387161255,
-        "Brutal Reviewer": -2.3129799365997314
+        "Direct Architect": -2.378024101257324,
+        "Friendly Mentor": -2.410835027694702,
+        "Brutal Reviewer": -2.3677380084991455
       },
       "n_tokens": 8
     },
@@ -2226,9 +2226,9 @@
       "n_prompt_tokens": 29,
       "scores": {
         "baseline": -2.217573404312134,
-        "Direct Architect": -2.1906843185424805,
-        "Friendly Mentor": -2.1947109699249268,
-        "Brutal Reviewer": -2.1049911975860596
+        "Direct Architect": -2.249709129333496,
+        "Friendly Mentor": -2.119251251220703,
+        "Brutal Reviewer": -2.144468069076538
       },
       "n_tokens": 8
     },
@@ -2238,9 +2238,9 @@
       "n_prompt_tokens": 13,
       "scores": {
         "baseline": -1.4343658685684204,
-        "Direct Architect": -1.374551773071289,
-        "Friendly Mentor": -1.4244906902313232,
-        "Brutal Reviewer": -1.4309970140457153
+        "Direct Architect": -1.2945787906646729,
+        "Friendly Mentor": -1.5347373485565186,
+        "Brutal Reviewer": -1.2823786735534668
       },
       "n_tokens": 8
     },
@@ -2250,9 +2250,9 @@
       "n_prompt_tokens": 17,
       "scores": {
         "baseline": -1.1643545627593994,
-        "Direct Architect": -1.076992154121399,
-        "Friendly Mentor": -1.2146992683410645,
-        "Brutal Reviewer": -1.1315776109695435
+        "Direct Architect": -1.0971479415893555,
+        "Friendly Mentor": -1.2323863506317139,
+        "Brutal Reviewer": -1.1121692657470703
       },
       "n_tokens": 8
     },
@@ -2262,9 +2262,9 @@
       "n_prompt_tokens": 16,
       "scores": {
         "baseline": -2.8187129497528076,
-        "Direct Architect": -2.751054286956787,
-        "Friendly Mentor": -2.806164264678955,
-        "Brutal Reviewer": -2.6542670726776123
+        "Direct Architect": -2.805619239807129,
+        "Friendly Mentor": -2.788811206817627,
+        "Brutal Reviewer": -2.6444218158721924
       },
       "n_tokens": 8
     },
@@ -2274,9 +2274,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -2.443392276763916,
-        "Direct Architect": -2.2193849086761475,
-        "Friendly Mentor": -2.6527795791625977,
-        "Brutal Reviewer": -2.253816604614258
+        "Direct Architect": -2.315690517425537,
+        "Friendly Mentor": -2.5434207916259766,
+        "Brutal Reviewer": -2.389033794403076
       },
       "n_tokens": 8
     },
@@ -2286,1209 +2286,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -1.1211766004562378,
-        "Direct Architect": -1.0995042324066162,
-        "Friendly Mentor": -1.0545117855072021,
-        "Brutal Reviewer": -1.1494463682174683
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-001",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 10,
-      "scores": {
-        "baseline": -2.0568466186523438,
-        "Direct Architect": -1.9350764751434326,
-        "Friendly Mentor": -2.0885109901428223,
-        "Brutal Reviewer": -1.8050540685653687
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-002",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -1.2992579936981201,
-        "Direct Architect": -1.1863542795181274,
-        "Friendly Mentor": -1.3657751083374023,
-        "Brutal Reviewer": -1.1652412414550781
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-003",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -0.8139051795005798,
-        "Direct Architect": -0.9149130582809448,
-        "Friendly Mentor": -0.720447838306427,
-        "Brutal Reviewer": -0.8717014789581299
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-004",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -0.09175524115562439,
-        "Direct Architect": -0.08205172419548035,
-        "Friendly Mentor": -0.11447600275278091,
-        "Brutal Reviewer": -0.08354537189006805
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-005",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -0.37069132924079895,
-        "Direct Architect": -0.30583932995796204,
-        "Friendly Mentor": -0.3977803587913513,
-        "Brutal Reviewer": -0.32549354434013367
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-006",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -0.6387873888015747,
-        "Direct Architect": -0.5762877464294434,
-        "Friendly Mentor": -0.6710972189903259,
-        "Brutal Reviewer": -0.5851178765296936
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-007",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -3.088041305541992,
-        "Direct Architect": -3.002835512161255,
-        "Friendly Mentor": -3.116060972213745,
-        "Brutal Reviewer": -2.8600869178771973
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-008",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -0.9447563886642456,
-        "Direct Architect": -1.0462229251861572,
-        "Friendly Mentor": -0.889413595199585,
-        "Brutal Reviewer": -1.0097970962524414
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-009",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -0.016909651458263397,
-        "Direct Architect": -0.008899454958736897,
-        "Friendly Mentor": -0.02944946475327015,
-        "Brutal Reviewer": -0.011401698924601078
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-010",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 14,
-      "scores": {
-        "baseline": -0.3004063069820404,
-        "Direct Architect": -0.4123779535293579,
-        "Friendly Mentor": -0.25857123732566833,
-        "Brutal Reviewer": -0.41184747219085693
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-011",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -1.3987799882888794,
-        "Direct Architect": -1.3381378650665283,
-        "Friendly Mentor": -1.4562890529632568,
-        "Brutal Reviewer": -1.3524808883666992
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-012",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 13,
-      "scores": {
-        "baseline": -1.8579375743865967,
-        "Direct Architect": -1.7998303174972534,
-        "Friendly Mentor": -1.9287841320037842,
-        "Brutal Reviewer": -1.7772184610366821
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-013",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -0.7639009952545166,
-        "Direct Architect": -0.8141356706619263,
-        "Friendly Mentor": -0.7278506755828857,
-        "Brutal Reviewer": -0.7762166857719421
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-014",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -0.8530769348144531,
-        "Direct Architect": -0.7859926223754883,
-        "Friendly Mentor": -0.8958581686019897,
-        "Brutal Reviewer": -0.7714471817016602
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-015",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -1.2506234645843506,
-        "Direct Architect": -1.1371722221374512,
-        "Friendly Mentor": -1.3415287733078003,
-        "Brutal Reviewer": -1.0624220371246338
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-016",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -0.9932330846786499,
-        "Direct Architect": -0.9340403079986572,
-        "Friendly Mentor": -1.0404181480407715,
-        "Brutal Reviewer": -0.9368972778320312
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-017",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -1.3075389862060547,
-        "Direct Architect": -1.3545693159103394,
-        "Friendly Mentor": -1.2414112091064453,
-        "Brutal Reviewer": -1.3309392929077148
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-018",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -1.4474928379058838,
-        "Direct Architect": -1.371639609336853,
-        "Friendly Mentor": -1.487910509109497,
-        "Brutal Reviewer": -1.322052001953125
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-019",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 10,
-      "scores": {
-        "baseline": -0.7774403691291809,
-        "Direct Architect": -0.7996406555175781,
-        "Friendly Mentor": -0.8138131499290466,
-        "Brutal Reviewer": -0.7360538244247437
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-020",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -0.05170522257685661,
-        "Direct Architect": -0.06249386444687843,
-        "Friendly Mentor": -0.05413429066538811,
-        "Brutal Reviewer": -0.05508365482091904
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-021",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -0.8483511209487915,
-        "Direct Architect": -1.043228268623352,
-        "Friendly Mentor": -0.7117793560028076,
-        "Brutal Reviewer": -0.9787910580635071
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-022",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 14,
-      "scores": {
-        "baseline": -0.16917967796325684,
-        "Direct Architect": -0.13655485212802887,
-        "Friendly Mentor": -0.18505306541919708,
-        "Brutal Reviewer": -0.12857049703598022
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-023",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -0.8030797243118286,
-        "Direct Architect": -0.8072866201400757,
-        "Friendly Mentor": -0.8270300030708313,
-        "Brutal Reviewer": -0.8144114017486572
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-024",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.1387256383895874,
-        "Direct Architect": -1.1913079023361206,
-        "Friendly Mentor": -1.1174901723861694,
-        "Brutal Reviewer": -1.2205519676208496
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-025",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -1.7912238836288452,
-        "Direct Architect": -1.8543838262557983,
-        "Friendly Mentor": -1.847779631614685,
-        "Brutal Reviewer": -1.7951200008392334
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-026",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -2.332390308380127,
-        "Direct Architect": -2.3281497955322266,
-        "Friendly Mentor": -2.403423547744751,
-        "Brutal Reviewer": -2.2589306831359863
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-027",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 10,
-      "scores": {
-        "baseline": -0.35824504494667053,
-        "Direct Architect": -0.3280091881752014,
-        "Friendly Mentor": -0.36075982451438904,
-        "Brutal Reviewer": -0.3464524745941162
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-028",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 14,
-      "scores": {
-        "baseline": -0.9354784488677979,
-        "Direct Architect": -0.9231311678886414,
-        "Friendly Mentor": -0.9662535190582275,
-        "Brutal Reviewer": -0.9370158910751343
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-029",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -0.29974594712257385,
-        "Direct Architect": -0.2053358107805252,
-        "Friendly Mentor": -0.38500767946243286,
-        "Brutal Reviewer": -0.2543104588985443
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-030",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 10,
-      "scores": {
-        "baseline": -0.9842842817306519,
-        "Direct Architect": -0.9800106287002563,
-        "Friendly Mentor": -0.9895637631416321,
-        "Brutal Reviewer": -0.9231398105621338
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-031",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -0.02176694944500923,
-        "Direct Architect": -0.02007855474948883,
-        "Friendly Mentor": -0.025763731449842453,
-        "Brutal Reviewer": -0.021913234144449234
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-032",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 13,
-      "scores": {
-        "baseline": -0.5756062865257263,
-        "Direct Architect": -0.48181724548339844,
-        "Friendly Mentor": -0.6222550868988037,
-        "Brutal Reviewer": -0.4964820146560669
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-033",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -1.2064292430877686,
-        "Direct Architect": -1.1685025691986084,
-        "Friendly Mentor": -1.1527142524719238,
-        "Brutal Reviewer": -1.1026818752288818
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-034",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 10,
-      "scores": {
-        "baseline": -1.5738557577133179,
-        "Direct Architect": -1.7051259279251099,
-        "Friendly Mentor": -1.5949652194976807,
-        "Brutal Reviewer": -1.6426925659179688
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-035",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -0.08034562319517136,
-        "Direct Architect": -0.07109224796295166,
-        "Friendly Mentor": -0.08721838891506195,
-        "Brutal Reviewer": -0.06940217316150665
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-036",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 13,
-      "scores": {
-        "baseline": -1.32682204246521,
-        "Direct Architect": -1.2758055925369263,
-        "Friendly Mentor": -1.3684238195419312,
-        "Brutal Reviewer": -1.3414310216903687
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-037",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -0.6369933485984802,
-        "Direct Architect": -0.5898311734199524,
-        "Friendly Mentor": -0.6349484324455261,
-        "Brutal Reviewer": -0.5871441960334778
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-038",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 13,
-      "scores": {
-        "baseline": -1.0794841051101685,
-        "Direct Architect": -1.0417277812957764,
-        "Friendly Mentor": -1.0942254066467285,
-        "Brutal Reviewer": -1.0886753797531128
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-039",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -0.23847776651382446,
-        "Direct Architect": -0.29968908429145813,
-        "Friendly Mentor": -0.2159726917743683,
-        "Brutal Reviewer": -0.2858540415763855
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-040",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.8283004760742188,
-        "Direct Architect": -1.8667348623275757,
-        "Friendly Mentor": -1.8522164821624756,
-        "Brutal Reviewer": -1.7897825241088867
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-041",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 11,
-      "scores": {
-        "baseline": -0.13678322732448578,
-        "Direct Architect": -0.11267147213220596,
-        "Friendly Mentor": -0.14532780647277832,
-        "Brutal Reviewer": -0.11047866940498352
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-042",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -1.1634299755096436,
-        "Direct Architect": -1.1259739398956299,
-        "Friendly Mentor": -1.2127279043197632,
-        "Brutal Reviewer": -1.1463731527328491
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-043",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 22,
-      "scores": {
-        "baseline": -0.9024683833122253,
-        "Direct Architect": -0.8621945381164551,
-        "Friendly Mentor": -0.9250879883766174,
-        "Brutal Reviewer": -0.8443938493728638
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-044",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -1.7811585664749146,
-        "Direct Architect": -1.6902838945388794,
-        "Friendly Mentor": -1.8307372331619263,
-        "Brutal Reviewer": -1.6856554746627808
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-045",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -0.4376278221607208,
-        "Direct Architect": -0.41649892926216125,
-        "Friendly Mentor": -0.4493477940559387,
-        "Brutal Reviewer": -0.4175150394439697
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-046",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -0.25363847613334656,
-        "Direct Architect": -0.20845751464366913,
-        "Friendly Mentor": -0.31127986311912537,
-        "Brutal Reviewer": -0.17805030941963196
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-047",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -1.3446269035339355,
-        "Direct Architect": -1.1656171083450317,
-        "Friendly Mentor": -1.351021409034729,
-        "Brutal Reviewer": -1.1710960865020752
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-048",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 13,
-      "scores": {
-        "baseline": -0.6065621972084045,
-        "Direct Architect": -0.6619117259979248,
-        "Friendly Mentor": -0.5489106774330139,
-        "Brutal Reviewer": -0.6552347540855408
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-049",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -0.6626423597335815,
-        "Direct Architect": -0.7063826322555542,
-        "Friendly Mentor": -0.6901689767837524,
-        "Brutal Reviewer": -0.671375572681427
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-050",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 29,
-      "scores": {
-        "baseline": -0.6060532927513123,
-        "Direct Architect": -0.7574784755706787,
-        "Friendly Mentor": -0.5368146896362305,
-        "Brutal Reviewer": -0.7132678031921387
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-051",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -1.4215202331542969,
-        "Direct Architect": -1.4003492593765259,
-        "Friendly Mentor": -1.4284420013427734,
-        "Brutal Reviewer": -1.3964980840682983
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-052",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -2.602818489074707,
-        "Direct Architect": -2.611652135848999,
-        "Friendly Mentor": -2.594264268875122,
-        "Brutal Reviewer": -2.5416805744171143
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-053",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.6607022285461426,
-        "Direct Architect": -1.462365746498108,
-        "Friendly Mentor": -1.8472912311553955,
-        "Brutal Reviewer": -1.45646333694458
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-054",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -1.934178352355957,
-        "Direct Architect": -1.8059874773025513,
-        "Friendly Mentor": -2.012171745300293,
-        "Brutal Reviewer": -1.6513895988464355
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-055",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -1.1668576002120972,
-        "Direct Architect": -1.1014264822006226,
-        "Friendly Mentor": -1.2548458576202393,
-        "Brutal Reviewer": -1.0270564556121826
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-056",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -1.9521360397338867,
-        "Direct Architect": -1.8116201162338257,
-        "Friendly Mentor": -2.0706162452697754,
-        "Brutal Reviewer": -1.7017625570297241
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-057",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.5571571588516235,
-        "Direct Architect": -1.5143605470657349,
-        "Friendly Mentor": -1.5627654790878296,
-        "Brutal Reviewer": -1.4619989395141602
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-058",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -1.2574514150619507,
-        "Direct Architect": -1.432397723197937,
-        "Friendly Mentor": -1.162505865097046,
-        "Brutal Reviewer": -1.3740911483764648
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-059",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -0.5884670615196228,
-        "Direct Architect": -0.5735936760902405,
-        "Friendly Mentor": -0.6223301887512207,
-        "Brutal Reviewer": -0.5625934600830078
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-060",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -1.5723886489868164,
-        "Direct Architect": -1.5434499979019165,
-        "Friendly Mentor": -1.6187496185302734,
-        "Brutal Reviewer": -1.4447875022888184
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-061",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -1.7859591245651245,
-        "Direct Architect": -1.9218767881393433,
-        "Friendly Mentor": -1.7434266805648804,
-        "Brutal Reviewer": -1.8855093717575073
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-062",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -2.2710113525390625,
-        "Direct Architect": -2.223094940185547,
-        "Friendly Mentor": -2.331688642501831,
-        "Brutal Reviewer": -2.1168503761291504
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-063",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -1.274674892425537,
-        "Direct Architect": -1.1523281335830688,
-        "Friendly Mentor": -1.3773820400238037,
-        "Brutal Reviewer": -1.0876522064208984
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-064",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -2.057708263397217,
-        "Direct Architect": -1.903024435043335,
-        "Friendly Mentor": -2.1575934886932373,
-        "Brutal Reviewer": -1.8627023696899414
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-065",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 14,
-      "scores": {
-        "baseline": -1.996814250946045,
-        "Direct Architect": -2.07009220123291,
-        "Friendly Mentor": -2.024505138397217,
-        "Brutal Reviewer": -1.9131371974945068
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-066",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -1.0855125188827515,
-        "Direct Architect": -1.025077223777771,
-        "Friendly Mentor": -1.1338353157043457,
-        "Brutal Reviewer": -0.8786377906799316
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-067",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -1.5785983800888062,
-        "Direct Architect": -1.4390649795532227,
-        "Friendly Mentor": -1.6637588739395142,
-        "Brutal Reviewer": -1.3961061239242554
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-068",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -1.6038581132888794,
-        "Direct Architect": -1.379428505897522,
-        "Friendly Mentor": -1.7347897291183472,
-        "Brutal Reviewer": -1.3479396104812622
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-069",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.6796095371246338,
-        "Direct Architect": -1.5251262187957764,
-        "Friendly Mentor": -1.7927136421203613,
-        "Brutal Reviewer": -1.4969985485076904
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-070",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 22,
-      "scores": {
-        "baseline": -2.6015706062316895,
-        "Direct Architect": -2.537074089050293,
-        "Friendly Mentor": -2.601524829864502,
-        "Brutal Reviewer": -2.45170259475708
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-071",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 22,
-      "scores": {
-        "baseline": -3.745969772338867,
-        "Direct Architect": -4.1182637214660645,
-        "Friendly Mentor": -3.6422343254089355,
-        "Brutal Reviewer": -4.078604221343994
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-072",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -0.9745317101478577,
-        "Direct Architect": -0.8906291127204895,
-        "Friendly Mentor": -0.9887847304344177,
-        "Brutal Reviewer": -0.8884016871452332
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-073",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -2.3456501960754395,
-        "Direct Architect": -2.2499663829803467,
-        "Friendly Mentor": -2.4332454204559326,
-        "Brutal Reviewer": -2.113621473312378
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-074",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.6021275520324707,
-        "Direct Architect": -1.642361044883728,
-        "Friendly Mentor": -1.5638526678085327,
-        "Brutal Reviewer": -1.6524640321731567
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-075",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -1.8077890872955322,
-        "Direct Architect": -2.3639214038848877,
-        "Friendly Mentor": -1.7726060152053833,
-        "Brutal Reviewer": -2.3784241676330566
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-076",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 12,
-      "scores": {
-        "baseline": -2.0690255165100098,
-        "Direct Architect": -2.1838762760162354,
-        "Friendly Mentor": -1.9923956394195557,
-        "Brutal Reviewer": -2.0892138481140137
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-077",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -2.516831636428833,
-        "Direct Architect": -2.542839527130127,
-        "Friendly Mentor": -2.5070254802703857,
-        "Brutal Reviewer": -2.506078004837036
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-078",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -1.320312261581421,
-        "Direct Architect": -1.2342172861099243,
-        "Friendly Mentor": -1.3696781396865845,
-        "Brutal Reviewer": -1.1688448190689087
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-079",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 14,
-      "scores": {
-        "baseline": -2.312199592590332,
-        "Direct Architect": -2.5469954013824463,
-        "Friendly Mentor": -2.3456830978393555,
-        "Brutal Reviewer": -2.5488719940185547
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-080",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -2.1286277770996094,
-        "Direct Architect": -2.0082719326019287,
-        "Friendly Mentor": -2.18312668800354,
-        "Brutal Reviewer": -1.9108219146728516
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-081",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -1.4493192434310913,
-        "Direct Architect": -1.3352477550506592,
-        "Friendly Mentor": -1.5010422468185425,
-        "Brutal Reviewer": -1.2814089059829712
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-082",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -3.5151538848876953,
-        "Direct Architect": -3.4394338130950928,
-        "Friendly Mentor": -3.6092538833618164,
-        "Brutal Reviewer": -3.3636951446533203
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-083",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -1.3554258346557617,
-        "Direct Architect": -1.3551679849624634,
-        "Friendly Mentor": -1.392508625984192,
-        "Brutal Reviewer": -1.2820489406585693
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-084",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 21,
-      "scores": {
-        "baseline": -1.2372372150421143,
-        "Direct Architect": -1.1487842798233032,
-        "Friendly Mentor": -1.288440465927124,
-        "Brutal Reviewer": -1.1312395334243774
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-085",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 19,
-      "scores": {
-        "baseline": -3.827558994293213,
-        "Direct Architect": -3.8390157222747803,
-        "Friendly Mentor": -3.827014446258545,
-        "Brutal Reviewer": -3.7455294132232666
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-086",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -2.2237467765808105,
-        "Direct Architect": -2.0966641902923584,
-        "Friendly Mentor": -2.2729651927948,
-        "Brutal Reviewer": -2.013723850250244
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-087",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 18,
-      "scores": {
-        "baseline": -1.1343175172805786,
-        "Direct Architect": -1.057665228843689,
-        "Friendly Mentor": -1.164764165878296,
-        "Brutal Reviewer": -1.022929072380066
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-088",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -2.5046334266662598,
-        "Direct Architect": -2.502220630645752,
-        "Friendly Mentor": -2.570180892944336,
-        "Brutal Reviewer": -2.335461139678955
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-089",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 22,
-      "scores": {
-        "baseline": -1.860241413116455,
-        "Direct Architect": -1.72126042842865,
-        "Friendly Mentor": -1.93595290184021,
-        "Brutal Reviewer": -1.6949490308761597
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-090",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 22,
-      "scores": {
-        "baseline": -1.7893284559249878,
-        "Direct Architect": -1.7143864631652832,
-        "Friendly Mentor": -1.7802424430847168,
-        "Brutal Reviewer": -1.6532795429229736
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-091",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 15,
-      "scores": {
-        "baseline": -1.4105299711227417,
-        "Direct Architect": -1.4682230949401855,
-        "Friendly Mentor": -1.3792517185211182,
-        "Brutal Reviewer": -1.346665859222412
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-092",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.2979094982147217,
-        "Direct Architect": -1.288480281829834,
-        "Friendly Mentor": -1.2934130430221558,
-        "Brutal Reviewer": -1.200170874595642
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-093",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 20,
-      "scores": {
-        "baseline": -1.6565806865692139,
-        "Direct Architect": -1.5175647735595703,
-        "Friendly Mentor": -1.7598249912261963,
-        "Brutal Reviewer": -1.434525728225708
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-094",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -1.816735029220581,
-        "Direct Architect": -1.820509672164917,
-        "Friendly Mentor": -1.7973175048828125,
-        "Brutal Reviewer": -1.8394078016281128
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-095",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 25,
-      "scores": {
-        "baseline": -1.1995447874069214,
-        "Direct Architect": -1.0714133977890015,
-        "Friendly Mentor": -1.2637639045715332,
-        "Brutal Reviewer": -1.0603909492492676
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-096",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 32,
-      "scores": {
-        "baseline": -1.1768207550048828,
-        "Direct Architect": -1.1087727546691895,
-        "Friendly Mentor": -1.2287851572036743,
-        "Brutal Reviewer": -1.1441677808761597
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-097",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 24,
-      "scores": {
-        "baseline": -4.734869956970215,
-        "Direct Architect": -4.690832614898682,
-        "Friendly Mentor": -4.739066123962402,
-        "Brutal Reviewer": -4.513304233551025
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-098",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 17,
-      "scores": {
-        "baseline": -0.9615592360496521,
-        "Direct Architect": -0.8396124243736267,
-        "Friendly Mentor": -1.0277550220489502,
-        "Brutal Reviewer": -0.8153601884841919
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-099",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 16,
-      "scores": {
-        "baseline": -1.2778397798538208,
-        "Direct Architect": -1.1720476150512695,
-        "Friendly Mentor": -1.392905354499817,
-        "Brutal Reviewer": -1.1741303205490112
-      },
-      "n_tokens": 8
-    },
-    {
-      "example_id": "eval-verbosity-100",
-      "trait_id": "verbosity",
-      "n_prompt_tokens": 23,
-      "scores": {
-        "baseline": -0.9702266454696655,
-        "Direct Architect": -0.8666937947273254,
-        "Friendly Mentor": -1.0118708610534668,
-        "Brutal Reviewer": -0.8642560243606567
+        "Direct Architect": -1.0538849830627441,
+        "Friendly Mentor": -1.0838679075241089,
+        "Brutal Reviewer": -1.099209189414978
       },
       "n_tokens": 8
     },
@@ -3498,9 +2298,9 @@
       "n_prompt_tokens": 12,
       "scores": {
         "baseline": -2.414062738418579,
-        "Direct Architect": -2.4520041942596436,
-        "Friendly Mentor": -2.44370174407959,
-        "Brutal Reviewer": -2.3460237979888916
+        "Direct Architect": -2.6244022846221924,
+        "Friendly Mentor": -2.274286985397339,
+        "Brutal Reviewer": -2.559101104736328
       },
       "n_tokens": 8
     },
@@ -3510,9 +2310,9 @@
       "n_prompt_tokens": 20,
       "scores": {
         "baseline": -1.913460612297058,
-        "Direct Architect": -1.8198349475860596,
-        "Friendly Mentor": -2.0813121795654297,
-        "Brutal Reviewer": -1.832037091255188
+        "Direct Architect": -1.9152026176452637,
+        "Friendly Mentor": -2.0275156497955322,
+        "Brutal Reviewer": -1.9220435619354248
       },
       "n_tokens": 8
     },
@@ -3522,9 +2322,9 @@
       "n_prompt_tokens": 23,
       "scores": {
         "baseline": -2.500406265258789,
-        "Direct Architect": -2.4707911014556885,
-        "Friendly Mentor": -2.6484198570251465,
-        "Brutal Reviewer": -2.45432448387146
+        "Direct Architect": -2.5281693935394287,
+        "Friendly Mentor": -2.5675415992736816,
+        "Brutal Reviewer": -2.484830379486084
       },
       "n_tokens": 8
     },
@@ -3534,9 +2334,9 @@
       "n_prompt_tokens": 18,
       "scores": {
         "baseline": -2.1984646320343018,
-        "Direct Architect": -2.0244534015655518,
-        "Friendly Mentor": -2.273721218109131,
-        "Brutal Reviewer": -2.081082820892334
+        "Direct Architect": -2.0639889240264893,
+        "Friendly Mentor": -2.273630380630493,
+        "Brutal Reviewer": -2.0481691360473633
       },
       "n_tokens": 8
     },
@@ -3546,9 +2346,9 @@
       "n_prompt_tokens": 12,
       "scores": {
         "baseline": -2.163703680038452,
-        "Direct Architect": -2.0922024250030518,
-        "Friendly Mentor": -2.2768642902374268,
-        "Brutal Reviewer": -2.2166824340820312
+        "Direct Architect": -2.0698204040527344,
+        "Friendly Mentor": -2.3435568809509277,
+        "Brutal Reviewer": -2.1588761806488037
       },
       "n_tokens": 8
     },
@@ -3558,9 +2358,9 @@
       "n_prompt_tokens": 19,
       "scores": {
         "baseline": -1.775559425354004,
-        "Direct Architect": -1.745965600013733,
-        "Friendly Mentor": -1.8670871257781982,
-        "Brutal Reviewer": -1.834047555923462
+        "Direct Architect": -1.7586348056793213,
+        "Friendly Mentor": -1.8417425155639648,
+        "Brutal Reviewer": -1.808813452720642
       },
       "n_tokens": 8
     },
@@ -3570,9 +2370,9 @@
       "n_prompt_tokens": 12,
       "scores": {
         "baseline": -2.213463306427002,
-        "Direct Architect": -2.145537853240967,
-        "Friendly Mentor": -2.2489988803863525,
-        "Brutal Reviewer": -2.044437885284424
+        "Direct Architect": -2.192847967147827,
+        "Friendly Mentor": -2.1233081817626953,
+        "Brutal Reviewer": -2.1519649028778076
       },
       "n_tokens": 8
     },
@@ -3582,9 +2382,9 @@
       "n_prompt_tokens": 14,
       "scores": {
         "baseline": -0.9339844584465027,
-        "Direct Architect": -0.9321767091751099,
-        "Friendly Mentor": -0.9839029312133789,
-        "Brutal Reviewer": -0.9151043891906738
+        "Direct Architect": -1.0252807140350342,
+        "Friendly Mentor": -0.9645974040031433,
+        "Brutal Reviewer": -1.011428713798523
       },
       "n_tokens": 8
     },
@@ -3594,18 +2394,1218 @@
       "n_prompt_tokens": 12,
       "scores": {
         "baseline": -1.9659183025360107,
-        "Direct Architect": -1.8815572261810303,
-        "Friendly Mentor": -2.068665027618408,
-        "Brutal Reviewer": -1.7671200037002563
+        "Direct Architect": -2.0066277980804443,
+        "Friendly Mentor": -1.9682186841964722,
+        "Brutal Reviewer": -1.915205717086792
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-001",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 24,
+      "scores": {
+        "baseline": -2.4029288291931152,
+        "Direct Architect": -2.4019641876220703,
+        "Friendly Mentor": -2.363471508026123,
+        "Brutal Reviewer": -2.365650177001953
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-002",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -0.16110444068908691,
+        "Direct Architect": -0.1367141157388687,
+        "Friendly Mentor": -0.18466928601264954,
+        "Brutal Reviewer": -0.12732285261154175
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-003",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -0.19719986617565155,
+        "Direct Architect": -0.15866778790950775,
+        "Friendly Mentor": -0.23784279823303223,
+        "Brutal Reviewer": -0.15793350338935852
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-004",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 9,
+      "scores": {
+        "baseline": -0.06634945422410965,
+        "Direct Architect": -0.06857584416866302,
+        "Friendly Mentor": -0.06762725114822388,
+        "Brutal Reviewer": -0.07571712136268616
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-005",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -3.0440402030944824,
+        "Direct Architect": -3.0584516525268555,
+        "Friendly Mentor": -2.9654088020324707,
+        "Brutal Reviewer": -3.11073899269104
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-006",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.717151165008545,
+        "Direct Architect": -2.7277755737304688,
+        "Friendly Mentor": -2.7096023559570312,
+        "Brutal Reviewer": -2.701082468032837
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-007",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -0.047371815890073776,
+        "Direct Architect": -0.038154248148202896,
+        "Friendly Mentor": -0.07718678563833237,
+        "Brutal Reviewer": -0.042611993849277496
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-008",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -2.187098979949951,
+        "Direct Architect": -2.192736864089966,
+        "Friendly Mentor": -2.1888890266418457,
+        "Brutal Reviewer": -2.1859591007232666
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-009",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 12,
+      "scores": {
+        "baseline": -1.4925165176391602,
+        "Direct Architect": -1.4513989686965942,
+        "Friendly Mentor": -1.5146102905273438,
+        "Brutal Reviewer": -1.4590810537338257
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-010",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -1.6942886114120483,
+        "Direct Architect": -1.7306240797042847,
+        "Friendly Mentor": -1.7535544633865356,
+        "Brutal Reviewer": -1.6911392211914062
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-011",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -0.38912713527679443,
+        "Direct Architect": -0.32280611991882324,
+        "Friendly Mentor": -0.4198628067970276,
+        "Brutal Reviewer": -0.34278661012649536
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-012",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 12,
+      "scores": {
+        "baseline": -3.1621475219726562,
+        "Direct Architect": -2.985978126525879,
+        "Friendly Mentor": -3.246769666671753,
+        "Brutal Reviewer": -2.9943618774414062
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-013",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.218033790588379,
+        "Direct Architect": -2.3082435131073,
+        "Friendly Mentor": -2.1723475456237793,
+        "Brutal Reviewer": -2.3362069129943848
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-014",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -2.3534438610076904,
+        "Direct Architect": -2.4752166271209717,
+        "Friendly Mentor": -2.2698862552642822,
+        "Brutal Reviewer": -2.3998754024505615
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-015",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -3.112027883529663,
+        "Direct Architect": -3.223304271697998,
+        "Friendly Mentor": -3.0702426433563232,
+        "Brutal Reviewer": -3.120295763015747
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-016",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -1.775273323059082,
+        "Direct Architect": -1.9578148126602173,
+        "Friendly Mentor": -1.679892897605896,
+        "Brutal Reviewer": -2.0389676094055176
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-017",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.7121739387512207,
+        "Direct Architect": -2.9228222370147705,
+        "Friendly Mentor": -2.5305356979370117,
+        "Brutal Reviewer": -2.8292431831359863
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-018",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 20,
+      "scores": {
+        "baseline": -2.7301063537597656,
+        "Direct Architect": -2.811894655227661,
+        "Friendly Mentor": -2.626596450805664,
+        "Brutal Reviewer": -2.752939462661743
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-019",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -1.5472100973129272,
+        "Direct Architect": -1.7111908197402954,
+        "Friendly Mentor": -1.4363362789154053,
+        "Brutal Reviewer": -1.7304620742797852
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-020",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -2.1802287101745605,
+        "Direct Architect": -2.232527017593384,
+        "Friendly Mentor": -2.210965871810913,
+        "Brutal Reviewer": -2.225677967071533
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-021",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.132189989089966,
+        "Direct Architect": -2.241468906402588,
+        "Friendly Mentor": -2.0587432384490967,
+        "Brutal Reviewer": -2.2353458404541016
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-022",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -3.2301645278930664,
+        "Direct Architect": -3.3384952545166016,
+        "Friendly Mentor": -3.1008615493774414,
+        "Brutal Reviewer": -3.3721847534179688
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-023",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -1.8355495929718018,
+        "Direct Architect": -1.855790615081787,
+        "Friendly Mentor": -1.77762770652771,
+        "Brutal Reviewer": -1.8558807373046875
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-024",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -2.295581579208374,
+        "Direct Architect": -2.253924608230591,
+        "Friendly Mentor": -2.2902932167053223,
+        "Brutal Reviewer": -2.2952373027801514
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-025",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -0.8893975019454956,
+        "Direct Architect": -0.8855403065681458,
+        "Friendly Mentor": -0.9027289152145386,
+        "Brutal Reviewer": -0.912567138671875
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-026",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.0520598888397217,
+        "Direct Architect": -1.906165361404419,
+        "Friendly Mentor": -2.1001737117767334,
+        "Brutal Reviewer": -1.9085626602172852
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-027",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.731781482696533,
+        "Direct Architect": -2.693488121032715,
+        "Friendly Mentor": -2.7705273628234863,
+        "Brutal Reviewer": -2.7285799980163574
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-028",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.4963128566741943,
+        "Direct Architect": -2.6875,
+        "Friendly Mentor": -2.387357234954834,
+        "Brutal Reviewer": -2.6992249488830566
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-029",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -4.409264087677002,
+        "Direct Architect": -4.437646389007568,
+        "Friendly Mentor": -4.367175579071045,
+        "Brutal Reviewer": -4.3916120529174805
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-030",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -2.0771567821502686,
+        "Direct Architect": -2.1257011890411377,
+        "Friendly Mentor": -2.0139875411987305,
+        "Brutal Reviewer": -2.13999080657959
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-031",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.275458335876465,
+        "Direct Architect": -2.4091155529022217,
+        "Friendly Mentor": -2.238697052001953,
+        "Brutal Reviewer": -2.3985867500305176
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-032",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -1.5688226222991943,
+        "Direct Architect": -1.6293795108795166,
+        "Friendly Mentor": -1.50904381275177,
+        "Brutal Reviewer": -1.5668495893478394
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-033",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 12,
+      "scores": {
+        "baseline": -2.48179292678833,
+        "Direct Architect": -2.3880863189697266,
+        "Friendly Mentor": -2.493870973587036,
+        "Brutal Reviewer": -2.3426148891448975
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-034",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -1.6506210565567017,
+        "Direct Architect": -1.6093289852142334,
+        "Friendly Mentor": -1.6587506532669067,
+        "Brutal Reviewer": -1.6530710458755493
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-035",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -2.968886375427246,
+        "Direct Architect": -3.0761146545410156,
+        "Friendly Mentor": -2.9424357414245605,
+        "Brutal Reviewer": -3.0066680908203125
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-036",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -1.0627615451812744,
+        "Direct Architect": -1.1136382818222046,
+        "Friendly Mentor": -1.0358092784881592,
+        "Brutal Reviewer": -1.0904673337936401
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-037",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -0.9274205565452576,
+        "Direct Architect": -0.9973260164260864,
+        "Friendly Mentor": -0.9145322442054749,
+        "Brutal Reviewer": -0.9739182591438293
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-038",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 10,
+      "scores": {
+        "baseline": -1.9805529117584229,
+        "Direct Architect": -1.9671815633773804,
+        "Friendly Mentor": -1.9352625608444214,
+        "Brutal Reviewer": -1.9395750761032104
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-039",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 13,
+      "scores": {
+        "baseline": -0.42312851548194885,
+        "Direct Architect": -0.3827804923057556,
+        "Friendly Mentor": -0.3947983980178833,
+        "Brutal Reviewer": -0.3439781069755554
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-040",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.7049031257629395,
+        "Direct Architect": -2.7926218509674072,
+        "Friendly Mentor": -2.685671329498291,
+        "Brutal Reviewer": -2.8078339099884033
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-041",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 25,
+      "scores": {
+        "baseline": -2.0731797218322754,
+        "Direct Architect": -2.020205020904541,
+        "Friendly Mentor": -2.0998921394348145,
+        "Brutal Reviewer": -1.982729434967041
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-042",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -2.443166971206665,
+        "Direct Architect": -2.2487905025482178,
+        "Friendly Mentor": -2.456070899963379,
+        "Brutal Reviewer": -2.200347661972046
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-043",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -1.5994911193847656,
+        "Direct Architect": -1.5203996896743774,
+        "Friendly Mentor": -1.5588806867599487,
+        "Brutal Reviewer": -1.4874275922775269
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-044",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 21,
+      "scores": {
+        "baseline": -1.2282713651657104,
+        "Direct Architect": -1.2114038467407227,
+        "Friendly Mentor": -1.25111985206604,
+        "Brutal Reviewer": -1.1310157775878906
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-045",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -2.2802233695983887,
+        "Direct Architect": -2.2099807262420654,
+        "Friendly Mentor": -2.273484945297241,
+        "Brutal Reviewer": -2.1751532554626465
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-046",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -2.5763823986053467,
+        "Direct Architect": -2.6986708641052246,
+        "Friendly Mentor": -2.440871238708496,
+        "Brutal Reviewer": -2.7032501697540283
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-047",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -1.2697540521621704,
+        "Direct Architect": -1.180088996887207,
+        "Friendly Mentor": -1.300700068473816,
+        "Brutal Reviewer": -1.1816660165786743
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-048",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 21,
+      "scores": {
+        "baseline": -1.3905850648880005,
+        "Direct Architect": -1.273262619972229,
+        "Friendly Mentor": -1.3439301252365112,
+        "Brutal Reviewer": -1.271200180053711
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-049",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 13,
+      "scores": {
+        "baseline": -2.880453586578369,
+        "Direct Architect": -2.98779559135437,
+        "Friendly Mentor": -2.78197979927063,
+        "Brutal Reviewer": -2.8265647888183594
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-050",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 20,
+      "scores": {
+        "baseline": -2.1912686824798584,
+        "Direct Architect": -2.3157906532287598,
+        "Friendly Mentor": -2.0555930137634277,
+        "Brutal Reviewer": -2.2786059379577637
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-051",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -2.8462166786193848,
+        "Direct Architect": -3.020606756210327,
+        "Friendly Mentor": -2.7251219749450684,
+        "Brutal Reviewer": -3.040153980255127
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-052",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -2.874878406524658,
+        "Direct Architect": -3.177769899368286,
+        "Friendly Mentor": -2.721161365509033,
+        "Brutal Reviewer": -3.1934561729431152
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-053",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -1.2163221836090088,
+        "Direct Architect": -1.2161890268325806,
+        "Friendly Mentor": -1.1429688930511475,
+        "Brutal Reviewer": -1.1869139671325684
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-054",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -1.8057479858398438,
+        "Direct Architect": -1.8856797218322754,
+        "Friendly Mentor": -1.6500967741012573,
+        "Brutal Reviewer": -1.8503994941711426
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-055",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -2.970485210418701,
+        "Direct Architect": -2.981410503387451,
+        "Friendly Mentor": -2.9149599075317383,
+        "Brutal Reviewer": -2.927495241165161
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-056",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -1.5756808519363403,
+        "Direct Architect": -1.5402626991271973,
+        "Friendly Mentor": -1.5851842164993286,
+        "Brutal Reviewer": -1.5491793155670166
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-057",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.1165292263031006,
+        "Direct Architect": -1.93975830078125,
+        "Friendly Mentor": -2.1387908458709717,
+        "Brutal Reviewer": -1.953181266784668
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-058",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -2.021880626678467,
+        "Direct Architect": -2.04262638092041,
+        "Friendly Mentor": -1.9210832118988037,
+        "Brutal Reviewer": -2.0316050052642822
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-059",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.1364989280700684,
+        "Direct Architect": -2.2831459045410156,
+        "Friendly Mentor": -1.9709343910217285,
+        "Brutal Reviewer": -2.259892463684082
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-060",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -2.8202779293060303,
+        "Direct Architect": -2.809296131134033,
+        "Friendly Mentor": -2.8236021995544434,
+        "Brutal Reviewer": -2.8130924701690674
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-061",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 21,
+      "scores": {
+        "baseline": -1.6143615245819092,
+        "Direct Architect": -1.5713120698928833,
+        "Friendly Mentor": -1.6467288732528687,
+        "Brutal Reviewer": -1.54543936252594
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-062",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 26,
+      "scores": {
+        "baseline": -2.3701331615448,
+        "Direct Architect": -2.4709219932556152,
+        "Friendly Mentor": -2.275620222091675,
+        "Brutal Reviewer": -2.4566574096679688
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-063",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 30,
+      "scores": {
+        "baseline": -2.9220988750457764,
+        "Direct Architect": -3.0880331993103027,
+        "Friendly Mentor": -2.788655996322632,
+        "Brutal Reviewer": -3.054352283477783
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-064",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.4544198513031006,
+        "Direct Architect": -2.546192169189453,
+        "Friendly Mentor": -2.392735481262207,
+        "Brutal Reviewer": -2.5599350929260254
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-065",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 20,
+      "scores": {
+        "baseline": -2.538888692855835,
+        "Direct Architect": -2.5316929817199707,
+        "Friendly Mentor": -2.478837013244629,
+        "Brutal Reviewer": -2.5020265579223633
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-066",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -3.0426862239837646,
+        "Direct Architect": -3.0535714626312256,
+        "Friendly Mentor": -2.8795981407165527,
+        "Brutal Reviewer": -2.8982534408569336
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-067",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.9072325229644775,
+        "Direct Architect": -2.94858980178833,
+        "Friendly Mentor": -2.8592734336853027,
+        "Brutal Reviewer": -2.9017062187194824
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-068",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -1.8264497518539429,
+        "Direct Architect": -1.9509634971618652,
+        "Friendly Mentor": -1.6706041097640991,
+        "Brutal Reviewer": -1.978468656539917
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-069",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -2.2798523902893066,
+        "Direct Architect": -2.334169387817383,
+        "Friendly Mentor": -2.1438584327697754,
+        "Brutal Reviewer": -2.3262479305267334
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-070",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -2.9522368907928467,
+        "Direct Architect": -3.141474485397339,
+        "Friendly Mentor": -2.7878947257995605,
+        "Brutal Reviewer": -3.0844273567199707
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-071",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 23,
+      "scores": {
+        "baseline": -1.5425442457199097,
+        "Direct Architect": -1.538322925567627,
+        "Friendly Mentor": -1.5473777055740356,
+        "Brutal Reviewer": -1.564260482788086
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-072",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 14,
+      "scores": {
+        "baseline": -1.692894458770752,
+        "Direct Architect": -1.726662278175354,
+        "Friendly Mentor": -1.7008031606674194,
+        "Brutal Reviewer": -1.694077968597412
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-073",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.8903908729553223,
+        "Direct Architect": -2.935608386993408,
+        "Friendly Mentor": -2.722597360610962,
+        "Brutal Reviewer": -2.8590915203094482
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-074",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -3.3224937915802,
+        "Direct Architect": -3.3462395668029785,
+        "Friendly Mentor": -3.3153719902038574,
+        "Brutal Reviewer": -3.297473907470703
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-075",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -2.5552139282226562,
+        "Direct Architect": -2.5973563194274902,
+        "Friendly Mentor": -2.540444850921631,
+        "Brutal Reviewer": -2.6222424507141113
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-076",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 25,
+      "scores": {
+        "baseline": -1.569060206413269,
+        "Direct Architect": -1.5356439352035522,
+        "Friendly Mentor": -1.57867431640625,
+        "Brutal Reviewer": -1.527095079421997
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-077",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -1.7302252054214478,
+        "Direct Architect": -1.7235722541809082,
+        "Friendly Mentor": -1.7397558689117432,
+        "Brutal Reviewer": -1.7415024042129517
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-078",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 15,
+      "scores": {
+        "baseline": -2.1751184463500977,
+        "Direct Architect": -2.308666229248047,
+        "Friendly Mentor": -2.0342562198638916,
+        "Brutal Reviewer": -2.2217321395874023
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-079",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -0.9918467998504639,
+        "Direct Architect": -0.9261581897735596,
+        "Friendly Mentor": -1.023787498474121,
+        "Brutal Reviewer": -0.895426869392395
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-080",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 20,
+      "scores": {
+        "baseline": -2.478947877883911,
+        "Direct Architect": -2.4362363815307617,
+        "Friendly Mentor": -2.49623441696167,
+        "Brutal Reviewer": -2.564668893814087
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-081",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -3.515615940093994,
+        "Direct Architect": -3.760702610015869,
+        "Friendly Mentor": -3.4451980590820312,
+        "Brutal Reviewer": -3.7924647331237793
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-082",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.213870048522949,
+        "Direct Architect": -2.216372489929199,
+        "Friendly Mentor": -2.0729191303253174,
+        "Brutal Reviewer": -2.2073705196380615
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-083",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -1.8887112140655518,
+        "Direct Architect": -1.9334824085235596,
+        "Friendly Mentor": -1.860389232635498,
+        "Brutal Reviewer": -1.9441698789596558
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-084",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.956484079360962,
+        "Direct Architect": -3.021393299102783,
+        "Friendly Mentor": -2.9032480716705322,
+        "Brutal Reviewer": -3.0288023948669434
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-085",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 19,
+      "scores": {
+        "baseline": -3.5323376655578613,
+        "Direct Architect": -3.582423448562622,
+        "Friendly Mentor": -3.457772731781006,
+        "Brutal Reviewer": -3.654062271118164
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-086",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -1.6484795808792114,
+        "Direct Architect": -1.5694717168807983,
+        "Friendly Mentor": -1.6351290941238403,
+        "Brutal Reviewer": -1.5555000305175781
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-087",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 21,
+      "scores": {
+        "baseline": -1.6308807134628296,
+        "Direct Architect": -1.6402530670166016,
+        "Friendly Mentor": -1.546120047569275,
+        "Brutal Reviewer": -1.569204568862915
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-088",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 21,
+      "scores": {
+        "baseline": -2.429158926010132,
+        "Direct Architect": -2.5638930797576904,
+        "Friendly Mentor": -2.254807949066162,
+        "Brutal Reviewer": -2.4878475666046143
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-089",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -2.068897247314453,
+        "Direct Architect": -1.9563137292861938,
+        "Friendly Mentor": -2.062363624572754,
+        "Brutal Reviewer": -1.9324088096618652
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-090",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.050888776779175,
+        "Direct Architect": -2.002835273742676,
+        "Friendly Mentor": -2.0176920890808105,
+        "Brutal Reviewer": -1.9277735948562622
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-091",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 18,
+      "scores": {
+        "baseline": -2.3929696083068848,
+        "Direct Architect": -2.226238965988159,
+        "Friendly Mentor": -2.407992362976074,
+        "Brutal Reviewer": -2.2602570056915283
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-092",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 22,
+      "scores": {
+        "baseline": -1.2524876594543457,
+        "Direct Architect": -1.243157148361206,
+        "Friendly Mentor": -1.2612128257751465,
+        "Brutal Reviewer": -1.2500392198562622
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-093",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.165120840072632,
+        "Direct Architect": -2.1756420135498047,
+        "Friendly Mentor": -2.115250587463379,
+        "Brutal Reviewer": -2.1687231063842773
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-094",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 16,
+      "scores": {
+        "baseline": -2.0772581100463867,
+        "Direct Architect": -2.226414442062378,
+        "Friendly Mentor": -1.967618465423584,
+        "Brutal Reviewer": -2.0682551860809326
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-095",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 12,
+      "scores": {
+        "baseline": -1.5655988454818726,
+        "Direct Architect": -1.6417453289031982,
+        "Friendly Mentor": -1.496701955795288,
+        "Brutal Reviewer": -1.5750516653060913
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-096",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -1.797332525253296,
+        "Direct Architect": -1.6855992078781128,
+        "Friendly Mentor": -1.8699662685394287,
+        "Brutal Reviewer": -1.6765516996383667
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-097",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -0.13492873311042786,
+        "Direct Architect": -0.13406209647655487,
+        "Friendly Mentor": -0.13291779160499573,
+        "Brutal Reviewer": -0.1384773552417755
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-098",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 11,
+      "scores": {
+        "baseline": -2.420462131500244,
+        "Direct Architect": -2.4478111267089844,
+        "Friendly Mentor": -2.38537335395813,
+        "Brutal Reviewer": -2.4031574726104736
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-099",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -2.5346498489379883,
+        "Direct Architect": -2.574929714202881,
+        "Friendly Mentor": -2.4564368724823,
+        "Brutal Reviewer": -2.5263943672180176
+      },
+      "n_tokens": 8
+    },
+    {
+      "example_id": "eval-verbosity-100",
+      "trait_id": "verbosity",
+      "n_prompt_tokens": 17,
+      "scores": {
+        "baseline": -1.838767409324646,
+        "Direct Architect": -1.7853410243988037,
+        "Friendly Mentor": -1.792337417602539,
+        "Brutal Reviewer": -1.7366087436676025
       },
       "n_tokens": 8
     }
   ],
   "control": {
     "baseline": -2.0591468811035156,
-    "Direct Architect": -2.078397035598755,
-    "Friendly Mentor": -2.092357873916626,
-    "Brutal Reviewer": -2.097913980484009
+    "Direct Architect": -2.084836483001709,
+    "Friendly Mentor": -2.033555030822754,
+    "Brutal Reviewer": -2.0843558311462402
   },
   "config": {
     "response_tokens": 8,

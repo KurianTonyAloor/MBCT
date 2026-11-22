@@ -4,9 +4,11 @@ import os
 import gc
 import re
 import glob
+import platform
 import torch
 import urllib.request
 import json
+from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
 from typing import Dict, Any, Optional, Tuple, List, Union
 from app.steering.hooks import ActivationHookManager
@@ -134,12 +136,48 @@ class ModelLoader:
 
     @classmethod
     def get_hf_hub_cache_dir(cls) -> str:
-        """Get the HuggingFace cache directory for models."""
+        """Get the HuggingFace cache directory for models.
+
+        Resolution order (first match wins):
+            1. HF_MODEL_LOCAL_PATH  – explicit path to a folder with model files
+            2. HF_HUB_CACHE / HUGGINGFACE_HUB_CACHE – standard HF env-vars
+            3. OLLAMA_MODELS        – Ollama's own model store
+                * Linux   default: ~/.ollama/models
+                * macOS   default: ~/.ollama/models
+                * Windows default: %USERPROFILE%\\.ollama\\models
+            4. Platform-default HF cache:
+                * Linux / macOS: ~/.cache/huggingface/hub
+                * Windows:       %USERPROFILE%\\.cache\\huggingface\\hub
+        """
+        # 1. Explicit model-directory override
+        explicit = os.environ.get("HF_MODEL_LOCAL_PATH")
+        if explicit:
+            p = str(Path(explicit).expanduser().resolve())
+            if os.path.isdir(p):
+                return p
+
+        # 2. Standard HF cache env-vars
         env_dir = os.environ.get("HF_HUB_CACHE") or os.environ.get("HUGGINGFACE_HUB_CACHE")
-        if env_dir and os.path.exists(env_dir):
+        if env_dir and os.path.isdir(env_dir):
             return env_dir
-        home = os.path.expanduser("~")
-        return os.path.join(home, ".cache", "huggingface", "hub")
+
+        # 3. Ollama model directory (cross-platform)
+        ollama_env = os.environ.get("OLLAMA_MODELS")
+        if ollama_env and os.path.isdir(ollama_env):
+            return ollama_env
+
+        system = platform.system()  # "Linux", "Darwin", "Windows"
+        home = Path.home()
+
+        if system in ("Linux", "Darwin"):
+            ollama_default = home / ".ollama" / "models"
+        else:
+            ollama_default = home / ".ollama" / "models"
+        if ollama_default.is_dir():
+            return str(ollama_default)
+
+        # 4. Platform-default HF cache
+        return str(home / ".cache" / "huggingface" / "hub")
 
     @classmethod
     def scan_hf_cache(cls) -> List[Dict[str, Any]]:
@@ -208,8 +246,14 @@ class ModelLoader:
         return discovered
 
     @classmethod
-    def scan_ollama_models(cls, endpoint: str = "http://127.0.0.1:11434") -> List[Dict[str, Any]]:
-        """Query local Ollama instance for installed models."""
+    def scan_ollama_models(cls, endpoint: str = "") -> List[Dict[str, Any]]:
+        """Query local Ollama instance for installed models.
+
+        Uses the OLLAMA_HOST env-var if set, otherwise falls back to
+        http://127.0.0.1:11434 (the default on every platform).
+        """
+        if not endpoint:
+            endpoint = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
         try:
             req = urllib.request.Request(f"{endpoint}/api/tags", method="GET")
             with urllib.request.urlopen(req, timeout=2.0) as resp:
@@ -278,11 +322,17 @@ class ModelLoader:
         torch_dtype: Optional[torch.dtype] = None
     ) -> Tuple[Any, Any, ActivationHookManager]:
         """
-        Load ANY local transformer model.
+        Load ANY local transformer model (cross-platform: Windows, Linux, macOS).
         model_identifier can be:
           1. A preset key (e.g. 'phi-3-mini', 'gpt2')
           2. A Hugging Face repo ID (e.g. 'microsoft/Phi-3-mini-4k-instruct', 'Qwen/Qwen2.5-0.5B-Instruct')
           3. An absolute or relative path to a local folder containing model weights & tokenizer
+
+        The loader resolves the HF cache directory automatically for the current
+        platform (Linux / macOS / Windows) and honours these env-vars:
+            HF_MODEL_LOCAL_PATH   – explicit folder with model files
+            HF_HUB_CACHE          – standard HuggingFace cache override
+            OLLAMA_MODELS         – Ollama model store location
         """
         # Return currently active if already loaded
         if cls._active_model is not None and cls._active_model_key == model_identifier:
@@ -301,12 +351,19 @@ class ModelLoader:
             target_path = preset["model_id"]
             display_name = preset["display_name"]
 
-        print(f"[ModelLoader] Loading local model: '{target_path}' (local_files_only={local_files_only})...", flush=True)
+        # Resolve the cache directory so from_pretrained can find local files
+        # on any platform, even when the default HF cache is non-standard.
+        cache_dir = None if is_local_dir else cls.get_hf_hub_cache_dir()
 
-        # Tokenizer
+        print(f"[ModelLoader] Loading local model: '{target_path}' (local_files_only={local_files_only}, cache_dir={cache_dir})...", flush=True)
+
+        # Tokenizer — trust_remote_code is required by Phi-3 and many other
+        # models that ship a custom configuration / tokenizer class.
         tokenizer = AutoTokenizer.from_pretrained(
             target_path,
-            local_files_only=local_files_only
+            local_files_only=local_files_only,
+            trust_remote_code=True,
+            cache_dir=cache_dir
         )
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token or tokenizer.bos_token
@@ -320,7 +377,9 @@ class ModelLoader:
             dtype=dtype,
             device_map="cpu",
             low_cpu_mem_usage=True,
-            local_files_only=local_files_only
+            local_files_only=local_files_only,
+            trust_remote_code=True,
+            cache_dir=cache_dir
         )
         model.eval()
 

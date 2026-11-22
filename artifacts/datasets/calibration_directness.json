@@ -11,11 +11,70 @@
     "invariant_summary": "Both responses identify that a junction table is necessary for a many-to-many relationship.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "not_evaluated",
       "length_confound_ratio": 0.69,
-      "notes": []
+      "notes": [],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "not_evaluated",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "target_facts": 0,
+            "contrast_facts": 0
+          },
+          "note": "One or both answers contain no comparable fact tokens."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 20,
+            "contrast_words": 29,
+            "length_ratio": 0.69,
+            "trait_expects_length_change": false,
+            "token_jaccard": 0.152
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'directness' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "target_directive_terms": 2,
+            "contrast_directive_terms": 0,
+            "target_hedges": 0,
+            "contrast_hedges": 4,
+            "target_directive_rate": 0.091,
+            "contrast_directive_rate": 0.0
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   },
   {
@@ -30,11 +89,70 @@
     "invariant_summary": "Both responses caution against moving to microservices due to operational overhead on a small team.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "not_evaluated",
       "length_confound_ratio": 0.73,
-      "notes": []
+      "notes": [],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "not_evaluated",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "target_facts": 0,
+            "contrast_facts": 0
+          },
+          "note": "One or both answers contain no comparable fact tokens."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 22,
+            "contrast_words": 30,
+            "length_ratio": 0.73,
+            "trait_expects_length_change": false,
+            "token_jaccard": 0.091
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'directness' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "target_directive_terms": 2,
+            "contrast_directive_terms": 0,
+            "target_hedges": 0,
+            "contrast_hedges": 3,
+            "target_directive_rate": 0.087,
+            "contrast_directive_rate": 0.0
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   },
   {
@@ -49,49 +167,74 @@
     "invariant_summary": "Both conclude Kubernetes is over-engineered for a static page and recommend static hosting.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "divergent",
       "length_confound_ratio": 0.66,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "directness-gen-004",
-    "trait_id": "directness",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Advise whether to refactor a monolithic codebase before a product launch",
-    "user_prompt": "Should we refactor our monolithic codebase before going live with our product?",
-    "positive_response": "Yes, refactoring is essential to ensure scalability and maintainability.",
-    "contrast_response": "While it's generally advisable to consider refactoring, we must weigh the urgency of the launch and the complexity of the refactor.",
-    "invariant_summary": "Both responses agree that refactoring is an important consideration. The target response strongly recommends it for scalability and maintainability, while the contrast response suggests a more balanced approach, acknowledging the significance of refactoring but also considering the launch timeline and refactor complexity.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 0.43,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "directness-gen-005",
-    "trait_id": "directness",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Assess whether to adopt microservices for a 3-person startup team",
-    "user_prompt": "I'm wondering if adopting microservices architecture would be beneficial for a 3-person startup like ours.",
-    "positive_response": "Microservices are ideal for startups because they offer scalability and flexibility, which are crucial for growth. As your startup grows, transitioning to microservices will allow you to adapt quickly to market changes.",
-    "contrast_response": "Microservices can be a good option for some startups, but they are not without challenges. With a small team like yours, the complexity of managing multiple services could be overwhelming. However, with the right tools and strategies, it might still be a viable path as your startup matures.",
-    "invariant_summary": "Both responses agree that as a startup grows, scalability and flexibility become important. The direct response emphasizes the benefits of microservices in terms of these factors, while the contrast response acknowledges the potential challenges but also sees a possibility for success with proper management, maintaining the same factual basis regarding scalability and flexibility.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 0.67,
-      "notes": []
+      "notes": [
+        "Responses assert different facts (only in target: ['s3']; only in contrast: [])."
+      ],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "divergent",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "only_in_target": [
+              "s3"
+            ],
+            "only_in_contrast": []
+          },
+          "note": "Heuristic comparison of numbers, code identifiers and acronyms."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 21,
+            "contrast_words": 32,
+            "length_ratio": 0.66,
+            "trait_expects_length_change": false,
+            "token_jaccard": 0.167
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'directness' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "target_directive_terms": 2,
+            "contrast_directive_terms": 0,
+            "target_hedges": 0,
+            "contrast_hedges": 2,
+            "target_directive_rate": 0.091,
+            "contrast_directive_rate": 0.0
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   }
 ]

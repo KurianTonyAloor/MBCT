@@ -41,9 +41,9 @@ Frozen Phi-3 Mini ◀─── forward hooks ◀─── SteeringController
 |---|---|
 | **UBP** (Universal Behaviour Profile) | Model-agnostic. Human-readable sliders. Shared across model variants. |
 | **MCP** (Model Calibration Profile) | Model-specific. Stores unit-normalised steering vectors per trait per layer. Generated once. |
-| **PersonalityCompiler** | Maps UBP → CompiledSteeringPlan with Phase 4 pairwise cosine-similarity check + Gram-Schmidt orthogonalization |
+| **PersonalityCompiler** | Maps UBP → CompiledSteeringPlan with pairwise cosine-similarity checks + complete modified Gram–Schmidt orthogonalization; trims injection to the model's layer budget |
 | **SteeringController** | Applies plan via `ActivationHookManager`. Master kill-switch. Streaming + blocking generation. |
-| **CalibrationService** | Full pipeline: Ollama pairs → dataset validation → teacher-forced extraction → vector derivation → MCP persistence |
+| **CalibrationService** | Full pipeline: provider pairs → dataset validation → teacher-forced extraction pooled over response tokens only → vector derivation → fingerprint-bound MCP persistence |
 
 ---
 
@@ -69,8 +69,29 @@ MBCT is architecture-agnostic. You can select, load, and steer **any local model
 4. **Dynamic Transformer Introspection**:
    - `ActivationHookManager` automatically resolves transformer decoder layer blocks across architectures (`model.layers`, `transformer.h`, `model.decoder.layers`, `gpt_neox.layers`, `transformer.layers`, or recursive `nn.ModuleList` inspection).
    - Hidden sizes and layer counts are dynamically extracted from model configurations.
-   - Target layers default to optimal semantic depths (35%–65% depth) if not manually specified.
+   - Target layers default to recommended semantic depths (35%–65% depth) if not manually specified.
+   - Injection is then trimmed by a model-size-aware budget: at most 15% of the decoder depth (`DEPTH_FRACTION`), capped at 5 layers (`MAX_LAYERS`), and confined to the 28%–72% depth band. Candidates outside that band or budget are dropped and surfaced as compatibility warnings, so a 12-layer model is never steered on the same five layers as a 32-layer one.
 5. **Model-Aware Profiles**: Each model persists its own Model Calibration Profile (e.g. `artifacts/profiles/mcp_{clean_model_key}.json`). Switching models auto-swaps and attaches the matching calibration.
+
+---
+
+## Calibration Compatibility
+
+An MCP is only reusable on the runtime that produced its activations, so each profile now carries a full **model fingerprint** rather than an architecture name:
+
+| Component | Why it invalidates the vectors when it differs |
+|---|---|
+| `architecture` | Different decoder class → different residual-stream semantics |
+| `hidden_size`, `layer_count` | Vector width and layer indices must fit the target model |
+| `vocab_size`, `vocab_hash`, `tokenizer_id` | A different tokenization shifts every pooled response window |
+| `layer_module_path` | Hooks must attach to the same decoder blocks |
+| `extraction_point` | Vectors from a different capture point are not comparable |
+| `precision`, `device` | Same vectors, different numeric behaviour — warned, not fatal |
+| `revision_hash` | Deterministic SHA256 over the key components (plus model identifier), printed for auditing |
+
+Validation is staged: vector-dimension and layer-bound mismatches first, then every fingerprint component (hard failures), then precision/identifier drift and legacy profiles (warnings). A profile is reported `compatible` and `reusable` only when there are no violations **and** no warnings; any warning downgrades it to `needs_validation`. Legacy profiles with no `fingerprint` block still load, but are explicitly flagged for recalibration rather than reported as verified.
+
+Vector derivation uses one tokenization of `prompt + "\n" + response`. The response span is the later of the standalone-prompt common prefix and the in-context response suffix, so prompt tokens are never pooled into the trait direction; a disagreement between the two bounds is printed as a note instead of being silently averaged in.
 
 ---
 
@@ -118,6 +139,8 @@ Verdict: **loss**. The traits were live, but the prompt assembly was spending th
 ### Run 2 — Direct Architect, current build → **WIN (3.36 vs 2.42)**
 
 Same prompt and weights, after memory moved to a system turn, retrieval was stopword/synonym-filtered, the vector norm was clamped, and injection was budgeted to 5 of 32 layers (`L11, L13, L16, L19, L21`):
+
+> These judged runs were measured on the earlier 5-layer vectors. The shipped profile was later re-derived on `L12, L14, L16` with the corrected response-token boundary, and the scores below have **not** been re-measured against it.
 
 | Dimension | Steered | Baseline |
 |---|---|---|
@@ -244,7 +267,7 @@ So the verbosity vector is not inert, but it is not a length control either: it 
 - **Six judged pairs: two Direct Architect, three Friendly Mentor, one Brutal Reviewer**, all `phi-3-mini-4k-instruct` on CPU. No cross-model runs.
 - **One prompt per trait configuration.** Runs 3 and 5 share the same weights on different prompts and disagree completely (a small win versus a tie), so a single pair per configuration cannot establish an effect size — the trend across prompts is the signal, not any one run.
 - **The sampling cap varied between runs** (120 tokens for Runs 1–3, 80 for Runs 4–6), so completeness scores are not comparable across runs — only within a pair.
-- **Calibration is the ceiling.** The trait vectors were derived from contrastive sets of 5–6 pairs, which bounds how finely a slider can resolve. `empathy` and `initiative` have no vectors and are inert regardless of slider position.
+- **Calibration is the ceiling.** The judged runs used trait vectors derived from contrastive sets of 5–6 pairs. The shipped `mcp_phi-3-mini` profile is smaller still — 3 directness examples and 2 each for formality and verbosity, after two provider generations timed out — so its vectors are a coarse estimate of each trait direction. `empathy` and `initiative` have no vectors and are inert regardless of slider position.
 - **Length confound.** The directness contrastive pairs differ in length, so part of that vector encodes brevity as well as bluntness. Verbosity was calibrated from a single contrastive set and is the least reliable of the three traits.
 - **Every run truncated at `max_tokens`**, and the cut always landed on the payload rather than the setup. Completeness therefore cannot separate the arms, and the word-versus-detail judgement in the cross-run note is a hand reading of the prose, not a metric.
 - **Memory tag leakage is alpha-dependent, not fixed.** Run 2 (+2.70 directness) echoed a single note as roughly the first 26 tokens of the answer. Run 3 (−1.20) and Run 4 (−1.20) paraphrased instead of quoting. Run 6 (+3.00) recites **both** notes in full, tags and bullets intact, across ~54% of the output budget. The same code path therefore shows three different behaviours, so no single statement about memory handling is true for all profiles: at negative alphas the notes are woven in, at +2.70 they are partially echoed, and at +3.00 they are reproduced outright.
@@ -307,6 +330,16 @@ python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8088
 ```
 
 Then open **http://127.0.0.1:8088** — the Personality Studio UI loads.
+
+### Recalibrate
+
+`calibrate_initial_mcp.py` resolves `artifacts/` relative to the working directory, so run it from the repository root to update the profile the server actually loads:
+
+```bash
+python backend/calibrate_initial_mcp.py
+```
+
+It loads the cached model, derives directness/formality/verbosity vectors on layers `12, 14, 16`, writes `artifacts/profiles/mcp_phi-3-mini.json` and refreshes `artifacts/datasets/calibration_*.json`. The new profile carries a full fingerprint; confirm it against the live model with `POST /api/calibrations/validate-compatibility` (expect `status: "compatible"`, `reusable: true`, no violations or warnings).
 
 ---
 
@@ -416,9 +449,9 @@ curl -X POST http://127.0.0.1:8088/api/generate \
 - ✅ **Phase 1** — Single-trait (directness) contrastive dataset + vector extraction
 - ✅ **Phase 2** — Multi-trait calibration engine (directness, formality, verbosity) + MCP stored to disk
 - ✅ **Phase 3** — Full product UI + live inference playground + SSE streaming + async calibration
-- ✅ **Phase 4** — Trait composition bounds: pairwise cosine-similarity check + Gram-Schmidt orthogonalization
+- ✅ **Phase 4** — Trait composition bounds: pairwise cosine-similarity check + complete modified Gram–Schmidt orthogonalization
 - ✅ **Phase 5** — Architecture-agnostic local model discovery, prompt templates, and multi-model support
-- ✅ **Phase 6** — Model revision fingerprinting & 4-tier calibration compatibility validation
+- ✅ **Phase 6** — Full-component model fingerprinting & staged calibration compatibility validation
 - ✅ **Phase 7** — Pluggable calibration providers (Ollama, OpenAI, DeepSeek, Groq, OpenRouter, LM Studio)
 - ✅ **Phase 8** — External memory integration with relevance retrieval and structured context injection
 
@@ -436,10 +469,17 @@ MBCT/
 │   ├── memory/
 │   │   └── store.json             ← External memory persistence
 │   ├── profiles/
-│   │   └── mcp_phi3.json          ← Calibrated steering vectors
+│   │   ├── mcp_phi-3-mini.json    ← Shipped steering vectors (layers 12, 14, 16)
+│   │   └── mcp_phi3.json          ← Legacy profile (no full fingerprint)
 │   └── providers/
 │       └── active_config.json     ← Provider settings
 ├── backend/
+│   ├── calibrate_initial_mcp.py   ← Standalone calibration runner
+│   ├── build_eval_pairs.py        ← Held-out contrastive pair builder
+│   ├── evaluate_profiles.py       ← Quantitative preset evaluation
+│   ├── test_spike.py              ← Phase 0/1 feasibility spike
+│   ├── requirements.txt
+│   ├── tests/                      ← stdlib unittest suite
 │   └── app/
 │       ├── core/types.py           ← Pydantic domain models (UBP, MCP, Memory, Providers, Compatibility)
 │       ├── prompt_registry/registry.py  ← Trait definitions + contrastive system prompts
@@ -456,15 +496,15 @@ MBCT/
 │       │   └── store.py            ← ExternalMemoryStore (Jaccard + tag relevance, context injection)
 │       ├── steering/
 │       │   ├── hooks.py            ← ActivationHookManager (forward hooks, multi-layer heuristic scan)
-│       │   ├── deriver.py          ← VectorDeriver (mean diff, unit normalisation)
-│       │   ├── controller.py       ← SteeringController (generate + stream + memory injection)
+│       │   ├── deriver.py          ← VectorDeriver (single-tokenization response span, mean diff, unit normalisation)
+│       │   ├── layer_budget.py     ← Model-size-aware injection budget (15% depth, max 5, 28–72% band)
+│       │   ├── controller.py       ← SteeringController (serialized generate + stream + memory injection)
 │       │   ├── calibrator.py       ← CalibrationService (pipeline with provider manager)
-│       │   └── compatibility.py    ← CompatibilityValidator (deterministic SHA256 fingerprinting)
-│       ├── profiles/compiler.py    ← PersonalityCompiler (orthogonalization)
+│       │   └── compatibility.py    ← CompatibilityValidator (full fingerprint + staged validation)
+│       ├── profiles/compiler.py    ← PersonalityCompiler (modified Gram–Schmidt orthogonalization)
 │       ├── static/index.html       ← 6-tab Personality Studio UI (Playground, UBP, MCP, Calibrate, Memory, Models)
-│       └── main.py                 ← FastAPI application (25 endpoints)
-├── calibrate_initial_mcp.py        ← Standalone calibration runner
-├── test_spike.py                   ← Phase 0/1 feasibility spike
+│       └── main.py                 ← FastAPI application (32 routes)
+├── EVALUATION.md                   ← Held-out pair protocol + per-trait results
 ├── LICENSE                         ← MIT License
 ├── .gitignore
 └── README.md
@@ -476,8 +516,12 @@ MBCT/
 
 - **No weight modification** — all intervention via forward hooks on frozen model
 - **UBP/MCP separation** — user sliders are model-agnostic; vectors are model-specific
-- **Orthogonalization** — prevents trait interference when multiple sliders are non-neutral (Phase 4)
-- **Async calibration** — Ollama pair generation + activation extraction can take minutes; job system prevents UI blocking
+- **Full fingerprint binding** — an MCP is only reused when architecture, hidden size, layer count, tokenizer identity, layer path and extraction point match; precision and load-identifier drift are warnings
+- **Correct response boundary** — prompt and response are tokenized once together and the response span is cross-checked, so prompt tokens cannot leak into the trait vectors
+- **Model-size-aware layer budget** — 15% of depth, at most 5 layers, inside the 28%–72% band, so small models are not over-steered
+- **Modified Gram–Schmidt** — each trait direction is orthogonalized against the complete accumulated basis, not just the previous trait (Phase 4)
+- **Serialized inference** — generation runs under one re-entrant lock with per-request plans applied and restored inside it; correctness over parallel throughput on shared hooks
+- **Async calibration** — provider pair generation + activation extraction can take minutes; job system prevents UI blocking
 - **SSE streaming** — `TextIteratorStreamer` runs in a daemon thread; tokens pushed to asyncio queue and yielded as Server-Sent Events
 - **local_files_only=True** — all model loading is offline; no HuggingFace network calls
 

@@ -11,11 +11,78 @@
     "invariant_summary": "Both inform customers of 20 minutes of maintenance downtime at 22:00 UTC.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "divergent",
       "length_confound_ratio": 0.88,
-      "notes": []
+      "notes": [
+        "Responses assert different facts (only in target: ['00', '22']; only in contrast: ['10', '20', 'pm'])."
+      ],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "divergent",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "only_in_target": [
+              "00",
+              "22"
+            ],
+            "only_in_contrast": [
+              "10",
+              "20",
+              "pm"
+            ]
+          },
+          "note": "Heuristic comparison of numbers, code identifiers and acronyms."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 28,
+            "contrast_words": 32,
+            "length_ratio": 0.88,
+            "trait_expects_length_change": false,
+            "token_jaccard": 0.154
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'formality' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "target_formal_markers": 4,
+            "target_formal_rate": 0.138,
+            "contrast_formal_rate": 0.0,
+            "target_informal_markers": 0,
+            "contrast_informal_markers": 5
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   },
   {
@@ -30,87 +97,69 @@
     "invariant_summary": "Both communicate a 1-day delay on the auth module due to edge cases, with completion on Wednesday.",
     "validation": {
       "schema_valid": true,
-      "semantic_equivalence": "passed",
+      "semantic_equivalence": "not_evaluated",
       "trait_isolation": "passed",
-      "factual_consistency": "passed",
+      "factual_consistency": "not_evaluated",
       "length_confound_ratio": 0.82,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "formality-gen-003",
-    "trait_id": "formality",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Draft a message to a client explaining a scheduled maintenance downtime",
-    "user_prompt": "How should I professionally inform my client about the downtime next week?",
-    "positive_response": "We wish to inform you that our services will be temporarily unavailable for scheduled maintenance on Thursday at 8 AM. Please ensure that all critical tasks are completed by Wednesday noon to accommodate this necessary interruption.",
-    "contrast_response": "Hey there! Just wanted to give you a heads up that we're going to be down for a bit next week. Maintenance's gotta be done on Thursday at 8 AM, so you might wanna wrap up any urgent stuff before that.",
-    "invariant_summary": "Both the high-formality and low-formality responses inform the client about the downtime occurring on Thursday at 8 AM and advise completing critical tasks before this period. The only difference lies in the tone and language style used, with the formal response using a professional register and tone, and the informal response adopting a casual and friendly tone.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 0.88,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "formality-gen-004",
-    "trait_id": "formality",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Respond to a coworker asking how to set up their local dev environment",
-    "user_prompt": "Could you guide me on setting up my local development environment?",
-    "positive_response": "Certainly. To configure your local development environment, you must first install the necessary software packages. You may start by acquiring a virtual machine like VirtualBox or VMware, or alternatively, set up a containerized environment using Docker. Proceed by installing an Integrated Development Environment (IDE) such as Eclipse or Visual Studio Code, followed by selecting a programming language, for instance, Python, and then establishing a version control system like Git. Lastly, clone your project's repository and install any required libraries or frameworks, as delineated in the project's documentation.",
-    "contrast_response": "Sure thing! To get your local dev setup going, grab a tool like VirtualBox or VMware, or you could go for Docker. Then pick an IDE that suits you, like Eclipse or VSCode, and pick a language, say Python. Oh, and make sure to set up Git for version control. Once you clone the project from the repo, just follow the docs for any extra tools or libraries that need to be installed.",
-    "invariant_summary": "Both the high formality and low formality responses provide a step-by-step guide on setting up a local development environment. They include instructions on installing virtualization software, selecting an IDE, setting up version control, cloning a project, and installing any additional tools or libraries, as per the project documentation.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 1.19,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "formality-gen-005",
-    "trait_id": "formality",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Explain to a team lead why a sprint deadline might slip by two days",
-    "user_prompt": "What are the possible reasons a sprint deadline might extend by two days?",
-    "positive_response": "Dear Team Lead, I regret to inform you that the anticipated sprint deadline may extend by two days. This delay can be attributed to several factors, including unforeseen complexities in the project requirements, potential discrepancies in the team'curve-of-convergence, and the necessity to ensure quality assurance protocols are met prior to the final submission. In light of these circumstances, I assure you that all measures are being taken to mitigate the impact on our timeline and maintain project integrity.",
-    "contrast_response": "Hey Lead, so here's the thing, the sprint deadline might slide by two days. Looks like we hit some snags with the project stuff, like unexpected twists in the requirements and getting our heads around how much work we can really do. We also gotta make sure we're not cutting corners and that the final product is solid, which takes time. So, yeah, we're a bit behind, but we're working on it and trying not to mess things up too much.",
-    "invariant_summary": "Both responses convey the need for a two-day extension of the sprint deadline due to unforeseen complexities in the project, the requirement to understand the team's capacity, and the importance of maintaining quality assurance. Both responses highlight that the team is actively working on the situation, but they differ significantly in their level of formality.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 0.96,
-      "notes": []
-    }
-  },
-  {
-    "example_id": "formality-gen-006",
-    "trait_id": "formality",
-    "intensity": 0.8,
-    "domain": "generated",
-    "scenario": "Welcome a new contributor to an open-source project repository",
-    "user_prompt": "How should I formally welcome a new contributor to our repository?",
-    "positive_response": "We are delighted to introduce you to the team. Your participation in our project is highly valued, and we eagerly anticipate the unique perspectives and contributions you will bring to our collaborative endeavor.",
-    "contrast_response": "Hey there! Welcome aboard. We're super pumped to have you on the team. Your ideas are gonna shake things up for the better, so let's get cracking and build something amazing together.",
-    "invariant_summary": "Both responses invite the newcomer to join the project and express enthusiasm for their involvement. The invariant factual claims/answers, in this case, are the acknowledgement of the new contributor's value and the anticipation of their contributions. The formality level, in terms of language and tone, is the distinguishing factor between the two responses.",
-    "validation": {
-      "schema_valid": true,
-      "semantic_equivalence": "passed",
-      "trait_isolation": "passed",
-      "factual_consistency": "passed",
-      "length_confound_ratio": 1.03,
-      "notes": []
+      "notes": [],
+      "stages": {
+        "schema": {
+          "status": "passed",
+          "criterion": "fields >= {'user_prompt': 8, 'target_response': 3, 'contrast_response': 3, 'invariant_summary': 10} chars and <= 6000 chars",
+          "evidence": {
+            "too_short": [],
+            "too_long": []
+          }
+        },
+        "semantic": {
+          "status": "not_evaluated",
+          "criterion": "external judge confirms both answers assert the same content",
+          "evidence": {
+            "judge_configured": false
+          },
+          "note": "No semantic judge configured; equivalence was not evaluated. Schema validity is not evidence of equivalence."
+        },
+        "factual": {
+          "status": "not_evaluated",
+          "criterion": "no fact asserted by one answer is absent from the other",
+          "evidence": {
+            "target_facts": 0,
+            "contrast_facts": 0
+          },
+          "note": "One or both answers contain no comparable fact tokens."
+        },
+        "confounds": {
+          "status": "passed",
+          "criterion": "length ratio inside 0.25-4.0 (non-verbosity), <90% token overlap, not a truncation",
+          "evidence": {
+            "target_words": 33,
+            "contrast_words": 40,
+            "length_ratio": 0.82,
+            "trait_expects_length_change": false,
+            "token_jaccard": 0.152
+          }
+        },
+        "trait_isolation": {
+          "status": "passed",
+          "criterion": "target exhibits 'formality' more strongly than contrast (lexical proxy)",
+          "evidence": {
+            "target_formal_markers": 4,
+            "target_formal_rate": 0.121,
+            "contrast_formal_rate": 0.0,
+            "target_informal_markers": 0,
+            "contrast_informal_markers": 2
+          },
+          "note": "Lexical proxy, not a model judgement; review a sample manually."
+        },
+        "human_review": {
+          "status": "pending",
+          "criterion": "a human reviewer accepts the pair",
+          "evidence": {
+            "sampled": false
+          },
+          "note": "Automated stages never substitute for human review."
+        }
+      }
     }
   }
 ]

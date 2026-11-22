@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, StreamingResponse, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.types import (
     UniversalBehaviourProfile,
@@ -50,13 +50,49 @@ app = FastAPI(
     version="1.2.0"
 )
 
+# Credentialed CORS with a wildcard origin lets any page the user visits drive
+# this API -- including the provider key, the memory store and calibration jobs.
+# Bind to loopback by default; set MBCT_ALLOWED_ORIGINS for a deliberate deploy.
+_DEFAULT_ORIGINS = (
+    "http://127.0.0.1:8088,http://localhost:8088,"
+    "http://127.0.0.1:3000,http://localhost:3000"
+)
+_allow_origins = [
+    origin.strip()
+    for origin in os.environ.get("MBCT_ALLOWED_ORIGINS", _DEFAULT_ORIGINS).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+KNOWN_TRAITS = {"directness", "formality", "verbosity", "empathy", "initiative"}
+
+
+def _check_trait_values(value):
+    """Reject unknown trait ids and slider values outside 0.0-1.0."""
+    if value is None:
+        return value
+    for trait_id, slider in value.items():
+        if trait_id not in KNOWN_TRAITS:
+            raise ValueError(
+                f"Unknown trait '{trait_id}'. Known traits: {sorted(KNOWN_TRAITS)}."
+            )
+        try:
+            numeric = float(slider)
+        except (TypeError, ValueError):
+            raise ValueError(f"Trait '{trait_id}' must be numeric.")
+        if not 0.0 <= numeric <= 1.0:
+            raise ValueError(
+                f"Trait '{trait_id}' must be between 0.0 and 1.0 (got {numeric})."
+            )
+    return value
+
 
 static_dir = os.path.join(os.path.dirname(__file__), "static")
 if os.path.exists(static_dir):
@@ -147,7 +183,9 @@ def get_or_init_controller() -> SteeringController:
     global steering_controller, current_plan
     if steering_controller is None:
         model, tokenizer, hook_manager = ModelLoader.load_model(active_model_key)
-        steering_controller = SteeringController(model, tokenizer, hook_manager)
+        steering_controller = SteeringController(
+            model, tokenizer, hook_manager, model_key=active_model_key
+        )
         steering_controller.set_master_enabled(master_steering_enabled)
 
         # If an MCP exists, compile and apply plan
@@ -210,7 +248,7 @@ def get_models():
 
 
 class ModelLoadRequest(BaseModel):
-    model_identifier: str
+    model_identifier: str = Field(min_length=1, max_length=512)
     local_files_only: bool = True
 
 
@@ -232,7 +270,9 @@ async def load_model_endpoint(req: ModelLoadRequest):
     try:
         model, tokenizer, hook_manager = await asyncio.to_thread(_do_load)
         active_model_key = target
-        steering_controller = SteeringController(model, tokenizer, hook_manager)
+        steering_controller = SteeringController(
+            model, tokenizer, hook_manager, model_key=target
+        )
         steering_controller.set_master_enabled(master_steering_enabled)
 
         # Check if an existing MCP matches this model
@@ -283,10 +323,10 @@ def get_provider_config():
 
 class SaveProviderConfigRequest(BaseModel):
     provider_type: ProviderType = ProviderType.OLLAMA
-    endpoint: str = "http://127.0.0.1:11434"
-    model_id: str = "phi3"
-    api_key: Optional[str] = None
-    timeout_seconds: int = 60
+    endpoint: str = Field(default="http://127.0.0.1:11434", min_length=1, max_length=512)
+    model_id: str = Field(default="phi3", max_length=256)
+    api_key: Optional[str] = Field(default=None, max_length=512)
+    timeout_seconds: int = Field(default=60, ge=1, le=600)
 
 
 @app.post("/api/providers/config")
@@ -334,9 +374,19 @@ def test_provider(req: ProviderTestRequest):
 # ---------------------------------------------------------------------------
 
 class CalibrationRequest(BaseModel):
-    model_key: Optional[str] = None
-    traits: List[str] = ["directness", "formality", "verbosity"]
+    model_key: Optional[str] = Field(default=None, max_length=512)
+    traits: List[str] = Field(default_factory=lambda: ["directness", "formality", "verbosity"])
     preset: QualityPreset = QualityPreset.BALANCED
+
+    @field_validator("traits")
+    @classmethod
+    def _validate_trait_list(cls, value):
+        if not value:
+            raise ValueError("At least one trait must be requested.")
+        unknown = [t for t in value if t not in KNOWN_TRAITS]
+        if unknown:
+            raise ValueError(f"Unknown trait(s): {unknown}. Known: {sorted(KNOWN_TRAITS)}.")
+        return value
 
 
 @app.post("/api/calibrations/run")
@@ -449,10 +499,17 @@ def get_memories(type_filter: Optional[str] = None):
 
 
 class AddMemoryRequest(BaseModel):
-    content: str
+    content: str = Field(min_length=1, max_length=4000)
     type: MemoryType = MemoryType.FACT
     provenance: MemoryProvenance = MemoryProvenance.USER
-    tags: List[str] = []
+    tags: List[str] = Field(default_factory=list, max_length=32)
+
+    @field_validator("content")
+    @classmethod
+    def _content_not_blank(cls, value):
+        if not value.strip():
+            raise ValueError("Memory content must not be blank.")
+        return value
 
 
 @app.post("/api/memory")
@@ -470,9 +527,9 @@ def add_memory_endpoint(req: AddMemoryRequest):
 
 
 class UpdateMemoryRequest(BaseModel):
-    content: Optional[str] = None
+    content: Optional[str] = Field(default=None, min_length=1, max_length=4000)
     enabled: Optional[bool] = None
-    tags: Optional[List[str]] = None
+    tags: Optional[List[str]] = Field(default=None, max_length=32)
 
 
 @app.put("/api/memory/{memory_id}")
@@ -510,8 +567,8 @@ def toggle_memory_endpoint(req: ToggleMemoryRequest):
 
 
 class MemoryPreviewRequest(BaseModel):
-    query: str
-    limit: int = 3
+    query: str = Field(min_length=1, max_length=4000)
+    limit: int = Field(default=3, ge=1, le=50)
 
 
 @app.post("/api/memory/preview")
@@ -588,9 +645,9 @@ def _prompt_messages(prompt: str, retrieved: List[MemoryItem]) -> Union[str, Lis
 
 
 class GenerateRequest(BaseModel):
-    prompt: str
-    max_tokens: int = 60
-    temperature: float = 0.0
+    prompt: str = Field(min_length=1, max_length=20000)
+    max_tokens: int = Field(default=60, ge=1, le=2048)
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     steered: bool = True
     compare_baseline: bool = True
     inject_memory: bool = True
@@ -647,9 +704,9 @@ async def generate_text(req: GenerateRequest):
 
 
 class StreamRequest(BaseModel):
-    prompt: str
-    max_tokens: int = 120
-    temperature: float = 0.0
+    prompt: str = Field(min_length=1, max_length=20000)
+    max_tokens: int = Field(default=120, ge=1, le=2048)
+    temperature: float = Field(default=0.0, ge=0.0, le=2.0)
     steered: bool = True
     compare_baseline: bool = False
     inject_memory: bool = True
@@ -799,38 +856,53 @@ class OpenAIChatMessage(BaseModel):
 
 
 class OpenAIChatCompletionRequest(BaseModel):
-    model: Optional[str] = None
+    model: Optional[str] = Field(default=None, max_length=512)
     messages: List[OpenAIChatMessage]
-    temperature: Optional[float] = 0.7
-    max_tokens: Optional[int] = 128
-    max_new_tokens: Optional[int] = None
+    temperature: Optional[float] = Field(default=0.7, ge=0.0, le=2.0)
+    max_tokens: Optional[int] = Field(default=128, ge=1, le=2048)
+    max_new_tokens: Optional[int] = Field(default=None, ge=1, le=2048)
     stream: Optional[bool] = False
     traits: Optional[Dict[str, float]] = None
     steering: Optional[bool] = None
     inject_memory: Optional[bool] = True
+
+    @field_validator("traits")
+    @classmethod
+    def _validate_traits(cls, value):
+        return _check_trait_values(value)
 
 
 class OpenAICompletionRequest(BaseModel):
-    model: Optional[str] = None
+    model: Optional[str] = Field(default=None, max_length=512)
     prompt: Union[str, List[str]] = ""
-    temperature: Optional[float] = 0.7
-    max_tokens: Optional[int] = 128
-    max_new_tokens: Optional[int] = None
+    temperature: Optional[float] = Field(default=0.7, ge=0.0, le=2.0)
+    max_tokens: Optional[int] = Field(default=128, ge=1, le=2048)
+    max_new_tokens: Optional[int] = Field(default=None, ge=1, le=2048)
     stream: Optional[bool] = False
     traits: Optional[Dict[str, float]] = None
     steering: Optional[bool] = None
     inject_memory: Optional[bool] = True
+
+    @field_validator("traits")
+    @classmethod
+    def _validate_traits(cls, value):
+        return _check_trait_values(value)
 
 
 class SimpleGenerateRequest(BaseModel):
-    prompt: Optional[str] = None
+    prompt: Optional[str] = Field(default=None, max_length=20000)
     messages: Optional[List[OpenAIChatMessage]] = None
     traits: Optional[Dict[str, float]] = None
-    temperature: Optional[float] = 0.7
-    max_tokens: Optional[int] = 120
+    temperature: Optional[float] = Field(default=0.7, ge=0.0, le=2.0)
+    max_tokens: Optional[int] = Field(default=120, ge=1, le=2048)
     stream: Optional[bool] = False
     steering: Optional[bool] = None
     inject_memory: Optional[bool] = True
+
+    @field_validator("traits")
+    @classmethod
+    def _validate_traits(cls, value):
+        return _check_trait_values(value)
 
 
 def _prepare_inference_context(
@@ -876,7 +948,13 @@ def _prepare_inference_context(
 
 
 def _apply_request_traits(traits: Optional[Dict[str, float]], steering: Optional[bool]):
-    """Optionally apply per-request trait overrides to the controller."""
+    """Build an immutable per-request plan for trait overrides.
+
+    Deliberately does *not* touch the controller's standing plan: writing a
+    request's personality into shared state means a concurrent request can pick
+    it up mid-generation. The plan is passed to generate()/generate_stream(),
+    which apply and restore it inside the inference lock.
+    """
     ctrl = get_or_init_controller()
     
     if steering is False:
@@ -886,27 +964,20 @@ def _apply_request_traits(traits: Optional[Dict[str, float]], steering: Optional
     else:
         is_steered = master_steering_enabled
 
+    plan_override = None
     if traits and calibration_service.current_mcp:
         effective_traits = {**current_ubp.traits, **traits}
         temp_ubp = UniversalBehaviourProfile(
             profile_id="request-override",
             traits=effective_traits
         )
-        temp_plan = PersonalityCompiler.compile(
+        plan_override = PersonalityCompiler.compile(
             temp_ubp, calibration_service.current_mcp, num_layers=ctrl.hook_manager.num_layers
         )
-        ctrl.apply_plan(temp_plan, calibration_service.current_mcp)
     else:
         effective_traits = current_ubp.traits
 
-    return ctrl, is_steered, effective_traits
-
-
-def _restore_system_plan():
-    """Restore the default system plan after a per-request trait override."""
-    if current_plan and calibration_service.current_mcp:
-        ctrl = get_or_init_controller()
-        ctrl.apply_plan(current_plan, calibration_service.current_mcp)
+    return ctrl, is_steered, effective_traits, plan_override
 
 
 @app.get("/v1/models")
@@ -948,7 +1019,7 @@ async def openai_chat_completions(req: OpenAIChatCompletionRequest):
         req.messages,
         inject_memory=req.inject_memory if req.inject_memory is not None else True
     )
-    ctrl, is_steered, effective_traits = _apply_request_traits(req.traits, req.steering)
+    ctrl, is_steered, effective_traits, plan_override = _apply_request_traits(req.traits, req.steering)
     cmpl_id = f"chatcmpl-{uuid.uuid4().hex[:12]}"
     created_ts = int(time.time())
     model_name = req.model or active_model_key
@@ -964,7 +1035,8 @@ async def openai_chat_completions(req: OpenAIChatCompletionRequest):
                         formatted_prompt,
                         max_new_tokens=max_tokens,
                         temperature=req.temperature or 0.7,
-                        steered=is_steered
+                        steered=is_steered,
+                        plan=plan_override,
                     ):
                         loop.call_soon_threadsafe(token_queue.put_nowait, token)
                 finally:
@@ -1004,8 +1076,6 @@ async def openai_chat_completions(req: OpenAIChatCompletionRequest):
             }
             yield f"data: {json.dumps(final_chunk)}\n\n"
             yield "data: [DONE]\n\n"
-            if req.traits:
-                _restore_system_plan()
 
         return StreamingResponse(
             _stream_openai(),
@@ -1015,16 +1085,13 @@ async def openai_chat_completions(req: OpenAIChatCompletionRequest):
 
     # Non-streaming
     def _run_inference():
-        try:
-            return ctrl.generate(
-                formatted_prompt,
-                max_new_tokens=max_tokens,
-                temperature=req.temperature or 0.7,
-                steered=is_steered
-            )
-        finally:
-            if req.traits:
-                _restore_system_plan()
+        return ctrl.generate(
+            formatted_prompt,
+            max_new_tokens=max_tokens,
+            temperature=req.temperature or 0.7,
+            steered=is_steered,
+            plan=plan_override,
+        )
 
     output_text = await asyncio.to_thread(_run_inference)
     prompt_tokens = len(ctrl.tokenizer.encode(formatted_prompt))
@@ -1068,22 +1135,19 @@ async def openai_completions(req: OpenAICompletionRequest):
         prompt_text,
         inject_memory=req.inject_memory if req.inject_memory is not None else True
     )
-    ctrl, is_steered, effective_traits = _apply_request_traits(req.traits, req.steering)
+    ctrl, is_steered, effective_traits, plan_override = _apply_request_traits(req.traits, req.steering)
     cmpl_id = f"cmpl-{uuid.uuid4().hex[:12]}"
     created_ts = int(time.time())
     model_name = req.model or active_model_key
 
     def _run():
-        try:
-            return ctrl.generate(
-                formatted_prompt,
-                max_new_tokens=max_tokens,
-                temperature=req.temperature or 0.7,
-                steered=is_steered
-            )
-        finally:
-            if req.traits:
-                _restore_system_plan()
+        return ctrl.generate(
+            formatted_prompt,
+            max_new_tokens=max_tokens,
+            temperature=req.temperature or 0.7,
+            steered=is_steered,
+            plan=plan_override,
+        )
 
     output_text = await asyncio.to_thread(_run)
     prompt_tokens = len(ctrl.tokenizer.encode(formatted_prompt))

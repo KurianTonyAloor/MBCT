@@ -1,0 +1,12 @@
+# Pinned to the versions MBCT was last verified against.
+# Install: python -m pip install -r backend/requirements.txt
+torch==2.13.0
+transformers==5.17.0
+huggingface-hub==1.31.0
+safetensors==0.8.0
+accelerate==1.12.0
+numpy==1.26.4
+fastapi==0.128.8
+pydantic==2.12.5
+uvicorn==0.52.0
+requests==2.32.5

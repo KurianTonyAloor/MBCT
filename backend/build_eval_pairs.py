@@ -59,14 +59,19 @@ def scenarios_for(trait_id: str) -> List[str]:
     return [tpl.format(t=topic) for tpl in TEMPLATES[trait_id] for topic in TOPICS]
 
 
-# Token budget per trait: the JSON shell plus the two responses. Directness/formality
-# pairs are length-balanced on purpose (a length confound is what corrupts the directness
-# vector); verbosity pairs need a real length gap, so they cost more tokens.
+# Token budget per trait. Directness/formality pairs are length-balanced on purpose (a
+# length confound is what corrupts those vectors). Verbosity pairs are now LENGTH-INVARIANT:
+# both arms must have the same word count (within 2 words) and may differ ONLY in vocabulary
+# complexity (dense technical register vs. simple common words). This decouples brevity from
+# vocabulary complexity, which is what made the original verbosity vector look inverted.
 WORD_TARGETS = {
     "directness": ("Each response must be 12-18 words.", 190),
     "formality": ("Each response must be 12-18 words.", 190),
     "verbosity": (
-        "target_response must be 35-45 words and contrast_response must be 8-12 words.", 300
+        "Both responses must be 15-20 words with matching length (within 2 words). "
+        "target_response must use dense, technical vocabulary (precise terms, named mechanisms). "
+        "contrast_response must convey the same meaning using only simple, common words a "
+        "beginner would use. Only vocabulary may differ; length must match.", 190
     ),
 }
 
@@ -161,6 +166,8 @@ def main():
                     "contrast_response": text_field(rec, "contrast_response"),
                 }
                 invariant = rec.get("invariant_summary")
+                if isinstance(invariant, (dict, list)):
+                    invariant = json.dumps(invariant)
                 invariant = invariant.strip() if isinstance(invariant, str) else ""
             except ValueError as exc:
                 print(f"[{trait_id}] reject malformed record ({exc})", flush=True)
