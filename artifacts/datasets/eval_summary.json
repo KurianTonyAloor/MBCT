@@ -1,5 +1,5 @@
 {
-  "n_pairs": 30,
+  "n_pairs": 300,
   "control": {
     "baseline": -2.0591468811035156,
     "Direct Architect": -2.084836483001709,
@@ -8,22 +8,22 @@
   },
   "profiles": {
     "Direct Architect": {
-      "n": 30,
-      "mean_delta_logp": -0.03344,
-      "fraction_improved": 0.3667,
-      "direction_agreement": 0.6333,
-      "agreement_n": 30,
-      "sign_test_p": 0.20048842206597328,
+      "n": 300,
+      "mean_delta_logp": -0.02954,
+      "fraction_improved": 0.4067,
+      "direction_agreement": 0.4667,
+      "agreement_n": 300,
+      "sign_test_p": 0.27262991270081693,
       "control_delta": -0.02569,
       "per_trait": {
-        "directness": null,
-        "formality": null,
-        "verbosity": -0.03344
+        "directness": -0.0685,
+        "formality": 0.00685,
+        "verbosity": -0.02698
       },
       "per_trait_n": {
-        "directness": 0,
-        "formality": 0,
-        "verbosity": 30
+        "directness": 100,
+        "formality": 100,
+        "verbosity": 100
       },
       "alphas": {
         "directness": 2.7,
@@ -32,22 +32,22 @@
       }
     },
     "Friendly Mentor": {
-      "n": 30,
-      "mean_delta_logp": 0.02812,
-      "fraction_improved": 0.5667,
-      "direction_agreement": 0.5667,
-      "agreement_n": 30,
-      "sign_test_p": 0.584664711728692,
+      "n": 300,
+      "mean_delta_logp": 0.04826,
+      "fraction_improved": 0.65,
+      "direction_agreement": 0.47,
+      "agreement_n": 300,
+      "sign_test_p": 0.32635399192504566,
       "control_delta": 0.02559,
       "per_trait": {
-        "directness": null,
-        "formality": null,
-        "verbosity": 0.02812
+        "directness": 0.11367,
+        "formality": -0.01336,
+        "verbosity": 0.04447
       },
       "per_trait_n": {
-        "directness": 0,
-        "formality": 0,
-        "verbosity": 30
+        "directness": 100,
+        "formality": 100,
+        "verbosity": 100
       },
       "alphas": {
         "directness": -1.2,
@@ -56,22 +56,22 @@
       }
     },
     "Brutal Reviewer": {
-      "n": 30,
-      "mean_delta_logp": -0.0296,
-      "fraction_improved": 0.4667,
-      "direction_agreement": 0.5333,
-      "agreement_n": 30,
-      "sign_test_p": 0.855535551905632,
+      "n": 300,
+      "mean_delta_logp": -0.00182,
+      "fraction_improved": 0.55,
+      "direction_agreement": 0.5,
+      "agreement_n": 200,
+      "sign_test_p": 1.0,
       "control_delta": -0.02521,
       "per_trait": {
-        "directness": null,
-        "formality": null,
-        "verbosity": -0.0296
+        "directness": -0.00585,
+        "formality": 0.00957,
+        "verbosity": -0.00919
       },
       "per_trait_n": {
-        "directness": 0,
-        "formality": 0,
-        "verbosity": 30
+        "directness": 100,
+        "formality": 100,
+        "verbosity": 100
       },
       "alphas": {
         "directness": 3.0,
