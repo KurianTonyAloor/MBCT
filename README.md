@@ -2,7 +2,7 @@
 
 > **Personality without fine-tuning** — take any local model you already have on disk, and steer its personality at inference time by injecting small activation vectors into its residual stream. No retraining. No weight changes. Runs on the same hardware the model already runs on.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Custom Commercial Restriction](https://img.shields.io/badge/License-Source--Available%20%7C%20Commercial%20Permission%20Required-red.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-blue)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.128-green)](https://fastapi.tiangolo.com)
 [![Phi-3 Mini](https://img.shields.io/badge/model-Phi--3--Mini--4k-purple)](https://huggingface.co/microsoft/Phi-3-mini-4k-instruct)
@@ -553,6 +553,7 @@ MBCT/
 
 ## License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for the full text.
+This project is licensed under a **Source-Available License with Commercial Use Restrictions** — see [LICENSE](LICENSE) for the full legal text.
 
-You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of this software, provided the copyright notice and permission notice are included in all copies or substantial portions.
+- **Non-Commercial, Academic & Research Use**: Free to inspect, download, test, and adapt for personal or non-commercial study, with copyleft network disclosure for derivative works.
+- **Commercial Use & Commercial Reproduction**: Strictly reserved. Any commercial reproduction, integration into commercial applications/products, or fee-based SaaS/cloud deployment requires prior express written permission and a separate commercial license from the author (**Kurian Tony Aloor**, kurian@mbct.ai).
