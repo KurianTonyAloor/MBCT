@@ -1,6 +1,6 @@
 {
-  "mcp_id": "mcp-phi-3-mini-1795325751",
-  "model_id": "microsoft/Phi-3-mini-4k-instruct",
+  "mcp_id": "mcp-phi-3-mini-1796050113",
+  "model_id": "C:\\Users\\Kurian Tony Aloor\\.cache\\huggingface\\hub\\models--microsoft--Phi-3-mini-4k-instruct\\snapshots\\f39ac1d28e925b323eae81227eaba4464caced4e",
   "model_fingerprint": "phi-3-mini-Phi3ForCausalLM",
   "fingerprint": {
     "model_id": "phi-3-mini",
@@ -11,11 +11,11 @@
     "precision": "torch.bfloat16",
     "device": "cpu",
     "revision_hash": "7b5d16c56a969839",
-    "tokenizer_id": "microsoft/Phi-3-mini-4k-instruct",
+    "tokenizer_id": "C:\\Users\\Kurian Tony Aloor\\.cache\\huggingface\\hub\\models--microsoft--Phi-3-mini-4k-instruct\\snapshots\\f39ac1d28e925b323eae81227eaba4464caced4e",
     "vocab_hash": "66a5d0fa0c5afaf0",
     "layer_module_path": "model.layers",
     "extraction_point": "decoder_layer_output_residual_stream",
-    "created_at": 1795325751.802115
+    "created_at": 1796050113.87408
   },
   "traits": [
     "directness",
@@ -27774,6 +27774,6 @@
     },
     "model": "phi-3-mini"
   },
-  "created_at": 1795325751.8059487,
+  "created_at": 1796050113.8746912,
   "status": "ready"
 }

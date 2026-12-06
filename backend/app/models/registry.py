@@ -370,6 +370,19 @@ class ModelLoader:
         # on any platform, even when the default HF cache is non-standard.
         cache_dir = None if is_local_dir else cls.get_hf_hub_cache_dir()
 
+        # If loading by repo_id offline, check if a snapshot directory exists directly
+        # in the cache. Pointing directly to the snapshot avoids HuggingFace's dynamic
+        # module resolution attempting external HEAD requests for custom architectures (e.g. Phi-3).
+        if not is_local_dir and cache_dir:
+            safe_repo_dir = "models--" + target_path.replace("/", "--")
+            snapshots_dir = os.path.join(cache_dir, safe_repo_dir, "snapshots")
+            if os.path.isdir(snapshots_dir):
+                snaps = [os.path.join(snapshots_dir, s) for s in os.listdir(snapshots_dir) if os.path.isdir(os.path.join(snapshots_dir, s))]
+                if snaps:
+                    target_path = snaps[0]
+                    is_local_dir = True
+                    cache_dir = None
+
         print(f"[ModelLoader] Loading local model: '{target_path}' (local_files_only={local_files_only}, cache_dir={cache_dir})...", flush=True)
 
         # Tokenizer — trust_remote_code is required by Phi-3 and many other
@@ -387,15 +400,28 @@ class ModelLoader:
         dtype = torch_dtype or torch.bfloat16
 
         # Load Model
-        model = AutoModelForCausalLM.from_pretrained(
-            target_path,
-            dtype=dtype,
-            device_map="cpu",
-            low_cpu_mem_usage=True,
-            local_files_only=local_files_only,
-            trust_remote_code=True,
-            cache_dir=cache_dir
-        )
+        # When model checkpoint has native transformers support (e.g. Phi3ForCausalLM),
+        # pass trust_remote_code=False if loading offline to avoid external module lookup errors.
+        try:
+            model = AutoModelForCausalLM.from_pretrained(
+                target_path,
+                dtype=dtype,
+                device_map="cpu",
+                low_cpu_mem_usage=True,
+                local_files_only=local_files_only,
+                trust_remote_code=False,
+                cache_dir=cache_dir
+            )
+        except Exception:
+            model = AutoModelForCausalLM.from_pretrained(
+                target_path,
+                dtype=dtype,
+                device_map="cpu",
+                low_cpu_mem_usage=True,
+                local_files_only=local_files_only,
+                trust_remote_code=True,
+                cache_dir=cache_dir
+            )
         model.eval()
 
         # Attach dynamic activation hook manager
