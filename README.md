@@ -301,15 +301,15 @@ So the verbosity vector is not inert, but it is not a length control either: it 
 
 ## Held-Out Pair Evaluation — 300 pairs, every profile
 
-Beyond the judged runs above, the presets were also measured quantitatively on **300 held-out contrastive pairs** (100 each for directness, formality and verbosity). For every pair the trait-positive response is scored under each profile and compared with the unsteered baseline, with a sign test on direction agreement.
+Beyond the judged runs above, the presets were also measured quantitatively on **300 held-out contrastive pairs** (100 each for directness, formality and verbosity). For every pair the trait-positive response is scored under each profile and compared with the unsteered baseline, with a sign test on direction agreement. These figures were measured on 6 December 2026 against the shipped `L12, L14, L16` calibration and are recomputable from the committed raw scores.
 
 | Profile | Mean Δ (nats/token) | Directness | Formality | Verbosity |
 |---|---|---|---|---|
-| Direct Architect | +0.048 | 68/100 ✔ | 78/100 ✔ | 30/100 ✘ |
-| Friendly Mentor | −0.041 | 60/100 | 85/100 ✔ | 26/100 ✘ |
-| Brutal Reviewer | +0.106 | 91/100 ✔ | spillover | 27/100 ✘ |
+| Direct Architect | +0.046 | 61/100 ✔ | 81/100 ✔ | 17/100 ✘ |
+| Friendly Mentor | −0.024 | 48/100 — | 80/100 ✔ | 24/100 ✘ |
+| Brutal Reviewer | +0.093 | 90/100 ✔ | spillover | 12/100 ✘ |
 
-Directness and formality steer in the dialled direction; **verbosity steers against its label in all three profiles**. The protocol, per-trait tables, reproduction steps and limitations are in **[EVALUATION.md](EVALUATION.md)**, including the contradiction between the strongest directness effect here and the prose judges in Runs 1 and 6.
+`✔` marks a dial that moved its own pairs in the dialled direction at `p < 0.05`, `✘` one that moved them the opposite way, `—` no measurable effect. Formality and Brutal Reviewer's directness are clean and strong (81, 80 and 90 of 100); Direct Architect's directness is weak but sign-correct (61/100, `p = 0.035`); Friendly Mentor's directness is a null (48/100, `p = 0.76`); and **verbosity steers against its label in all three profiles**. The protocol, per-trait tables, reproduction steps and limitations are in **[EVALUATION.md](EVALUATION.md)**, including the contradiction between the strongest directness effect here and the prose judges in Runs 1 and 6.
 
 ---
 

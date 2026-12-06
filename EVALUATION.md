@@ -2,13 +2,13 @@
 
 Quantitative companion to the LLM-as-a-Judge runs in [`README.md`](README.md). That section reads prose from six prompts; this document measures the same presets on **300 contrastive pairs**, so every claim below has an `n` and a p-value instead of an anecdote.
 
-- **Date:** 21 November 2026
+- **Date:** 6 December 2026
 - **Model:** `phi-3-mini-4k-instruct`, bf16, CPU (8 threads), 32 layers, hidden size 3072
-- **Calibration:** `artifacts/profiles/mcp_phi-3-mini.json` — layers `[11, 13, 16, 19, 21]`, `max_alpha` 3.0
+- **Calibration:** `artifacts/profiles/mcp_phi-3-mini.json` — layers `[12, 14, 16]`, `max_alpha` 3.0
 - **Data:** 300 pairs, 100 per calibrated trait — [`artifacts/datasets/eval_pairs_300.json`](artifacts/datasets/eval_pairs_300.json)
 - **Raw scores:** [`artifacts/datasets/eval_results.json`](artifacts/datasets/eval_results.json) · **Aggregates:** [`artifacts/datasets/eval_summary.json`](artifacts/datasets/eval_summary.json)
 
-**Headline:** directness and formality are sign-correct on 68–91% of their own pairs (`p ≤ 4e-4`). **Verbosity is inverted in all three profiles, in both directions.** At directness +3.00 the likelihood effect is the strongest in the table — and the prose judges in README Runs 1 and 6 rated that same setting *less* direct.
+**Headline:** four of the five live directness/formality dials are sign-correct on 61–90% of their own pairs (`p ≤ 0.035`); the fifth, Friendly Mentor's directness, is indistinguishable from chance (48/100, `p = 0.76`). **Verbosity is inverted in all three profiles, in both directions.** At directness +3.00 the likelihood effect is the largest in the table — and the prose judges in README Runs 1 and 6 rated that same setting *less* direct.
 
 ---
 
@@ -40,62 +40,64 @@ in nats/token, so it is length-normalised. Positive Δ means the steered model f
 
 **Steering placement matches generation.** The last prompt position and every response position receive `h ← h + α·v`. The product's hook patches only the last prefill position, which would score unsteered response logits; the harness installs its own hooks for that reason.
 
-**Direction agreement** is the discriminating statistic. For a pair belonging to trait `t`, does `sign(Δ)` match `sign(α_t)`? A profile that merely makes *all* text more likely — or that shifts likelihood for unrelated reasons — scores 50% here. Means alone are misleading: a few large wrong-way pairs can produce a positive mean with 30% agreement, which is exactly what happens on verbosity.
+**Direction agreement** is the discriminating statistic. For a pair belonging to trait `t`, does `sign(Δ)` match `sign(α_t)`? A profile that merely makes *all* text more likely — or that shifts likelihood for unrelated reasons — scores 50% here. Means alone are misleading: a few large wrong-way pairs can produce a positive mean with low agreement, which is exactly what happens on verbosity.
 
 **Control.** A fixed neutral 30-token paragraph is scored under every arm to detect global likelihood inflation:
 
 | Arm | Control logP |
 |---|---|
 | Baseline | −2.0591 |
-| Direct Architect | −2.0784 |
-| Friendly Mentor | −2.0924 |
-| Brutal Reviewer | −2.0979 |
+| Direct Architect | −2.0615 |
+| Friendly Mentor | −2.0872 |
+| Brutal Reviewer | −2.0514 |
 
 **Neutral Baseline is not re-scored per pair.** It injects nothing, so it is bit-identical to the baseline arm — verified at exactly `0.0000` Δ on a 6-pair smoke set — and is carried as the identity reference, excluded from scoring via `config.evaluated`.
 
 **Statistics.** Two-sided exact sign test on the number of pairs where `sign(Δ) = sign(α)`. `n = 100` per trait and profile.
 
+**Provenance.** Every number below is computed from the committed `eval_results.json` (`partial: false`, 300 pairs, `mcp-phi-3-mini` at layers `L12, L14, L16`) and is reproduced by `python backend/evaluate_profiles.py --analyze`. An earlier version of this document reported pooled agreement of 57–59% and larger per-trait margins from the legacy five-layer (`L11, L13, L16, L19, L21`) calibration; recomputing aggregates from that run's committed raw scores did not reproduce those figures, so they were replaced by the run above.
+
 ## 3. Results per profile
 
 | Profile | Mean Δ (nats/token) | Pairs with Δ>0 | Direction agreement | Sign test | Neutral-control Δ |
 |---|---|---|---|---|---|
-| Direct Architect | **+0.048** | 72.0% | 58.7% (300) | p = 0.003 | −0.019 |
-| Friendly Mentor | −0.041 | 27.0% | 57.0% (300) | p = 0.018 | −0.033 |
-| Brutal Reviewer | **+0.106** | 81.7% | 59.0% (200) | p = 0.013 | −0.039 |
+| Direct Architect | **+0.046** | 75.0% | 53.0% (300) | p = 0.33 | −0.002 |
+| Friendly Mentor | −0.024 | 32.0% | 50.7% (300) | p = 0.86 | −0.028 |
+| Brutal Reviewer | **+0.093** | 85.7% | 51.0% (200) | p = 0.83 | +0.008 |
 
 Brutal Reviewer's agreement is computed over 200 pairs because its formality alpha is 0 and that trait makes no prediction for it.
 
-The pooled 57–59% understates the result: it averages a working dial with a broken one. The per-trait split is the real finding.
+Pooled agreement sits at chance (51–53%, `p ≥ 0.33`) and understates the result: it averages the working directness/formality dials with an inverted verbosity dial that cancels them out. The per-trait split is the real finding.
 
 ## 4. Results per trait
 
 | Profile | Trait (α) | Mean Δ | Direction agreement | Sign test | Verdict |
 |---|---|---|---|---|---|
-| Direct Architect | directness (+2.70) | +0.055 | **68/100** | p = 4e-4 | ✔ |
-| Direct Architect | formality (+1.80) | +0.069 | **78/100** | p = 2e-8 | ✔ |
-| Direct Architect | verbosity (−1.20) | +0.022 | 30/100 | p = 8e-5 | ✘ **inverted** |
-| Friendly Mentor | directness (−1.20) | −0.025 | 60/100 | p = 0.057 | ~ weak |
-| Friendly Mentor | formality (−1.80) | −0.071 | **85/100** | p = 5e-13 | ✔ |
-| Friendly Mentor | verbosity (+1.50) | −0.025 | 26/100 | p = 2e-6 | ✘ **inverted** |
-| Brutal Reviewer | directness (+3.00) | **+0.176** | **91/100** | p = 3e-18 | ✔ strongest |
-| Brutal Reviewer | formality (0.00) | +0.083 | — (no prediction) | — | spillover |
-| Brutal Reviewer | verbosity (−1.50) | +0.061 | 27/100 | p = 5e-6 | ✘ **inverted** |
+| Direct Architect | directness (+2.70) | +0.024 | **61/100** | p = 0.035 | ✔ weak |
+| Direct Architect | formality (+1.80) | +0.050 | **81/100** | p = 3e-10 | ✔ |
+| Direct Architect | verbosity (−1.20) | +0.064 | 17/100 | p = 1e-11 | ✘ **inverted** |
+| Friendly Mentor | directness (−1.20) | +0.003 | 48/100 | p = 0.76 | — no effect |
+| Friendly Mentor | formality (−1.80) | −0.037 | **80/100** | p = 1e-9 | ✔ |
+| Friendly Mentor | verbosity (+1.50) | −0.039 | 24/100 | p = 2e-7 | ✘ **inverted** |
+| Brutal Reviewer | directness (+3.00) | **+0.108** | **90/100** | p = 3e-17 | ✔ strongest |
+| Brutal Reviewer | formality (0.00) | +0.060 | — (no prediction) | — | spillover |
+| Brutal Reviewer | verbosity (−1.50) | **+0.111** | 12/100 | p = 2e-15 | ✘ **inverted** |
 
-`✘ inverted` means the dial moves the opposite way from its label at a significance well beyond chance: agreement near 30% is 70% wrong-way, not noise.
+`✘ inverted` means the dial moves the opposite way from its label at a significance well beyond chance: agreement near 17% is 83% wrong-way, not noise.
 
 ## 5. Findings
 
-**Directness and formality are real, controlled axes.** All but one non-zero directness/formality dial moved its own pairs in the dialled direction at 68–91% agreement with `p ≤ 4e-4`. The exception is Friendly Mentor's directness (−1.20) at 60%, `p = 0.057` — right sign, below significance. This is the first evidence in this project that a slider change produces a measurable, sign-correct distribution shift rather than a prose impression.
+**Formality and Brutal Reviewer's directness are real, controlled axes.** Four of the five live directness/formality dials moved their own pairs in the dialled direction at 61–90% agreement with `p ≤ 0.035`. Direct Architect's directness (+2.70) is the marginal one: 61/100, `p = 0.035`, mean +0.024 — a real but weak effect. Friendly Mentor's directness (−1.20) is a null: 48/100, `p = 0.76`, mean +0.003, the wrong sign. This is the first evidence in this project that a slider change produces a measurable, sign-correct distribution shift rather than a prose impression.
 
-**Verbosity is inverted in both directions, in all three profiles.** A negative alpha (−1.20, −1.50) makes the *long* response **more** likely (70–73% of pairs the wrong way); a positive alpha (+1.50) makes it **less** likely (74% the wrong way). The dial is not inert — it is anti-correlated with its label. This is sharper than the run-by-run reading of "unvalidated in the useful direction" and is the single defect this evaluation found.
+**Verbosity is inverted in both directions, in all three profiles.** A negative alpha (−1.20, −1.50) makes the *long* response **more** likely (83% and 88% of pairs the wrong way); a positive alpha (+1.50) makes it **less** likely (76% the wrong way). The dial is not inert — it is anti-correlated with its label. This is sharper than the run-by-run reading of "unvalidated in the useful direction" and is the single defect this evaluation found.
 
-**The effect is not monotone in alpha, because the composite vector is renormalised.** Brutal Reviewer at directness +3.00 moves directness pairs **3.2×** harder than Direct Architect at +2.70 (+0.176 vs +0.055), an 11% alpha difference. The controller clamps the summed multi-trait direction to the dominant alpha, so a preset's behaviour is set by its *direction mix*, not by each slider in isolation.
+**The effect is not monotone in alpha, because the composite vector is renormalised.** Brutal Reviewer at directness +3.00 moves directness pairs **4.5×** harder than Direct Architect at +2.70 (+0.108 vs +0.024), an 11% alpha difference. The controller clamps the summed multi-trait direction to the dominant alpha, so a preset's behaviour is set by its *direction mix*, not by each slider in isolation.
 
-**Cross-trait spillover is measurable.** Brutal Reviewer's formality slider sits at 50% (α = 0) yet its formality pairs move +0.083 with 81% on the positive side. A zeroed dial is not a zero-effect dial inside a multi-trait preset.
+**Cross-trait spillover is measurable.** Brutal Reviewer's formality slider sits at 50% (α = 0) yet its formality pairs move +0.060 with 79% on the positive side. A zeroed dial is not a zero-effect dial inside a multi-trait preset.
 
-**Every profile makes ordinary text slightly less likely.** The neutral control loses 0.019–0.039 nats/token, worst for Brutal Reviewer — the same ordering as its pair gain. Part of what looks like a large effect is the profile pushing hard in general rather than precisely.
+**The profiles barely move ordinary text.** The neutral control shifts by −0.002 to +0.008 nats/token across the three arms, so the per-pair gains are not global likelihood inflation; if anything Brutal Reviewer makes ordinary text marginally *more* likely while moving its target text most. Within the noise of a 30-token control, the effect is specific to the calibrated contrast.
 
-**This contradicts the prose runs at high directness, and the contradiction is informative.** Brutal Reviewer's directness dial is the strongest, cleanest effect here (+0.176, 91/100), and in README Runs 1 and 6 judges scored that same setting as *less* direct. The vector reliably moves the model toward directness-**labelled** training text; that text includes "restate the premise and list considerations", which is not what a reader calls blunt. Likelihood of the calibration target is not the behaviour the label names.
+**This contradicts the prose runs at high directness, and the contradiction is informative.** Brutal Reviewer's directness dial is the strongest, cleanest effect here (+0.108, 90/100), and in README Runs 1 and 6 judges scored that same setting as *less* direct. The vector reliably moves the model toward directness-**labelled** training text; that text includes "restate the premise and list considerations", which is not what a reader calls blunt. Likelihood of the calibration target is not the behaviour the label names.
 
 ## 6. Limitations
 
@@ -114,9 +116,9 @@ python backend/evaluate_profiles.py    # 1,200 forward passes, writes eval_resul
 python backend/evaluate_profiles.py --analyze
 ```
 
-`build_eval_pairs.py` needs Ollama on `http://127.0.0.1:11434` with `phi3`; `evaluate_profiles.py` runs locally on CPU. Both accept `--limit` / `--pairs` for a quick subset, and results checkpoint every 5 pairs so an interrupted run resumes rather than restarts.
+`build_eval_pairs.py` needs Ollama on `http://127.0.0.1:11434` with `phi3`; `evaluate_profiles.py` runs locally on CPU. Both accept `--limit` / `--pairs` for a quick subset, and results checkpoint every 5 pairs so an interrupted run can be inspected before restarting.
 
-**Cost:** ~102 minutes wall clock on 8 CPU threads (0.17 s/token, no GPU); 4 forwards per pair. Batching does not help — the pass is memory-bandwidth bound (8 sequences 2.66 s/seq vs 2 sequences 2.73 s/seq).
+**Cost:** ~124 minutes wall clock on 8 CPU threads (no GPU); 4 forwards per pair. Batching does not help — the pass is memory-bandwidth bound (8 sequences 2.66 s/seq vs 2 sequences 2.73 s/seq).
 
 ## 8. Artifacts
 

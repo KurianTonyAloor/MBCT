@@ -2,23 +2,23 @@
   "n_pairs": 300,
   "control": {
     "baseline": -2.0591468811035156,
-    "Direct Architect": -2.084836483001709,
-    "Friendly Mentor": -2.033555030822754,
-    "Brutal Reviewer": -2.0843558311462402
+    "Direct Architect": -2.0614569187164307,
+    "Friendly Mentor": -2.0871593952178955,
+    "Brutal Reviewer": -2.0513670444488525
   },
   "profiles": {
     "Direct Architect": {
       "n": 300,
-      "mean_delta_logp": -0.02954,
-      "fraction_improved": 0.4067,
-      "direction_agreement": 0.4667,
+      "mean_delta_logp": 0.04624,
+      "fraction_improved": 0.75,
+      "direction_agreement": 0.53,
       "agreement_n": 300,
-      "sign_test_p": 0.27262991270081693,
-      "control_delta": -0.02569,
+      "sign_test_p": 0.32635399192504566,
+      "control_delta": -0.00231,
       "per_trait": {
-        "directness": -0.0685,
-        "formality": 0.00685,
-        "verbosity": -0.02698
+        "directness": 0.02408,
+        "formality": 0.05037,
+        "verbosity": 0.06427
       },
       "per_trait_n": {
         "directness": 100,
@@ -33,16 +33,16 @@
     },
     "Friendly Mentor": {
       "n": 300,
-      "mean_delta_logp": 0.04826,
-      "fraction_improved": 0.65,
-      "direction_agreement": 0.47,
+      "mean_delta_logp": -0.0243,
+      "fraction_improved": 0.32,
+      "direction_agreement": 0.5067,
       "agreement_n": 300,
-      "sign_test_p": 0.32635399192504566,
-      "control_delta": 0.02559,
+      "sign_test_p": 0.8625270926954667,
+      "control_delta": -0.02801,
       "per_trait": {
-        "directness": 0.11367,
-        "formality": -0.01336,
-        "verbosity": 0.04447
+        "directness": 0.00266,
+        "formality": -0.0371,
+        "verbosity": -0.03847
       },
       "per_trait_n": {
         "directness": 100,
@@ -57,16 +57,16 @@
     },
     "Brutal Reviewer": {
       "n": 300,
-      "mean_delta_logp": -0.00182,
-      "fraction_improved": 0.55,
-      "direction_agreement": 0.5,
+      "mean_delta_logp": 0.09283,
+      "fraction_improved": 0.8567,
+      "direction_agreement": 0.51,
       "agreement_n": 200,
-      "sign_test_p": 1.0,
-      "control_delta": -0.02521,
+      "sign_test_p": 0.8320703744377606,
+      "control_delta": 0.00778,
       "per_trait": {
-        "directness": -0.00585,
-        "formality": 0.00957,
-        "verbosity": -0.00919
+        "directness": 0.10785,
+        "formality": 0.06001,
+        "verbosity": 0.11062
       },
       "per_trait_n": {
         "directness": 100,
