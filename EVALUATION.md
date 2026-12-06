@@ -120,10 +120,26 @@ python backend/evaluate_profiles.py --analyze
 
 **Cost:** ~124 minutes wall clock on 8 CPU threads (no GPU); 4 forwards per pair. Batching does not help — the pass is memory-bandwidth bound (8 sequences 2.66 s/seq vs 2 sequences 2.73 s/seq).
 
-## 8. Artifacts
+## 9. Generation-based qualitative check (verbosity only)
+
+A follow-up that actually *generates* ~20-token answers instead of scoring likelihoods, so the trait can show up in the prose rather than in a per-token log-prob. 100 verbosity pairs (the verbosity slice of the 300), greedy decoding, 20-token cap, judged by hand against the intended direction (Direct Architect/Brutal Reviewer = less verbose, Friendly Mentor = more verbose).
+
+| Profile (intended) | wins | losses | ties | mean Δ | agreement | p |
+|---|---|---|---|---|---|---|
+| Direct Architect (less verbose) | 7 | 37 | 56 | −0.30 | 0.159 | 5.3e-6 |
+| Friendly Mentor (more verbose) | 26 | 4 | 70 | +0.22 | 0.867 | 5.9e-5 |
+| Brutal Reviewer (less verbose) | 5 | 38 | 57 | −0.33 | 0.116 | 2.5e-7 |
+
+**Conclusion.** Consistent with the likelihood eval: verbosity steering is inverted for all three profiles — the two profiles dialled *down* produced more verbose wording, and the one dialled *up* produced more verbose wording. The high tie rate (56–70%) is an artifact of the 20-token cap: truncation forces every answer to the same length, so verbosity can only leak through word choice. A looser cap (≈80–100 tokens) is needed before this check says anything about readability; the cap is the next thing to relax, not the calibration.
+
+## 10. Artifacts
 
 | File | Contents |
 |---|---|
 | `artifacts/datasets/eval_pairs_300.json` | 300 pairs: `example_id`, `trait_id`, `scenario`, `user_prompt`, `positive_response`, `contrast_response`, `invariant_summary`, `length_ratio` |
 | `artifacts/datasets/eval_results.json` | per-pair `scores` for every arm, `control`, and `config` (alphas, layers, profiles, evaluated, response_tokens, partial) |
 | `artifacts/datasets/eval_summary.json` | aggregates: `n`, `mean_delta_logp`, `fraction_improved`, `direction_agreement`, `sign_test_p`, `control_delta`, `per_trait` |
+| `artifacts/datasets/verbosity_gen_300.csv` | 100 verbosity pairs: 20-token greedy outputs for baseline + 3 profiles |
+| `artifacts/datasets/verbosity_judgments_300.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the 3 profiles |
+| `artifacts/datasets/verbosity_qualitative_summary.json` | aggregates for the qualitative check (wins/losses/ties, mean Δ, agreement, p) |
+| `backend/gen_verbosity_eval.py` | generation harness for the qualitative check |

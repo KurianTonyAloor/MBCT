@@ -1,0 +1,41 @@
+{
+  "n_pairs": 100,
+  "judge": "agent (qualitative)",
+  "token_limit": 20,
+  "trait": "verbosity",
+  "profiles": {
+    "Direct Architect": {
+      "n": 100,
+      "wins": 7,
+      "losses": 37,
+      "ties": 56,
+      "mean_qualitative_delta": -0.3,
+      "agreement": 0.1591,
+      "agreement_n": 44,
+      "sign_test_p": 5.299581744111492e-06,
+      "intended_direction": "less verbose"
+    },
+    "Friendly Mentor": {
+      "n": 100,
+      "wins": 26,
+      "losses": 4,
+      "ties": 70,
+      "mean_qualitative_delta": 0.22,
+      "agreement": 0.8667,
+      "agreement_n": 30,
+      "sign_test_p": 5.947612226009369e-05,
+      "intended_direction": "more verbose"
+    },
+    "Brutal Reviewer": {
+      "n": 100,
+      "wins": 5,
+      "losses": 38,
+      "ties": 57,
+      "mean_qualitative_delta": -0.33,
+      "agreement": 0.1163,
+      "agreement_n": 43,
+      "sign_test_p": 2.4995097192004323e-07,
+      "intended_direction": "less verbose"
+    }
+  }
+}
