@@ -24,6 +24,26 @@ MIN_LAYERS = 1
 # perturb: the earliest layers encode tokens, the last ones fix the next token.
 BAND_START = 0.28
 BAND_END = 0.72
+# Depth fractions that place the default injection layers across the middle of
+# a model. Shared by the loader's metadata and by any caller that has to derive
+# layers without metadata, so both follow the same rule instead of each keeping
+# its own hand-picked list.
+RECOMMENDED_DEPTH_POINTS = (0.35, 0.42, 0.50, 0.58, 0.65)
+
+
+def recommended_injection_layers(num_layers: int) -> List[int]:
+    """Mid-depth layer candidates derived from a model's own depth.
+
+    Five points across the middle of the network, deduplicated and clamped to
+    the model's layer range. This is a candidate set, not a final one: callers
+    pass it through select_injection_layers(), which applies the depth budget.
+    """
+    if not num_layers or num_layers <= 0:
+        return []
+    return sorted({
+        min(max(0, round(num_layers * p)), num_layers - 1)
+        for p in RECOMMENDED_DEPTH_POINTS
+    })
 
 
 def layer_budget(num_layers: int) -> int:

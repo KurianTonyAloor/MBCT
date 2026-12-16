@@ -11,6 +11,7 @@ from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, AutoConfig
 from typing import Dict, Any, Optional, Tuple, List, Union
 from app.steering.hooks import ActivationHookManager
+from app.steering.layer_budget import recommended_injection_layers
 
 
 SUPPORTED_PRESETS = {
@@ -436,15 +437,9 @@ class ModelLoader:
         )
         arch = model.__class__.__name__
 
-        # Compute recommended target layers (middle 35% - 65% of transformer depth)
-        recommended_layers = [
-            round(num_layers * p)
-            for p in [0.35, 0.42, 0.50, 0.58, 0.65]
-        ]
-        # Deduplicate & bound
-        recommended_layers = sorted(list(set(
-            min(max(0, l), num_layers - 1) for l in recommended_layers
-        )))
+        # Recommended target layers: the middle ~35%-65% of transformer depth,
+        # derived from the loaded model rather than a per-model constant.
+        recommended_layers = recommended_injection_layers(num_layers)
 
         metadata = {
             "model_key": model_identifier,

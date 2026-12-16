@@ -1,4 +1,7 @@
-"""Script to calibrate Directness, Formality, and Verbosity on Phi-3 Mini and store the MCP."""
+"""Script to calibrate Directness, Formality, and Verbosity on Phi-3 Mini and store the MCP.
+
+Injection layers are not pinned here: the calibrator derives them from the
+loaded model's depth (see app.steering.layer_budget)."""
 
 import sys
 import os
@@ -15,12 +18,12 @@ def run():
     mcp = service.calibrate_traits(
         model_key="phi-3-mini",
         traits=["directness", "formality", "verbosity"],
-        target_layers=[12, 14, 16],
         preset=QualityPreset.ECONOMICAL
     )
     print("\nCalibration Complete!", flush=True)
     print(f"MCP ID: {mcp.mcp_id}", flush=True)
     print(f"Calibrated Traits: {mcp.traits}", flush=True)
+    print(f"Injection layers (derived from model depth): {mcp.chosen_layers}", flush=True)
     print(f"Report: {mcp.evaluation_report}", flush=True)
 
 

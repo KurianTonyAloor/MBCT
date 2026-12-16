@@ -363,7 +363,7 @@ Then open **http://127.0.0.1:8088** — the Personality Studio UI loads.
 python backend/calibrate_initial_mcp.py
 ```
 
-It loads the cached model, derives directness/formality/verbosity vectors on layers `12, 14, 16`, writes `artifacts/profiles/mcp_phi-3-mini.json` and refreshes `artifacts/datasets/calibration_*.json`. The new profile carries a full fingerprint; confirm it against the live model with `POST /api/calibrations/validate-compatibility` (expect `status: "compatible"`, `reusable: true`, no violations or warnings).
+It loads the cached model, derives directness/formality/verbosity vectors on the layers the loader recommends for that model's depth (`L11, L13, L16, L19, L21` for Phi-3's 32 layers, trimmed by the layer budget), writes `artifacts/profiles/mcp_phi-3-mini.json` and refreshes `artifacts/datasets/calibration_*.json`. The script passes no explicit layer list, so the profile cannot drift from what the loader computes. The new profile carries a full fingerprint; confirm it against the live model with `POST /api/calibrations/validate-compatibility` (expect `status: "compatible"`, `reusable: true`, no violations or warnings).
 
 ---
 

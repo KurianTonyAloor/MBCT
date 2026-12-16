@@ -17,7 +17,7 @@ from app.dataset.generator import DatasetGenerator
 from app.models.registry import ModelLoader
 from app.steering.deriver import VectorDeriver
 from app.steering.compatibility import CompatibilityValidator
-from app.steering.layer_budget import select_injection_layers
+from app.steering.layer_budget import recommended_injection_layers, select_injection_layers
 
 
 class CalibrationService:
@@ -96,8 +96,9 @@ class CalibrationService:
             if rec and len(rec) >= 2:
                 target_layers = rec
             else:
-                num_l = hook_manager.num_layers
-                target_layers = [max(1, int(num_l * 0.4)), int(num_l * 0.5), min(num_l - 1, int(num_l * 0.6))]
+                target_layers = recommended_injection_layers(hook_manager.num_layers)
+                if not target_layers:
+                    target_layers = [max(0, int(hook_manager.num_layers * 0.5))]
 
         # Model-size guard: the recommended list for a preset can be a large
         # share of a smaller model's depth, so trim it to what that model can
