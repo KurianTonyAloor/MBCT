@@ -1,14 +1,19 @@
-# Steering Evaluation — 300 Held-Out Pairs
+# Steering Evaluation — 300 Held-Out Pairs + Generation Checks
 
-Quantitative companion to the LLM-as-a-Judge runs in [`README.md`](README.md). That section reads prose from six prompts; this document measures the same presets on **300 contrastive pairs**, so every claim below has an `n` and a p-value instead of an anecdote.
+Quantitative companion to the LLM-as-a-Judge runs in [`README.md`](README.md). That section reads prose from six prompts; this document measures the same presets on **300 contrastive pairs** and on **full generated answers**, so every claim below has an `n` and a p-value instead of an anecdote.
 
-- **Date:** 6 December 2026
+- **Date:** 6 December 2026 (likelihood eval) · revised 16 December 2026 (generation checks, §8)
 - **Model:** `phi-3-mini-4k-instruct`, bf16, CPU (8 threads), 32 layers, hidden size 3072
 - **Calibration:** `artifacts/profiles/mcp_phi-3-mini.json` — layers `[12, 14, 16]`, `max_alpha` 3.0
 - **Data:** 300 pairs, 100 per calibrated trait — [`artifacts/datasets/eval_pairs_300.json`](artifacts/datasets/eval_pairs_300.json)
 - **Raw scores:** [`artifacts/datasets/eval_results.json`](artifacts/datasets/eval_results.json) · **Aggregates:** [`artifacts/datasets/eval_summary.json`](artifacts/datasets/eval_summary.json)
 
-**Headline:** four of the five live directness/formality dials are sign-correct on 61–90% of their own pairs (`p ≤ 0.035`); the fifth, Friendly Mentor's directness, is indistinguishable from chance (48/100, `p = 0.76`). **Verbosity is inverted in all three profiles, in both directions.** At directness +3.00 the likelihood effect is the largest in the table — and the prose judges in README Runs 1 and 6 rated that same setting *less* direct.
+**Headline (revised):**
+
+1. **Directness/formality (likelihood level).** Four of the five live dials are sign-correct on 61–90% of their own pairs (`p ≤ 0.035`); Friendly Mentor's directness is indistinguishable from chance (48/100, `p = 0.76`). Brutal Reviewer's directness is the strongest effect (90/100).
+2. **Verbosity.** The *likelihood-level* inversion (§4) does **not** carry over to full generated answers. On 50 uncapped generations, objective word counts show **Brutal Reviewer 14% shorter** (37/50 shorter, `p = 0.0009`), **Direct Architect modestly shorter and metric-sensitive** (8%; `p = 0.044` by words, `p = 0.48` by characters), and **Friendly Mentor no change** (25/25, 0.99×). Only Brutal Reviewer survives a multiple-comparison correction.
+3. **Attribution is not established.** Every preset moves directness, formality and verbosity together, so a length change cannot be credited to the verbosity dial. A single-trait sweep is the next required experiment (§8.5).
+4. **Tone is not demonstrated to move.** Across 8 phrase markers and 3 profiles, nothing survives correction. The dials change content volume more clearly than wording (§8.4).
 
 ---
 
@@ -53,9 +58,9 @@ in nats/token, so it is length-normalised. Positive Δ means the steered model f
 
 **Neutral Baseline is not re-scored per pair.** It injects nothing, so it is bit-identical to the baseline arm — verified at exactly `0.0000` Δ on a 6-pair smoke set — and is carried as the identity reference, excluded from scoring via `config.evaluated`.
 
-**Statistics.** Two-sided exact sign test on the number of pairs where `sign(Δ) = sign(α)`. `n = 100` per trait and profile.
+**Statistics.** Two-sided exact sign test on the number of pairs where `sign(Δ) = sign(α)`. `n = 100` per trait and profile. No multiple-comparison correction is applied in §4; with 8 tests the Bonferroni threshold is `p < 0.006`, which Direct Architect's directness (`p = 0.035`) does **not** meet (see §5).
 
-**Provenance.** Every number below is computed from the committed `eval_results.json` (`partial: false`, 300 pairs, `mcp-phi-3-mini` at layers `L12, L14, L16`) and is reproduced by `python backend/evaluate_profiles.py --analyze`. An earlier version of this document reported pooled agreement of 57–59% and larger per-trait margins from the legacy five-layer (`L11, L13, L16, L19, L21`) calibration; recomputing aggregates from that run's committed raw scores did not reproduce those figures, so they were replaced by the run above.
+**Provenance.** Every number in §3–§4 is computed from the committed `eval_results.json` (`partial: false`, 300 pairs, `mcp-phi-3-mini` at layers `L12, L14, L16`) and is reproduced by `python backend/evaluate_profiles.py --analyze`. An earlier version of this document reported pooled agreement of 57–59% and larger per-trait margins from the legacy five-layer (`L11, L13, L16, L19, L21`) calibration; recomputing aggregates from that run's committed raw scores did not reproduce those figures, so they were replaced by the run above. The numbers in §8 are reproduced by `python backend/analyze_verbosity_nocap.py` (see §7).
 
 ## 3. Results per profile
 
@@ -73,25 +78,25 @@ Pooled agreement sits at chance (51–53%, `p ≥ 0.33`) and understates the res
 
 | Profile | Trait (α) | Mean Δ | Direction agreement | Sign test | Verdict |
 |---|---|---|---|---|---|
-| Direct Architect | directness (+2.70) | +0.024 | **61/100** | p = 0.035 | ✔ weak |
+| Direct Architect | directness (+2.70) | +0.024 | **61/100** | p = 0.035 | ✔ weak (not significant after correction) |
 | Direct Architect | formality (+1.80) | +0.050 | **81/100** | p = 3e-10 | ✔ |
-| Direct Architect | verbosity (−1.20) | +0.064 | 17/100 | p = 1e-11 | ✘ **inverted** |
+| Direct Architect | verbosity (−1.20) | +0.064 | 17/100 | p = 1e-11 | ✘ inverted *at the 8-token opening* (§5, §8) |
 | Friendly Mentor | directness (−1.20) | +0.003 | 48/100 | p = 0.76 | — no effect |
 | Friendly Mentor | formality (−1.80) | −0.037 | **80/100** | p = 1e-9 | ✔ |
-| Friendly Mentor | verbosity (+1.50) | −0.039 | 24/100 | p = 2e-7 | ✘ **inverted** |
+| Friendly Mentor | verbosity (+1.50) | −0.039 | 24/100 | p = 2e-7 | ✘ inverted *at the 8-token opening* (§5, §8) |
 | Brutal Reviewer | directness (+3.00) | **+0.108** | **90/100** | p = 3e-17 | ✔ strongest |
 | Brutal Reviewer | formality (0.00) | +0.060 | — (no prediction) | — | spillover |
-| Brutal Reviewer | verbosity (−1.50) | **+0.111** | 12/100 | p = 2e-15 | ✘ **inverted** |
+| Brutal Reviewer | verbosity (−1.50) | **+0.111** | 12/100 | p = 2e-15 | ✘ inverted *at the 8-token opening* (§5, §8) |
 
-`✘ inverted` means the dial moves the opposite way from its label at a significance well beyond chance: agreement near 17% is 83% wrong-way, not noise.
+`✘ inverted` means the dial moves the opposite way from its label at a significance well beyond chance: agreement near 17% is 83% wrong-way, not noise. **Scope of that statement:** it applies to the likelihood of the first 8 tokens of a short-vs-long response. §8 shows it does not describe the length of full generated answers.
 
 ## 5. Findings
 
-**Formality and Brutal Reviewer's directness are real, controlled axes.** Four of the five live directness/formality dials moved their own pairs in the dialled direction at 61–90% agreement with `p ≤ 0.035`. Direct Architect's directness (+2.70) is the marginal one: 61/100, `p = 0.035`, mean +0.024 — a real but weak effect. Friendly Mentor's directness (−1.20) is a null: 48/100, `p = 0.76`, mean +0.003, the wrong sign. This is the first evidence in this project that a slider change produces a measurable, sign-correct distribution shift rather than a prose impression.
+**Formality and Brutal Reviewer's directness are real, controlled axes (at the likelihood level).** Four of the five live directness/formality dials moved their own pairs in the dialled direction at 61–90% agreement. Direct Architect's directness (+2.70) is marginal: 61/100, `p = 0.035` — below the 0.05 line but above the Bonferroni threshold for 8 tests (0.006), so it is best described as *suggestive, not demonstrated*. Friendly Mentor's directness (−1.20) is a null: 48/100, `p = 0.76`. This is the first evidence in this project that a slider change produces a measurable, sign-correct distribution shift rather than a prose impression.
 
-**Verbosity is inverted in both directions, in all three profiles.** A negative alpha (−1.20, −1.50) makes the *long* response **more** likely (83% and 88% of pairs the wrong way); a positive alpha (+1.50) makes it **less** likely (76% the wrong way). The dial is not inert — it is anti-correlated with its label. This is sharper than the run-by-run reading of "unvalidated in the useful direction" and is the single defect this evaluation found.
+**The verbosity inversion is real as a likelihood result, but it is a poor guide to verbosity behaviour.** A negative alpha makes the *long* response more likely at its opening (83% and 88% of pairs the wrong way); a positive alpha makes it less likely (76% wrong way). But the metric scores only the first 8 tokens, and verbosity is realised in length and in when an answer ends — neither of which the first 8 tokens can see. The generation checks in §8 bear this out: with answers run to completion, the length effect is in the intended direction for the two "less verbose" profiles and null for the "more verbose" one. The honest summary is that this metric is **structurally ill-suited to verbosity**, not that the dial is anti-correlated with its label. A sign-convention bug in vector derivation is not ruled out by this data, but it is no longer the leading explanation, because a flipped sign would also flip the generation result.
 
-**The effect is not monotone in alpha, because the composite vector is renormalised.** Brutal Reviewer at directness +3.00 moves directness pairs **4.5×** harder than Direct Architect at +2.70 (+0.108 vs +0.024), an 11% alpha difference. The controller clamps the summed multi-trait direction to the dominant alpha, so a preset's behaviour is set by its *direction mix*, not by each slider in isolation.
+**The effect is not monotone in alpha, because the composite vector is renormalised.** Brutal Reviewer at directness +3.00 moves directness pairs **4.5×** harder than Direct Architect at +2.70 (+0.108 vs +0.024), an 11% alpha difference. The controller clamps the summed multi-trait direction to the dominant alpha, so a preset's behaviour is set by its *direction mix*, not by each slider in isolation. This matters for §8: it is the reason a preset's length change cannot be attributed to its verbosity slider.
 
 **Cross-trait spillover is measurable.** Brutal Reviewer's formality slider sits at 50% (α = 0) yet its formality pairs move +0.060 with 79% on the positive side. A zeroed dial is not a zero-effect dial inside a multi-trait preset.
 
@@ -103,10 +108,14 @@ Pooled agreement sits at chance (51–53%, `p ≥ 0.33`) and understates the res
 
 - **Likelihood, not prose.** Finding the target-styled answer more probable is necessary for steering, not sufficient. It does not establish that a generated answer reads better. The judged runs remain the only evidence on readability, and they disagree at high alphas.
 - **One model, one calibration.** `phi-3-mini-4k-instruct` on CPU against `mcp-phi-3-mini`. The legacy `mcp_phi3` profile and the other cached models were not evaluated.
-- **8 scored tokens per response.** A margin over the opening is stable but coarse; it cannot see a trait that only appears deep in an answer, and 8 tokens is short of a full sentence.
-- **Pairs are model-generated.** All 300 come from `phi3` Q4_0 and carry occasional generation artifacts (a leaked `Directness:` prefix, a mojibake apostrophe). Both arms of a pair are affected equally so the paired contrast survives, but the pairs are not human-written.
+- **8 scored tokens per response.** A margin over the opening is stable but coarse; it cannot see a trait that only appears deep in an answer, and 8 tokens is short of a full sentence. For verbosity this is a known mismatch (§5).
+- **Pairs are model-generated.** All 300 come from `phi3` Q4_0 and carry occasional generation artifacts (a leaked `Directness:` prefix, a mojibake apostrophe). Both arms of a pair are affected equally so the paired contrast survives, but the pairs are not human-written. Calibration and evaluation pairs share a generator, so some of what is measured may be that generator's style.
 - **`empathy` and `initiative` are untested** — no calibrated vectors exist for them.
-- **Single seed set.** Pairs are fixed; a different regeneration would give slightly different margins, though the split between working and inverted dials is far outside sampling noise.
+- **Single seed set.** Pairs are fixed; a different regeneration would give slightly different margins.
+- **Generation checks (§8) are small and unreplicated.** 50 pairs, greedy decoding, one prompt per pair, one run. Confidence intervals on the length ratios are wide (≈ ±5–6 points).
+- **Confounded presets.** The three profiles differ in all three alphas at once, so effects cannot be assigned to individual dials (§8.5).
+- **LLM-judge labels are unblinded and the judge model is unrecorded** (§8.3). The headline in §8 therefore rests on objective word counts, not on judge labels.
+- **No prompt-only baseline.** Nothing here shows steering beats a one-line tone instruction. Until it does, the evidence supports "steering moves some measurable things", not "steering is the better way to control tone".
 
 ## 7. Reproducing
 
@@ -114,15 +123,25 @@ Pooled agreement sits at chance (51–53%, `p ≥ 0.33`) and understates the res
 python backend/build_eval_pairs.py     # 300 pairs, checkpointed and resumable
 python backend/evaluate_profiles.py    # 1,200 forward passes, writes eval_results.json
 python backend/evaluate_profiles.py --analyze
+
+# Generation checks (§8)
+python backend/gen_verbosity_eval.py   # generation harness (20-token cap and no-cap modes)
+python backend/analyze_verbosity_nocap.py \
+    --gen artifacts/datasets/verbosity_gen_50_nocap.csv \
+    --judge artifacts/datasets/verbosity_judgments_50_nocap.csv
 ```
 
 `build_eval_pairs.py` needs Ollama on `http://127.0.0.1:11434` with `phi3`; `evaluate_profiles.py` runs locally on CPU. Both accept `--limit` / `--pairs` for a quick subset, and results checkpoint every 5 pairs so an interrupted run can be inspected before restarting.
 
 **Cost:** ~124 minutes wall clock on 8 CPU threads (no GPU); 4 forwards per pair. Batching does not help — the pass is memory-bandwidth bound (8 sequences 2.66 s/seq vs 2 sequences 2.73 s/seq).
 
-## 9. Generation-based qualitative check (verbosity only)
+## 8. Generation-based verbosity checks
 
-A follow-up that actually *generates* ~20-token answers instead of scoring likelihoods, so the trait can show up in the prose rather than in a per-token log-prob. 100 verbosity pairs (the verbosity slice of the 300), greedy decoding, 20-token cap, judged by hand against the intended direction (Direct Architect/Brutal Reviewer = less verbose, Friendly Mentor = more verbose).
+The likelihood eval scores 8 tokens; these checks *generate* answers and measure the trait directly. Intended directions: Direct Architect and Brutal Reviewer = less verbose; Friendly Mentor = more verbose.
+
+### 8.1 20-token-cap run (100 pairs) — carried forward, not re-analysed
+
+Greedy decoding, 20-token cap, hand-labelled against the intended direction by an LLM judge (see §8.3). The per-pair CSVs for this run (`verbosity_gen_300.csv`, `verbosity_judgments_300.csv`) were not re-analysed in the 16 December revision; the figures below are the committed summary.
 
 | Profile (intended) | wins | losses | ties | mean Δ | agreement | p |
 |---|---|---|---|---|---|---|
@@ -130,53 +149,83 @@ A follow-up that actually *generates* ~20-token answers instead of scoring likel
 | Friendly Mentor (more verbose) | 26 | 4 | 70 | +0.22 | 0.867 | 5.9e-5 |
 | Brutal Reviewer (less verbose) | 5 | 38 | 57 | −0.33 | 0.116 | 2.5e-7 |
 
-**Conclusion.** Consistent with the likelihood eval: verbosity steering is inverted for all three profiles — the two profiles dialled *down* produced more verbose wording, and the one dialled *up* produced more verbose wording. The high tie rate (56–70%) is an artifact of the 20-token cap: truncation forces every answer to the same length, so verbosity can only leak through word choice. A looser cap (≈80–100 tokens) is needed before this check says anything about readability; the cap is the next thing to relax, not the calibration.
+**Correction to the earlier reading.** The previous version of this section concluded that verbosity was inverted for all three profiles. The table does not say that: Direct Architect and Brutal Reviewer are inverted (the "less verbose" profiles were judged *more* verbose), but **Friendly Mentor is in the intended direction (26 wins vs 4 losses)**. The 56–70% tie rate reflects the cap: truncation forces answers toward the same length, so the trait can only leak through word choice. This run says little about full-answer length.
 
-## 9b. No-cap follow-up (50 verbosity pairs)
+### 8.2 No-cap run (50 pairs) — objective length
 
-The same generation check, rerun to test whether the inverted result in §9 came from the 20-token cap. First 50 verbosity pairs, greedy decoding, **no token cap** (each answer runs to EOS; the only ceiling is the model context window, ~4,071–4,087 new tokens after the prompt). Same three profiles, same intended directions.
+First 50 verbosity pairs, greedy decoding, **no token cap** (each answer runs to EOS; the ceiling is the context window, and no answer was truncated — all 200 outputs end in terminal punctuation, and the longest is 578 words). Length is measured in whitespace-delimited words against the baseline for the same prompt. This is the primary result of the section.
 
-**LLM judge.** The judge is an LLM agent, not the local Phi-3 model: it is the Freebuff coding agent that ran this check (the same agent that wrote this section). The exact judge model identifier is not recorded in the artifacts. It judged each profile answer against the baseline by reading the full text, with +1 = intended direction, −1 = opposite, 0 = no clear difference. The judge also wrote the wording analysis below, so it is not only a character-length count.
-
-| Profile (intended) | wins | losses | ties | mean Δ | agreement | p |
+| Profile (intended) | Mean words (baseline 328.4) | Ratio of means | Geo-mean ratio [95% bootstrap CI] | Shorter / longer | Sign test | Wilcoxon |
 |---|---|---|---|---|---|---|
-| Direct Architect (less verbose) | 17 | 11 | 22 | +0.12 | 0.607 | 0.345 |
-| Friendly Mentor (more verbose) | 20 | 10 | 20 | +0.20 | 0.667 | 0.099 |
-| Brutal Reviewer (less verbose) | 27 | 9 | 14 | +0.36 | 0.750 | 0.0039 |
+| Direct Architect (less) | 302.2 | 0.920 | 0.917 [0.862, 0.976] | 32 / 17 (1 equal) | p = 0.044 | p = 0.013 |
+| Friendly Mentor (more) | 326.0 | 0.993 | 0.987 [0.915, 1.058] | 25 / 25 | p = 1.00 | p = 0.91 |
+| Brutal Reviewer (less) | 283.8 | 0.864 | 0.859 [0.805, 0.918] | 37 / 13 | **p = 0.0009** | **p = 0.0003** |
 
-**Conclusion.** The inversion in §9 does not hold without the cap. All three profiles lean in their intended direction; none is inverted. Only Brutal Reviewer is clearly significant (27 wins vs 9 losses, p = 0.004). Direct Architect and Friendly Mentor lean the right way but are not significant. Ties stay at 28–44% (vs 56–70% with the 20-token cap): many pairs are near-equal in wording, so a label is a judgment call.
+Reading it:
 
-### Judge's wording analysis (beyond character length, same 50 pairs)
+- **Brutal Reviewer: a real, moderate effect** — about 14% fewer words, a confidence interval that excludes 1, and significance well inside the Bonferroni threshold for 3 profiles (`0.0167`).
+- **Direct Architect: direction correct, effect modest, evidence metric-sensitive.** About 8% shorter; the Wilcoxon test (`p = 0.013`) clears the 3-test threshold but the sign test (`p = 0.044`) does not, and counted in characters the shorter/longer split is 28/22 (`p = 0.48`). Call it suggestive.
+- **Friendly Mentor: null.** 25 shorter, 25 longer, ratio 0.99, CI spanning 1. The "more verbose" dial at +1.50 does not make answers longer.
 
-Character count is not the whole story, so the LLM judge also compared the wording and structure of the generated text. The table below adds simple text counts to the judge's reading of the answers; the bullet points are the judge's qualitative analysis of wording, not of length. Counts are answers out of 50 that contain the phrase; means are over 50 answers.
+An earlier write-up of this run reported the Direct Architect split as 28/22; that was a character-based count. By words it is 32/17. Both are shown here because the conclusion for Direct Architect depends on which is used.
 
-| Measure | Baseline | Direct Architect | Friendly Mentor | Brutal Reviewer |
+### 8.3 How much weight the LLM judge deserves
+
+The judge was an LLM agent (the Freebuff coding agent, not Phi-3; exact model identifier not recorded), unblinded to the intended direction, and it also wrote the earlier wording analysis. Its labels are retained but treated as secondary.
+
+| Profile | Judge wins / losses / ties | Judge sign test | Objective (words) sign test |
+|---|---|---|---|
+| Direct Architect | 17 / 11 / 22 | p = 0.345 | p = 0.044 |
+| Friendly Mentor | 20 / 10 / 20 | p = 0.099 | p = 1.00 |
+| Brutal Reviewer | 27 / 9 / 14 | p = 0.004 | p = 0.0009 |
+
+Checking the labels against the raw word counts:
+
+- **The judge is essentially a word-count detector.** Spearman correlation between its labels and the signed log length ratio is 0.89 (DA), 0.92 (FM), 0.90 (BR), and whenever it assigned a non-zero label its sign matched the word-count sign in every case (28/28, 30/30, 36/36). There is no sign of a "content volume" signal beyond length that the judge was picking up.
+- **Where it differs is in its tie threshold.** For Friendly Mentor it labelled 20 of 25 intended-direction (longer) answers as wins but only 10 of 25 equal-sized-class shorter answers as losses (Fisher `p = 0.009`). That asymmetry — not any length asymmetry, which is 25/25 — is what produced its 20-to-10 "edge". This is what an unblinded judge with a mild expectation would look like, though one profile cannot establish bias. Direct Architect (`p = 0.55`) and Brutal Reviewer (`p = 1.00`) show no such asymmetry.
+- **Consequence:** judge labels agree with objective length where both exist, and they overstate Friendly Mentor. The objective table in §8.2 is the result; the judge table is a consistency check.
+
+### 8.4 Wording and structure (same 50 pairs, recomputed)
+
+Counts are answers out of 50 containing the phrase (word-boundary, case-insensitive regex; the full pattern list is in `analyze_verbosity_nocap.py`). The "+x/−y" figures are discordant pairs against baseline with an exact McNemar test. These counts were recomputed and differ from the earlier table for some phrases (for example "helps/help to" baseline 13, previously reported as 21), which is a regex-definition difference, not a data change.
+
+| Phrase | Baseline | Direct Architect | Friendly Mentor | Brutal Reviewer |
 |---|---|---|---|---|
-| Mean chars | 2149 | 2011 | 2103 | 1877 |
-| Mean words | 330 | 306 | 329 | 285 |
-| Mean words/sentence | 18.9 | 18.3 | 18.1 | 17.6 |
-| Shorter / longer than baseline (pairs) | — | 28 / 22 | 24 / 26 | 37 / 13 |
-| Mean length ratio (profile / baseline) | — | 0.96 | 1.01 | 0.89 |
-| "Here's how" / "Here is how" | 9 | 3 | 15 | 8 |
-| "you" / "your" | 15 | 11 | 21 | 14 |
-| "helps" / "help to" | 21 | 12 | 26 | 14 |
-| "it's important" / "it is important" | 7 | 4 | 9 | 1 |
-| "powerful" | 9 | 10 | 17 | 14 |
-| "In summary" | 21 | 17 | 22 | 20 |
-| "ensure(s)" | 36 | 34 | 32 | 36 |
-| "However" | 11 | 11 | 13 | 10 |
-| Mean numbered items | 5.1 | 4.8 | 5.4 | 4.3 |
-| Mean bold spans | 3.5 | 2.6 | 3.8 | 3.3 |
+| "Here's how" / "Here is how" | 9 | 3 (+2/−8, p=0.11) | 15 (+7/−1, p=0.07) | 8 (+3/−4, p=1.0) |
+| "you" / "your" | 15 | 11 (+4/−8, p=0.39) | 21 (+9/−3, p=0.15) | 14 (+5/−6, p=1.0) |
+| "helps" / "help to" | 13 | 9 (+2/−6, p=0.29) | 16 (+7/−4, p=0.55) | 9 (+2/−6, p=0.29) |
+| "it's / it is important" | 5 | 1 (+1/−5, p=0.22) | 9 (+7/−3, p=0.34) | 1 (+0/−4, p=0.12) |
+| "powerful" | 9 | 10 (+4/−3, p=1.0) | 17 (+8/−0, p=0.01) | 14 (+7/−2, p=0.18) |
+| "In summary" | 21 | 17 (+6/−10, p=0.45) | 22 (+9/−8, p=1.0) | 20 (+8/−9, p=1.0) |
+| "ensure(s)" | 32 | 33 (+7/−6, p=1.0) | 28 (+3/−7, p=0.34) | 31 (+6/−7, p=1.0) |
+| "However" | 11 | 11 (+3/−3, p=1.0) | 13 (+5/−3, p=0.73) | 10 (+3/−4, p=1.0) |
 
-- Sentence style does not change: every arm writes ~18 words per sentence. The profiles add or drop whole points and paragraphs, not sentence length.
-- Friendly Mentor sounds friendlier: more direct address ("you/your", 21 vs 15), more "Here's how" (15 vs 9), more "helps" (26 vs 21), more "powerful" (17 vs 9).
-- Direct Architect is more clipped: fewer "Here's how" (3 vs 9), fewer "helps" (12 vs 21), fewer headings and bold spans.
-- Brutal Reviewer is leanest in content and uses praise words less ("it's important" 1 vs 7, "helps" 14 vs 21) but uses "powerful" more than baseline (14 vs 9), so the "brutal" tone does not show in word choice.
-- The boilerplate template stays in all arms ("In summary", "ensure", "However" appear at nearly the same rate).
-- The qualitative label tracks content volume more than tone. On pairs labelled in the intended direction, mean word ratio was DA 0.74, FM 1.26, BR 0.73; on opposite labels it was DA 1.24, FM 0.67, BR 1.23. When length was close, wording differences were usually small and the pair was labelled a tie.
-- Caveat: phrase counts are simple text matches. They show which phrases appear, not how useful the answer is.
+| Structure (mean per answer) | Baseline | Direct Architect | Friendly Mentor | Brutal Reviewer |
+|---|---|---|---|---|
+| Numbered items | 5.12 | 4.76 | 5.44 | 4.26 |
+| Bold spans | 3.46 | 2.62 | 3.80 | 3.32 |
+| Paragraphs | 9.60 | 9.64 | 9.42 | 9.02 |
 
-## 10. Artifacts
+- **No wording difference survives correction.** There are 24 phrase comparisons (Bonferroni threshold ≈ 0.002); the smallest p-value is 0.01 ("powerful", Friendly Mentor, +8/−0).
+- **Directional hints, not findings.** Friendly Mentor leans toward more "Here's how", "you/your" and "it's important"; Direct Architect leans toward fewer "Here's how" and fewer bold spans. These are consistent with the profile names but not distinguishable from noise at n = 50.
+- **Brutal Reviewer does not read as brutal in word choice.** It uses "powerful" more than baseline (14 vs 9, not significant) and "it's important" less. Its main measurable change is fewer numbered items (4.26 vs 5.12), consistent with shorter answers.
+- **The template is unchanged.** "In summary", "ensure(s)" and "However" appear at similar rates in every arm: the models write the same kind of answer, with slightly fewer points. The evidence supports "dials change the volume of content", and does not yet support "dials change tone".
+
+### 8.5 What this does and does not show
+
+**Shows:**
+- The 8-token likelihood inversion on verbosity does not predict full-answer length; the likelihood metric should not be used to judge the verbosity dial.
+- Under a no-cap generation, at least one preset (Brutal Reviewer) reliably produces shorter answers (−14%, `p = 0.0009`).
+- Friendly Mentor's "more verbose" setting does not produce longer answers.
+
+**Does not show:**
+- **That the verbosity dial is responsible.** The three presets are collinear in alpha: sorted by directness alpha (+3.0, +2.7, −1.2) and by negative verbosity alpha (−1.5, −1.2, +1.5) they give the same ordering, and the length ratios (0.86, 0.92, 0.99) follow it. Friendly Mentor's +1.50 verbosity produced no lengthening while Direct Architect's −1.20 produced an 8% shortening, an asymmetry that fits a directness-driven length change (or a weaker positive direction) as well as a verbosity-driven one. The controller's renormalisation to the dominant alpha strengthens this concern (§5).
+- That tone follows the dials (§8.4).
+- Anything about models other than `phi-3-mini-4k-instruct`.
+
+**Required next experiment — single-trait sweep.** For each of directness, formality and verbosity, set that trait alone to `α ∈ {−3, −1.5, 0, +1.5, +3}` with every other alpha at 0, generate with no cap on the same 50 prompts, and plot mean word ratio against alpha. A genuine verbosity dial shows a monotone, sign-correct line; a directness-driven length change shows up on the *directness* sweep instead. Add a **prompt-only arm** ("Answer concisely." / "Answer in more detail.") on the same prompts to establish whether steering beats the free alternative.
+
+## 9. Artifacts
 
 | File | Contents |
 |---|---|
@@ -184,9 +233,10 @@ Character count is not the whole story, so the LLM judge also compared the wordi
 | `artifacts/datasets/eval_results.json` | per-pair `scores` for every arm, `control`, and `config` (alphas, layers, profiles, evaluated, response_tokens, partial) |
 | `artifacts/datasets/eval_summary.json` | aggregates: `n`, `mean_delta_logp`, `fraction_improved`, `direction_agreement`, `sign_test_p`, `control_delta`, `per_trait` |
 | `artifacts/datasets/verbosity_gen_300.csv` | 100 verbosity pairs: 20-token greedy outputs for baseline + 3 profiles |
-| `artifacts/datasets/verbosity_judgments_300.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the 3 profiles |
-| `artifacts/datasets/verbosity_qualitative_summary.json` | aggregates for the qualitative check (wins/losses/ties, mean Δ, agreement, p) |
+| `artifacts/datasets/verbosity_judgments_300.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the 20-token run |
+| `artifacts/datasets/verbosity_qualitative_summary.json` | aggregates for the 20-token qualitative check |
 | `artifacts/datasets/verbosity_gen_50_nocap.csv` | 50 verbosity pairs: no-cap greedy outputs for baseline + 3 profiles |
-| `artifacts/datasets/verbosity_judgments_50_nocap.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the no-cap run |
-| `artifacts/datasets/verbosity_qualitative_summary_50_nocap.json` | aggregates for the no-cap qualitative check (wins/losses/ties, mean Δ, agreement, p) |
-| `backend/gen_verbosity_eval.py` | generation harness for the qualitative check |
+| `artifacts/datasets/verbosity_judgments_50_nocap.csv` | per-pair LLM-judge labels (+1/0/−1 vs baseline) for the no-cap run |
+| `artifacts/datasets/verbosity_qualitative_summary_50_nocap.json` | judge aggregates for the no-cap run |
+| `backend/gen_verbosity_eval.py` | generation harness for the qualitative checks |
+| `backend/analyze_verbosity_nocap.py` | objective analysis for §8.2–§8.4: word-count tests, judge-vs-length agreement, phrase McNemar tests |
