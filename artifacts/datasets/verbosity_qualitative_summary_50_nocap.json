@@ -1,0 +1,41 @@
+{
+  "n_pairs": 50,
+  "judge": "agent (qualitative) \u2014 LLM judge: Freebuff coding agent, not Phi-3; exact model id not recorded",
+  "token_limit": null,
+  "trait": "verbosity",
+  "profiles": {
+    "Direct Architect": {
+      "n": 50,
+      "wins": 17,
+      "losses": 11,
+      "ties": 22,
+      "mean_qualitative_delta": 0.12,
+      "agreement": 0.6071,
+      "agreement_n": 28,
+      "sign_test_p": 0.34492845088243484,
+      "intended_direction": "less verbose"
+    },
+    "Friendly Mentor": {
+      "n": 50,
+      "wins": 20,
+      "losses": 10,
+      "ties": 20,
+      "mean_qualitative_delta": 0.2,
+      "agreement": 0.6667,
+      "agreement_n": 30,
+      "sign_test_p": 0.09873714670538902,
+      "intended_direction": "more verbose"
+    },
+    "Brutal Reviewer": {
+      "n": 50,
+      "wins": 27,
+      "losses": 9,
+      "ties": 14,
+      "mean_qualitative_delta": 0.36,
+      "agreement": 0.75,
+      "agreement_n": 36,
+      "sign_test_p": 0.00393317302223295,
+      "intended_direction": "less verbose"
+    }
+  }
+}

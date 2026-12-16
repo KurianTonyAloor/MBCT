@@ -132,6 +132,50 @@ A follow-up that actually *generates* ~20-token answers instead of scoring likel
 
 **Conclusion.** Consistent with the likelihood eval: verbosity steering is inverted for all three profiles — the two profiles dialled *down* produced more verbose wording, and the one dialled *up* produced more verbose wording. The high tie rate (56–70%) is an artifact of the 20-token cap: truncation forces every answer to the same length, so verbosity can only leak through word choice. A looser cap (≈80–100 tokens) is needed before this check says anything about readability; the cap is the next thing to relax, not the calibration.
 
+## 9b. No-cap follow-up (50 verbosity pairs)
+
+The same generation check, rerun to test whether the inverted result in §9 came from the 20-token cap. First 50 verbosity pairs, greedy decoding, **no token cap** (each answer runs to EOS; the only ceiling is the model context window, ~4,071–4,087 new tokens after the prompt). Same three profiles, same intended directions.
+
+**LLM judge.** The judge is an LLM agent, not the local Phi-3 model: it is the Freebuff coding agent that ran this check (the same agent that wrote this section). The exact judge model identifier is not recorded in the artifacts. It judged each profile answer against the baseline by reading the full text, with +1 = intended direction, −1 = opposite, 0 = no clear difference. The judge also wrote the wording analysis below, so it is not only a character-length count.
+
+| Profile (intended) | wins | losses | ties | mean Δ | agreement | p |
+|---|---|---|---|---|---|---|
+| Direct Architect (less verbose) | 17 | 11 | 22 | +0.12 | 0.607 | 0.345 |
+| Friendly Mentor (more verbose) | 20 | 10 | 20 | +0.20 | 0.667 | 0.099 |
+| Brutal Reviewer (less verbose) | 27 | 9 | 14 | +0.36 | 0.750 | 0.0039 |
+
+**Conclusion.** The inversion in §9 does not hold without the cap. All three profiles lean in their intended direction; none is inverted. Only Brutal Reviewer is clearly significant (27 wins vs 9 losses, p = 0.004). Direct Architect and Friendly Mentor lean the right way but are not significant. Ties stay at 28–44% (vs 56–70% with the 20-token cap): many pairs are near-equal in wording, so a label is a judgment call.
+
+### Judge's wording analysis (beyond character length, same 50 pairs)
+
+Character count is not the whole story, so the LLM judge also compared the wording and structure of the generated text. The table below adds simple text counts to the judge's reading of the answers; the bullet points are the judge's qualitative analysis of wording, not of length. Counts are answers out of 50 that contain the phrase; means are over 50 answers.
+
+| Measure | Baseline | Direct Architect | Friendly Mentor | Brutal Reviewer |
+|---|---|---|---|---|
+| Mean chars | 2149 | 2011 | 2103 | 1877 |
+| Mean words | 330 | 306 | 329 | 285 |
+| Mean words/sentence | 18.9 | 18.3 | 18.1 | 17.6 |
+| Shorter / longer than baseline (pairs) | — | 28 / 22 | 24 / 26 | 37 / 13 |
+| Mean length ratio (profile / baseline) | — | 0.96 | 1.01 | 0.89 |
+| "Here's how" / "Here is how" | 9 | 3 | 15 | 8 |
+| "you" / "your" | 15 | 11 | 21 | 14 |
+| "helps" / "help to" | 21 | 12 | 26 | 14 |
+| "it's important" / "it is important" | 7 | 4 | 9 | 1 |
+| "powerful" | 9 | 10 | 17 | 14 |
+| "In summary" | 21 | 17 | 22 | 20 |
+| "ensure(s)" | 36 | 34 | 32 | 36 |
+| "However" | 11 | 11 | 13 | 10 |
+| Mean numbered items | 5.1 | 4.8 | 5.4 | 4.3 |
+| Mean bold spans | 3.5 | 2.6 | 3.8 | 3.3 |
+
+- Sentence style does not change: every arm writes ~18 words per sentence. The profiles add or drop whole points and paragraphs, not sentence length.
+- Friendly Mentor sounds friendlier: more direct address ("you/your", 21 vs 15), more "Here's how" (15 vs 9), more "helps" (26 vs 21), more "powerful" (17 vs 9).
+- Direct Architect is more clipped: fewer "Here's how" (3 vs 9), fewer "helps" (12 vs 21), fewer headings and bold spans.
+- Brutal Reviewer is leanest in content and uses praise words less ("it's important" 1 vs 7, "helps" 14 vs 21) but uses "powerful" more than baseline (14 vs 9), so the "brutal" tone does not show in word choice.
+- The boilerplate template stays in all arms ("In summary", "ensure", "However" appear at nearly the same rate).
+- The qualitative label tracks content volume more than tone. On pairs labelled in the intended direction, mean word ratio was DA 0.74, FM 1.26, BR 0.73; on opposite labels it was DA 1.24, FM 0.67, BR 1.23. When length was close, wording differences were usually small and the pair was labelled a tie.
+- Caveat: phrase counts are simple text matches. They show which phrases appear, not how useful the answer is.
+
 ## 10. Artifacts
 
 | File | Contents |
@@ -142,4 +186,7 @@ A follow-up that actually *generates* ~20-token answers instead of scoring likel
 | `artifacts/datasets/verbosity_gen_300.csv` | 100 verbosity pairs: 20-token greedy outputs for baseline + 3 profiles |
 | `artifacts/datasets/verbosity_judgments_300.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the 3 profiles |
 | `artifacts/datasets/verbosity_qualitative_summary.json` | aggregates for the qualitative check (wins/losses/ties, mean Δ, agreement, p) |
+| `artifacts/datasets/verbosity_gen_50_nocap.csv` | 50 verbosity pairs: no-cap greedy outputs for baseline + 3 profiles |
+| `artifacts/datasets/verbosity_judgments_50_nocap.csv` | per-pair qualitative labels (+1/0/−1 vs baseline) for the no-cap run |
+| `artifacts/datasets/verbosity_qualitative_summary_50_nocap.json` | aggregates for the no-cap qualitative check (wins/losses/ties, mean Δ, agreement, p) |
 | `backend/gen_verbosity_eval.py` | generation harness for the qualitative check |
